@@ -73,3 +73,5 @@ CRITICAL: Only load the reference below that matches your current task. Do NOT r
 
 1. Copy the pattern from `internal/ticket/`.
 2. If `internal/ticket/` doesn't cover the case, pick the option that adds the least new structure.
+
+Store service contract artifacts in `api/` (OpenAPI: `api/openapi.json`). Keep frozen attack-runner copies in `../../atk/api/` byte-identical to the service source.
