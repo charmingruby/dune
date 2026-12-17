@@ -1,0 +1,22 @@
+version: "3"
+
+vars:
+  DATABASE_SERVICES: [ticket, billing, customer, notification]
+  IMAGE_MODULES: [services/ticket, services/billing, services/customer, services/notification, atk]
+
+tasks:
+  up:
+    desc: Start the four development databases and wait for health checks
+    cmds:
+      - for: {var: DATABASE_SERVICES}
+        cmd: docker compose -f ../services/{{.ITEM}}/docker-compose.yml up -d --wait
+  down:
+    desc: Stop the four development databases
+    cmds:
+      - for: {var: DATABASE_SERVICES}
+        cmd: docker compose -f ../services/{{.ITEM}}/docker-compose.yml down
+  images:
+    desc: Build the local development images
+    cmds:
+      - for: {var: IMAGE_MODULES}
+        cmd: docker build -t dune/{{base .ITEM}}:dev ../{{.ITEM}}

@@ -1,29 +1,22 @@
-# Lab
+# Dune
 
-A lean Go foundation to build on, AI-friendly by design.
+Dune is a controlled, reproducible research environment for studying how
+Zero Trust controls can limit lateral movement between microservices on
+Kubernetes. Lateral movement happens when an attacker compromises one service
+and uses its access to reach other services or data.
 
-## What is this?
+The experiment starts with a compromised service of low criticality. It
+examines how much access the attacker retains as controls are added through
+Istio. Zero Trust means that a service's presence inside the network does
+not automatically grant it access to other services. Each interaction is
+subject to explicit access rules.
 
-A place to validate Go ideas quickly. Copy a domain, tweak, and see if it works.
+The research compares a Kubernetes baseline with controls based on service
+identity at the connection level (L4), then adds rules for individual HTTP
+requests, such as their method and path (L7). A further scenario examines
+whether direct access to a service can bypass those request-level rules.
 
-## Getting Started
-
-```sh
-cp .env.example .env
-docker compose up -d
-task mig:up
-task
-```
-
-## Docs
-
-- [Architecture overview](docs/internals/architecture.md)
-- [Infrastructure: Erebor](docs/internals/platform.md)
-- [Glossary](docs/internals/glossary.md)
-- [Coding patterns](docs/internals/coding-patterns.md)
-- [Commands reference](docs/internals/commands.md)
-- [Messaging](docs/internals/messaging.md)
-- [External integrations](docs/internals/external-integrations.md)
-- [Cross-module reads](docs/internals/cross-module-reads.md)
-- [Versioning](docs/internals/versioning.md)
-- [Testing](docs/internals/testing.md)
+Dune supports repeatable attacks to compare which attempts are blocked, how
+far an attacker can reach, what activity can be observed, and which gaps
+remain. The goal is to measure the contribution and limits of each control
+under the same experimental conditions.

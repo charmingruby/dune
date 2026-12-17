@@ -1,14 +1,5 @@
-# temporary files
-tmp
-
-# environment variables
+tmp/
 .env
-
-# non-generic coding agents
-.claude
-
-# binaries
-bin
-
-#macos
+.claude/
+bin/
 .DS_Store

@@ -1,46 +1,43 @@
-# yaml-language-server: $schema=https://taskfile.dev/schema.json
-
 version: "3"
 
+includes:
+  ticket: {taskfile: ./services/ticket/Taskfile.yml, dir: ./services/ticket}
+  billing: {taskfile: ./services/billing/Taskfile.yml, dir: ./services/billing}
+  customer: {taskfile: ./services/customer/Taskfile.yml, dir: ./services/customer}
+  notification: {taskfile: ./services/notification/Taskfile.yml, dir: ./services/notification}
+  atk: {taskfile: ./atk/Taskfile.yml, dir: ./atk}
+  infra: {taskfile: ./infra/Taskfile.yml, dir: ./infra}
+
 vars:
-  MIGRATIONS_PATH: "db/migration"
-  DATABASE_URL: "postgres://postgres:postgres@localhost:5432/lab?sslmode=disable"
+  SERVICES: [ticket, billing, customer, notification]
 
 tasks:
-  default:
-    desc: Run application locally with hot-reload
-    cmds:
-      - go mod tidy
-      - air
-    silent: true
-  mig:up:
-    desc: Runs the migrations up
-    cmd: migrate -path {{.MIGRATIONS_PATH}} -database "{{.DATABASE_URL}}" up
-    silent: true
-  mig:down:
-    desc: Runs the migrations down
-    cmd: migrate -path {{.MIGRATIONS_PATH}} -database "{{.DATABASE_URL}}" down
-    silent: true
-  mig:new:
-    desc: Creates a new migration
-    cmd: migrate create -ext sql -dir {{.MIGRATIONS_PATH}} -seq {{.name}}
-    silent: true
-  lint:
-    desc: Runs linter
-    cmds:
-      - go fmt ./...
-      - golangci-lint run ./...
-  lint:fix:
-    desc: Runs linter with auto-fix
-    cmds:
-      - go fmt ./...
-      - golangci-lint run --fix ./...
-  test:
-    desc: Runs tests
-    cmd: go test ./... -race
   build:
-    desc: Builds API binary
-    cmd: go build -ldflags="-s -w" -trimpath -o bin/api ./cmd/api
-  compose:
-    desc: Runs `docker compose up -d`
-    cmd: docker compose up -d
+    desc: Build all services and atk
+    cmds:
+      - for: {var: SERVICES}
+        task: "{{.ITEM}}:build"
+      - task: atk:build
+  test:
+    desc: Test all services and atk
+    cmds:
+      - for: {var: SERVICES}
+        task: "{{.ITEM}}:test"
+      - task: atk:test
+  lint:
+    desc: Lint all services
+    cmds:
+      - for: {var: SERVICES}
+        task: "{{.ITEM}}:lint"
+  up:
+    desc: Start the four local PostgreSQL instances
+    cmds:
+      - task: infra:up
+  down:
+    desc: Stop the local PostgreSQL instances
+    cmds:
+      - task: infra:down
+  migrate:
+    desc: Apply the existing ticket migrations
+    cmds:
+      - task: ticket:mig:up

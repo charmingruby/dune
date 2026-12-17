@@ -1,0 +1,25 @@
+# Dune Ticket
+
+This service runs the original Lab help-desk API as the starting point for the ticket domain.
+
+## Getting Started
+
+```sh
+cp .env.example .env
+task compose
+task mig:up
+task
+```
+
+## Docs
+
+- [Architecture overview](docs/internals/architecture.md)
+- [Infrastructure: Erebor](docs/internals/platform.md)
+- [Glossary](docs/internals/glossary.md)
+- [Coding patterns](docs/internals/coding-patterns.md)
+- [Commands reference](docs/internals/commands.md)
+- [Messaging](docs/internals/messaging.md)
+- [External integrations](docs/internals/external-integrations.md)
+- [Cross-module reads](docs/internals/cross-module-reads.md)
+- [Versioning](docs/internals/versioning.md)
+- [Testing](docs/internals/testing.md)
