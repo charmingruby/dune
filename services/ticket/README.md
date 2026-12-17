@@ -46,7 +46,7 @@ use a conditional `UPDATE ... WHERE status='reserved' RETURNING ...`; the losing
 transition receives 409. Each statement is atomic, and no database transaction
 spans an external HTTP call.
 
-A billing timeout returns 502 and leaves the local reservation unchanged unless
+A billing timeout returns 504 and leaves the local reservation unchanged unless
 a concurrent cancellation won. Repeat the pay POST to reconcile through billing's
 idempotent charge creation. A charge may exist without a local paid ticket when
 the response is lost or cancellation wins during the charge; no refund or billing
@@ -55,7 +55,7 @@ The stored payment state is the billing response snapshot (`paid` or `refunded`)
 never a live settlement read. A paid replay preserves its code and snapshot.
 
 Notification failure leaves a paid ticket with pending confirmation. Repeat
-`POST /confirmation` to register it; a failed explicit retry returns 502 while
+`POST /confirmation` to register it; a failed explicit retry returns 502 (504 on upstream timeout) while
 retaining paid/pending. Notification owns deduplication by ticket ID.
 After registration, confirmation replay returns the existing local result.
 No customer details, email delivery, queues, or user login are added here.

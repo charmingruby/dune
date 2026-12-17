@@ -1,9 +1,11 @@
 package endpoint
 
 import (
+	"context"
 	"encoding/json"
 	jsonv2 "encoding/json/v2"
 	"errors"
+	"net"
 	"net/http"
 	"uuid"
 
@@ -115,6 +117,11 @@ func checkoutError(w http.ResponseWriter, err error) {
 			status, code, message = 409, "conflict", app.Message
 		case customerr.TypeUpstream:
 			status, code, message = 502, "upstream_failure", app.Message
+			var timeout net.Error
+			if !errors.Is(app.Err, context.Canceled) &&
+				(errors.Is(app.Err, context.DeadlineExceeded) || (errors.As(app.Err, &timeout) && timeout.Timeout())) {
+				status = http.StatusGatewayTimeout
+			}
 		}
 	}
 	w.Header().Set("Content-Type", "application/json")

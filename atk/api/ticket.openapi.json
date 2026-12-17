@@ -146,7 +146,7 @@
     "/v1/tickets/{id}/pay": {
       "post": {
         "operationId": "payTicket",
-        "description": "Cancelled returns 409; paid replay returns 200 with original snapshot/code. For reserved, POST same ticket_id and frozen amount/currency to billing. On timeout return 502 with local state still reserved unless concurrent cancel won; retry same POST reconciles an orphan charge. No forbidden billing GET. Conditional reserved-to-paid update; loser returns 409. Cancel can win after external charge: ticket remains cancelled and charge orphaned; audit/reconciliation required, no automatic refund or rollback. Unretried timeout may also leave orphan. On success persist billing status at response (paid or refunded on replay), generate code, then notify. Notification failure still returns 200 paid with confirmation pending; confirmation retry repairs it.",
+        "description": "Cancelled returns 409; paid replay returns 200 with original snapshot/code. For reserved, POST same ticket_id and frozen amount/currency to billing. On timeout return 504 with local state still reserved unless concurrent cancel won; retry same POST reconciles an orphan charge. No forbidden billing GET. Conditional reserved-to-paid update; loser returns 409. Cancel can win after external charge: ticket remains cancelled and charge orphaned; audit/reconciliation required, no automatic refund or rollback. Unretried timeout may also leave orphan. On success persist billing status at response (paid or refunded on replay), generate code, then notify. Notification failure still returns 200 paid with confirmation pending; confirmation retry repairs it.",
         "responses": {
           "200": {
             "description": "Success (existing resource on replay)",
@@ -199,7 +199,17 @@
             }
           },
           "502": {
-            "description": "Upstream failure or 2 second timeout",
+            "description": "Non-timeout upstream failure",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "504": {
+            "description": "Gateway Timeout: upstream request exceeds its 2 second deadline",
             "content": {
               "application/json": {
                 "schema": {
@@ -294,7 +304,7 @@
     "/v1/tickets/{id}/confirmation": {
       "post": {
         "operationId": "confirmTicket",
-        "description": "Only paid tickets; otherwise 409. Retry notification using same ticket_id/code; existing confirmation returns success without duplication. Failed upstream returns 502 retaining paid and pending.",
+        "description": "Only paid tickets; otherwise 409. Retry notification using same ticket_id/code; existing confirmation returns success without duplication. Non-timeout upstream failure returns 502; upstream timeout returns 504 retaining paid and pending.",
         "responses": {
           "200": {
             "description": "Success (existing resource on replay)",
@@ -347,7 +357,17 @@
             }
           },
           "502": {
-            "description": "Upstream failure or 2 second timeout",
+            "description": "Non-timeout upstream failure",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "504": {
+            "description": "Gateway Timeout: upstream request exceeds its 2 second deadline",
             "content": {
               "application/json": {
                 "schema": {
