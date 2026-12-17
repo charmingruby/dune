@@ -2,7 +2,7 @@
 
 Dune is a lab for studying service-to-service isolation. Each service is an
 independent Lab-derived Go module with its own development database. The
-[project plan](docs/project/plan.md) describes the broader experiment.
+[roadmap issues](https://github.com/charmingruby/dune/issues) describe the broader experiment.
 
 | Service | API port | PostgreSQL port |
 | --- | --- | --- |

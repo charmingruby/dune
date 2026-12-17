@@ -60,8 +60,7 @@ CRITICAL: Only load the reference below that matches your current task. Do NOT r
 ## Plans and work artifacts
 
 - Do not commit implementation plans, research notes, or agent scratch files. Keep temporary working material outside the worktree.
-- Put durable architecture, constraints, and decisions in `docs/project/`. Update those docs when the product changes so agents find current facts instead of abandoned intentions.
-- Nothing in `docs/internals/` should reference `docs/project/`. They are separate audiences.
+- Record product context, constraints, and decisions in the appropriate GitHub issue.
 
 ## Taste
 

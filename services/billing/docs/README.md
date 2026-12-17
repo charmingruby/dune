@@ -6,7 +6,7 @@ Everything below is for maintainers and agents working on the codebase. Agent ru
 
 What this project is, why it exists, and the decisions behind it. Architecture, constraints, product rules, business logic.
 
-[Dune project documentation](../../../docs/project/)
+[Dune roadmap issues](https://github.com/charmingruby/dune/issues)
 
 ## Internals
 
