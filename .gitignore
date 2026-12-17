@@ -1,0 +1,5 @@
+tmp/
+.env
+.claude/
+bin/
+.DS_Store

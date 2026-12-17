@@ -1,4 +1,4 @@
-module github.com/charmingruby/lab
+module github.com/charmingruby/dune/services/ticket
 
 go 1.27.0
 

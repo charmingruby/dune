@@ -3,7 +3,7 @@ package public
 import (
 	"context"
 
-	"github.com/charmingruby/lab/internal/ticket/usecase"
+	"github.com/charmingruby/dune/services/ticket/internal/ticket/usecase"
 )
 
 type TicketReader struct {

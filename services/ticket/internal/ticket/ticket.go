@@ -4,11 +4,11 @@ import (
 	"github.com/go-chi/chi/v5"
 	"github.com/jmoiron/sqlx"
 
-	"github.com/charmingruby/lab/internal/ticket/client/notifier"
-	"github.com/charmingruby/lab/internal/ticket/http/endpoint"
-	"github.com/charmingruby/lab/internal/ticket/public"
-	"github.com/charmingruby/lab/internal/ticket/repository"
-	"github.com/charmingruby/lab/internal/ticket/usecase"
+	"github.com/charmingruby/dune/services/ticket/internal/ticket/client/notifier"
+	"github.com/charmingruby/dune/services/ticket/internal/ticket/http/endpoint"
+	"github.com/charmingruby/dune/services/ticket/internal/ticket/public"
+	"github.com/charmingruby/dune/services/ticket/internal/ticket/repository"
+	"github.com/charmingruby/dune/services/ticket/internal/ticket/usecase"
 )
 
 func New(

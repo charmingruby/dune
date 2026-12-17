@@ -14,8 +14,8 @@ import (
 	"github.com/charmingruby/erebor/store/postgrex"
 	"github.com/jmoiron/sqlx"
 
-	"github.com/charmingruby/lab/config"
-	"github.com/charmingruby/lab/internal/ticket"
+	"github.com/charmingruby/dune/services/ticket/config"
+	"github.com/charmingruby/dune/services/ticket/internal/ticket"
 )
 
 const shutdownTimeout = 30 * time.Second

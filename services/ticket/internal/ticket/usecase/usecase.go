@@ -1,8 +1,8 @@
 package usecase
 
 import (
-	"github.com/charmingruby/lab/internal/ticket/client"
-	"github.com/charmingruby/lab/internal/ticket/repository"
+	"github.com/charmingruby/dune/services/ticket/internal/ticket/client"
+	"github.com/charmingruby/dune/services/ticket/internal/ticket/repository"
 )
 
 type Usecase struct {

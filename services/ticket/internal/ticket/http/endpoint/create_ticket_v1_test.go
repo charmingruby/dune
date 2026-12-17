@@ -12,7 +12,7 @@ import (
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 
-	"github.com/charmingruby/lab/internal/ticket/usecase"
+	"github.com/charmingruby/dune/services/ticket/internal/ticket/usecase"
 )
 
 func TestCreateTicketV1(t *testing.T) {

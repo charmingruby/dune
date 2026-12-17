@@ -1,10 +1,15 @@
+name: dune-ticket
 services:
-  lab-db:
-    container_name: lab-db
-    image: bitnami/postgresql:latest
+  db:
+    image: postgres:16-alpine
     environment:
-      - POSTGRES_USER=postgres
-      - POSTGRES_PASSWORD=postgres
-      - POSTGRES_DB=lab
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: ticket
     ports:
-      - 5432:5432
+      - "127.0.0.1:5432:5432"
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "postgres", "-d", "ticket"]
+      interval: 2s
+      timeout: 3s
+      retries: 15

@@ -3,7 +3,7 @@ package endpoint
 import (
 	"github.com/go-chi/chi/v5"
 
-	"github.com/charmingruby/lab/internal/ticket/usecase"
+	"github.com/charmingruby/dune/services/ticket/internal/ticket/usecase"
 )
 
 type Endpoint struct {

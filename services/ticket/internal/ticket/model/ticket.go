@@ -4,7 +4,7 @@ import (
 	"errors"
 	"fmt"
 
-	"github.com/charmingruby/lab/internal/shared/core"
+	"github.com/charmingruby/dune/services/ticket/internal/shared/core"
 )
 
 type TicketStatus string

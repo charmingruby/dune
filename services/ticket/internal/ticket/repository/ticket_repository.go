@@ -5,7 +5,7 @@ import (
 
 	"github.com/charmingruby/erebor/store/postgrex"
 
-	"github.com/charmingruby/lab/internal/ticket/model"
+	"github.com/charmingruby/dune/services/ticket/internal/ticket/model"
 )
 
 const (

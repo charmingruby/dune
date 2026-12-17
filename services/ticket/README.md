@@ -1,16 +1,12 @@
-# Lab
+# Dune Ticket
 
-A lean Go foundation to build on, AI-friendly by design.
-
-## What is this?
-
-A place to validate Go ideas quickly. Copy a domain, tweak, and see if it works.
+This service runs the original Lab help-desk API as the starting point for the ticket domain.
 
 ## Getting Started
 
 ```sh
 cp .env.example .env
-docker compose up -d
+task compose
 task mig:up
 task
 ```

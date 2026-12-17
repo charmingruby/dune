@@ -4,7 +4,7 @@ import (
 	"context"
 	"sync"
 
-	"github.com/charmingruby/lab/internal/ticket/client"
+	"github.com/charmingruby/dune/services/ticket/internal/ticket/client"
 )
 
 type Memory struct {

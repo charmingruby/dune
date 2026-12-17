@@ -5,8 +5,8 @@ import (
 
 	"github.com/charmingruby/erebor/httpx"
 
-	"github.com/charmingruby/lab/internal/shared/customerr"
-	"github.com/charmingruby/lab/internal/ticket/usecase"
+	"github.com/charmingruby/dune/services/ticket/internal/shared/customerr"
+	"github.com/charmingruby/dune/services/ticket/internal/ticket/usecase"
 )
 
 type CreateTicketV1Request struct {

@@ -3,8 +3,8 @@ package usecase
 import (
 	"context"
 
-	"github.com/charmingruby/lab/internal/shared/customerr"
-	"github.com/charmingruby/lab/internal/ticket/model"
+	"github.com/charmingruby/dune/services/ticket/internal/shared/customerr"
+	"github.com/charmingruby/dune/services/ticket/internal/ticket/model"
 )
 
 type GetTicketInput struct {

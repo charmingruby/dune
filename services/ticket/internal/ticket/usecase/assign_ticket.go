@@ -5,9 +5,9 @@ import (
 
 	"github.com/charmingruby/erebor/o11y/logging"
 
-	"github.com/charmingruby/lab/internal/shared/customerr"
-	"github.com/charmingruby/lab/internal/ticket/client"
-	"github.com/charmingruby/lab/internal/ticket/repository"
+	"github.com/charmingruby/dune/services/ticket/internal/shared/customerr"
+	"github.com/charmingruby/dune/services/ticket/internal/ticket/client"
+	"github.com/charmingruby/dune/services/ticket/internal/ticket/repository"
 )
 
 type AssignTicketInput struct {

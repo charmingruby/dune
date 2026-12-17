@@ -5,7 +5,7 @@ import (
 
 	"github.com/charmingruby/erebor/o11y/logging"
 
-	"github.com/charmingruby/lab/internal/ticket/client"
+	"github.com/charmingruby/dune/services/ticket/internal/ticket/client"
 )
 
 type Console struct{}

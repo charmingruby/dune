@@ -8,10 +8,10 @@ import (
 	"github.com/charmingruby/erebor/o11y/logging"
 	"github.com/stretchr/testify/require"
 
-	"github.com/charmingruby/lab/internal/ticket/client/notifier"
-	"github.com/charmingruby/lab/internal/ticket/repository"
-	"github.com/charmingruby/lab/internal/ticket/usecase"
-	"github.com/charmingruby/lab/test/container"
+	"github.com/charmingruby/dune/services/ticket/internal/ticket/client/notifier"
+	"github.com/charmingruby/dune/services/ticket/internal/ticket/repository"
+	"github.com/charmingruby/dune/services/ticket/internal/ticket/usecase"
+	"github.com/charmingruby/dune/services/ticket/test/container"
 )
 
 func TestMain(m *testing.M) {

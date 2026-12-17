@@ -1,0 +1,43 @@
+version: "3"
+
+includes:
+  ticket: {taskfile: ./services/ticket/Taskfile.yml, dir: ./services/ticket}
+  billing: {taskfile: ./services/billing/Taskfile.yml, dir: ./services/billing}
+  customer: {taskfile: ./services/customer/Taskfile.yml, dir: ./services/customer}
+  notification: {taskfile: ./services/notification/Taskfile.yml, dir: ./services/notification}
+  atk: {taskfile: ./atk/Taskfile.yml, dir: ./atk}
+  infra: {taskfile: ./infra/Taskfile.yml, dir: ./infra}
+
+vars:
+  SERVICES: [ticket, billing, customer, notification]
+
+tasks:
+  build:
+    desc: Build all services and atk
+    cmds:
+      - for: {var: SERVICES}
+        task: "{{.ITEM}}:build"
+      - task: atk:build
+  test:
+    desc: Test all services and atk
+    cmds:
+      - for: {var: SERVICES}
+        task: "{{.ITEM}}:test"
+      - task: atk:test
+  lint:
+    desc: Lint all services
+    cmds:
+      - for: {var: SERVICES}
+        task: "{{.ITEM}}:lint"
+  up:
+    desc: Start the four local PostgreSQL instances
+    cmds:
+      - task: infra:up
+  down:
+    desc: Stop the local PostgreSQL instances
+    cmds:
+      - task: infra:down
+  migrate:
+    desc: Apply the existing ticket migrations
+    cmds:
+      - task: ticket:mig:up
