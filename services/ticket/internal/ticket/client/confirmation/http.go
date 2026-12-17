@@ -5,7 +5,6 @@ import (
 	"errors"
 	"net/http"
 	"time"
-	"uuid"
 
 	"github.com/charmingruby/erebor/httpx"
 
@@ -34,9 +33,6 @@ func (n *HTTP) Register(ctx context.Context, input client.ConfirmationInput) err
 	}](ctx, n.client, httpx.Request{Method: http.MethodPost, URL: "/v1/notifications", Body: input, ExpectedStatus: http.StatusOK})
 	if err != nil {
 		return err
-	}
-	if _, err := uuid.Parse(result.ID); err != nil {
-		return errors.New("invalid notification id")
 	}
 	if result.ID == "" {
 		return errors.New("invalid notification response")

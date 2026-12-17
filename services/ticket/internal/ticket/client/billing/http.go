@@ -5,7 +5,6 @@ import (
 	"errors"
 	"net/http"
 	"time"
-	"uuid"
 
 	"github.com/charmingruby/erebor/httpx"
 
@@ -46,9 +45,6 @@ func (b *HTTP) Charge(ctx context.Context, input client.ChargeInput) (*client.Ch
 	)
 	if err != nil {
 		return nil, err
-	}
-	if _, err := uuid.Parse(charge.ID); err != nil {
-		return nil, errors.New("invalid billing charge id")
 	}
 	if charge.ID == "" || charge.TicketID != input.TicketID || charge.AmountCents != input.AmountCents ||
 		charge.Currency != input.Currency ||
