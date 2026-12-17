@@ -1,24 +1,22 @@
 # Dune
 
-Dune is a lab for studying service-to-service isolation. Each service is an
-independent Lab-derived Go module with its own development database. The
-[roadmap issues](https://github.com/charmingruby/dune/issues) describe the broader experiment.
+Dune is a controlled, reproducible research environment for studying how
+Zero Trust controls can limit lateral movement between microservices on
+Kubernetes. Lateral movement happens when an attacker compromises one service
+and uses its access to reach other services or data.
 
-| Service | API port | PostgreSQL port |
-| --- | --- | --- |
-| [Ticket](services/ticket/) | 4000 | 5432 |
-| [Billing](services/billing/) | 4001 | 5433 |
-| [Customer](services/customer/) | 4002 | 5434 |
-| [Notification](services/notification/) | 4003 | 5435 |
+The experiment starts with a compromised service of low criticality. It
+examines how much access the attacker retains as controls are added through
+Istio. Zero Trust means that a service's presence inside the network does
+not automatically grant it access to other services. Each interaction is
+subject to explicit access rules.
 
-From the repository root, run `task up` to start the databases, `task migrate`
-to apply the ticket schema, and `task build` to build all five Go modules.
-Start an API from its service directory with `./bin/api`. Use `task down` to stop
-the databases. Local setup requires Go 1.27, Task, Docker Compose and
-`golang-migrate` with PostgreSQL support.
+The research compares a Kubernetes baseline with controls based on service
+identity at the connection level (L4), then adds rules for individual HTTP
+requests, such as their method and path (L7). A further scenario examines
+whether direct access to a service can bypass those request-level rules.
 
-Automated tests are optional. Use `task test` to run them on request. Ticket's
-integration suite uses Docker via Testcontainers. The other services expose `/livez` and `/readyz`
-and reserve their migration directories for the first domain change.
-
-See [infra](infra/) for image builds and [atk](atk/) for the CLI scaffold.
+Dune supports repeatable attacks to compare which attempts are blocked, how
+far an attacker can reach, what activity can be observed, and which gaps
+remain. The goal is to measure the contribution and limits of each control
+under the same experimental conditions.
