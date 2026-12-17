@@ -9,20 +9,10 @@
     "/v1/notifications": {
       "post": {
         "operationId": "createNotification",
-        "description": "Unique ticket_id; 201 created, 200 existing snapshot unchanged on replay. Read customer name/email and persist snapshot; no actual email delivery. Missing customer 404; upstream failure/timeout 502.",
+        "description": "Unique ticket_id; 200 created or existing snapshot unchanged on replay. Read customer name/email and persist snapshot; no actual email delivery. Missing customer 404; non-timeout upstream failure 502; upstream timeout 504.",
         "responses": {
           "200": {
-            "description": "Success (existing resource on replay)",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Notification"
-                }
-              }
-            }
-          },
-          "201": {
-            "description": "Created",
+            "description": "Success (created resource or existing resource on idempotent replay)",
             "content": {
               "application/json": {
                 "schema": {
@@ -62,7 +52,17 @@
             }
           },
           "502": {
-            "description": "Upstream failure or 2 second timeout",
+            "description": "Non-timeout upstream failure",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "504": {
+            "description": "Gateway Timeout: upstream request exceeds its 2 second deadline",
             "content": {
               "application/json": {
                 "schema": {

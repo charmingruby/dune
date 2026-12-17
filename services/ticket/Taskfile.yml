@@ -37,6 +37,9 @@ tasks:
   test:
     desc: Runs tests
     cmd: go test -race ./...
+  run:
+    desc: Run the built checkout API
+    cmd: ./bin/api
   build:
     desc: Builds API binary
     cmd: go build -ldflags="-s -w" -trimpath -o bin/api ./cmd/api

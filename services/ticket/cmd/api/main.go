@@ -53,7 +53,7 @@ func run() error {
 
 	srv, router := httpx.NewServer(cfg.Port)
 
-	if err := ticket.New(router, db); err != nil {
+	if err := ticket.NewCheckout(router, db, cfg); err != nil {
 		log.Error("ticket: module error", "error", err)
 		return err
 	}

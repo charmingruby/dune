@@ -6,9 +6,12 @@ import (
 )
 
 type Usecase struct {
-	ticketRepo *repository.TicketRepository
-	txManager  *repository.TransactionManager
-	notifier   client.Notifier
+	checkoutRepo *repository.CheckoutRepository
+	billing      client.Billing
+	confirmation client.ConfirmationRecorder
+	ticketRepo   *repository.TicketRepository
+	txManager    *repository.TransactionManager
+	notifier     client.Notifier
 }
 
 func New(
@@ -21,4 +24,12 @@ func New(
 		txManager:  txManager,
 		notifier:   notifier,
 	}
+}
+
+func NewCheckout(
+	repo *repository.CheckoutRepository,
+	billing client.Billing,
+	confirmation client.ConfirmationRecorder,
+) *Usecase {
+	return &Usecase{checkoutRepo: repo, billing: billing, confirmation: confirmation}
 }
