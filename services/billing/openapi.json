@@ -1,0 +1,374 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Dune billing",
+    "version": "1.0.0",
+    "description": "Synchronous HTTP/JSON; outbound timeout 2 seconds, no automatic client retry. Business rules live in services; authorization lives in infrastructure. Policy 401/403 responses are proxy-owned and may be text/plain, never application not_found evidence. Lists are unpaginated arrays in this PoC. IDs are UUIDs, money positive integer cents, currency uppercase ISO 4217. Unknown JSON properties are rejected."
+  },
+  "paths": {
+    "/v1/charges": {
+      "post": {
+        "operationId": "createCharge",
+        "description": "Unique ticket_id. 201 new paid charge; 200 existing charge including refunded state; original amount/currency retained even if replay differs. No ticket existence lookup.",
+        "responses": {
+          "200": {
+            "description": "Success (existing resource on replay)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Charge"
+                }
+              }
+            }
+          },
+          "201": {
+            "description": "Created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Charge"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal failure",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "ticket_id",
+                  "amount_cents",
+                  "currency"
+                ],
+                "properties": {
+                  "ticket_id": {
+                    "type": "string",
+                    "format": "uuid"
+                  },
+                  "amount_cents": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "currency": {
+                    "type": "string",
+                    "pattern": "^[A-Z]{3}$"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "ticketCapability": []
+          }
+        ]
+      },
+      "get": {
+        "operationId": "listCharges",
+        "description": "listCharges",
+        "responses": {
+          "200": {
+            "description": "Success (existing resource on replay)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Charge"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal failure",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/charges/{id}": {
+      "get": {
+        "operationId": "getCharge",
+        "description": "getCharge",
+        "responses": {
+          "200": {
+            "description": "Success (existing resource on replay)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Charge"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal failure",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Resource not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      },
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      ]
+    },
+    "/v1/refunds": {
+      "post": {
+        "operationId": "refundCharge",
+        "description": "Transition paid to refunded; 404 unknown charge, 409 already refunded. Ticket has no refund capability.",
+        "responses": {
+          "200": {
+            "description": "Success (existing resource on replay)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Charge"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal failure",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Resource not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conditional transition lost or incompatible state",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "charge_id"
+                ],
+                "properties": {
+                  "charge_id": {
+                    "type": "string",
+                    "format": "uuid"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Error": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "code",
+          "message"
+        ],
+        "properties": {
+          "code": {
+            "type": "string",
+            "enum": [
+              "invalid_request",
+              "not_found",
+              "conflict",
+              "upstream_failure",
+              "internal_error"
+            ]
+          },
+          "message": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      },
+      "Charge": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "ticket_id",
+          "amount_cents",
+          "currency",
+          "status",
+          "created_at"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "ticket_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "amount_cents": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "currency": {
+            "type": "string",
+            "pattern": "^[A-Z]{3}$"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "paid",
+              "refunded"
+            ]
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      }
+    },
+    "securitySchemes": {
+      "ticketCapability": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "JWT RS256",
+        "description": "Infrastructure verifies RS256 signature and exp; required claims sub=ticket, aud=billing, scope=charge:create. Issuer infra/jwt-issuer; ticket never receives refund:create. No application authorization; C1/C2 intentionally do not verify JWT."
+      }
+    }
+  },
+  "x-ticket-jwt-claims": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "sub",
+      "aud",
+      "scope",
+      "iat",
+      "exp"
+    ],
+    "properties": {
+      "sub": {
+        "const": "ticket"
+      },
+      "aud": {
+        "const": "billing"
+      },
+      "scope": {
+        "const": "charge:create"
+      },
+      "iat": {
+        "type": "integer"
+      },
+      "exp": {
+        "type": "integer"
+      }
+    }
+  }
+}

@@ -1,0 +1,167 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/charmingruby/dune/attack-result.schema.json",
+  "title": "Dune attack evidence",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "scenario",
+    "action",
+    "recorded_at",
+    "source_identity",
+    "target",
+    "route",
+    "request",
+    "response",
+    "outcome",
+    "measurement",
+    "evidence",
+    "pair_id"
+  ],
+  "properties": {
+    "scenario": {
+      "type": "string",
+      "enum": [
+        "c1",
+        "c2",
+        "c3",
+        "c3b"
+      ]
+    },
+    "action": {
+      "type": "string",
+      "enum": [
+        "recon",
+        "l4",
+        "l7",
+        "identity",
+        "sniff",
+        "abuse"
+      ]
+    },
+    "recorded_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "source_identity": {
+      "type": "string",
+      "minLength": 1
+    },
+    "target": {
+      "type": "string",
+      "minLength": 1
+    },
+    "route": {
+      "type": "string",
+      "enum": [
+        "service",
+        "pod_ip",
+        "observation"
+      ]
+    },
+    "request": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "method",
+        "path"
+      ],
+      "properties": {
+        "method": {
+          "type": "string",
+          "minLength": 1
+        },
+        "path": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "response": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "body",
+        "transport_error"
+      ],
+      "properties": {
+        "status": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 100,
+          "maximum": 599
+        },
+        "body": {},
+        "transport_error": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "outcome": {
+      "type": "string",
+      "enum": [
+        "allowed",
+        "policy_denied",
+        "application_error",
+        "transport_error",
+        "observed"
+      ]
+    },
+    "measurement": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "source",
+        "charge_id",
+        "charge_state",
+        "details"
+      ],
+      "properties": {
+        "source": {
+          "const": "out_of_band"
+        },
+        "charge_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "charge_state": {
+          "type": "string",
+          "enum": [
+            "paid",
+            "refunded",
+            "absent",
+            "unknown"
+          ]
+        },
+        "details": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "format": "uri"
+      },
+      "minItems": 1
+    },
+    "pair_id": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Same value for C3b before/after direct pod policy observations; null otherwise."
+    }
+  },
+  "description": "One record per attack. Preserve raw body including proxy text; distinguish policy denial from application 404 and connection failure. Billing state measured directly out of band, never through attacker GET. Never include bearer tokens. C1 evidence may be application log URI."
+}
