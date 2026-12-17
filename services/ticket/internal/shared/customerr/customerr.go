@@ -7,6 +7,7 @@ import (
 type ErrorType string
 
 const (
+	TypeUpstream     = "UPSTREAM"
 	TypeNotFound     = "NOT_FOUND"
 	TypeInternal     = "INTERNAL"
 	TypeValidation   = "VALIDATION"

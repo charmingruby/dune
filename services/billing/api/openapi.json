@@ -9,20 +9,10 @@
     "/v1/charges": {
       "post": {
         "operationId": "createCharge",
-        "description": "Unique ticket_id. 201 new paid charge; 200 existing charge including refunded state; original amount/currency retained even if replay differs. No ticket existence lookup.",
+        "description": "Unique ticket_id. 200 new paid charge or existing charge including refunded state; original amount/currency retained even if replay differs. No ticket existence lookup.",
         "responses": {
           "200": {
-            "description": "Success (existing resource on replay)",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Charge"
-                }
-              }
-            }
-          },
-          "201": {
-            "description": "Created",
+            "description": "Success (created resource or existing resource on idempotent replay)",
             "content": {
               "application/json": {
                 "schema": {
