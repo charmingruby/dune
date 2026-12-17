@@ -16,8 +16,8 @@ import (
 )
 
 type ReserveCheckoutRequest struct {
-	EventID    string `json:"event_id" validate:"required,uuid"`
-	LotID      string `json:"lot_id" validate:"required,uuid"`
+	EventID    string `json:"event_id"    validate:"required,uuid"`
+	LotID      string `json:"lot_id"      validate:"required,uuid"`
 	CustomerID string `json:"customer_id" validate:"required,uuid"`
 }
 
@@ -28,20 +28,30 @@ func (r *ReserveCheckoutRequest) UnmarshalJSON(data []byte) error {
 }
 
 type CheckoutResponse struct {
+	Code         *string            `json:"code"`
+	Payment      *model.Payment     `json:"payment"`
 	ID           string             `json:"id"`
 	EventID      string             `json:"event_id"`
 	LotID        string             `json:"lot_id"`
 	CustomerID   string             `json:"customer_id"`
 	Status       string             `json:"status"`
-	PriceCents   int64              `json:"price_cents"`
 	Currency     string             `json:"currency"`
-	Code         *string            `json:"code"`
-	Payment      *model.Payment     `json:"payment"`
 	Confirmation model.Confirmation `json:"confirmation"`
+	PriceCents   int64              `json:"price_cents"`
 }
 
 func checkoutResponse(t *model.Checkout) CheckoutResponse {
-	result := CheckoutResponse{ID: t.ID, EventID: t.EventID, LotID: t.LotID, CustomerID: t.CustomerID, Status: t.Status, PriceCents: t.PriceCents, Currency: t.Currency, Code: t.Code, Confirmation: model.Confirmation{Status: t.ConfirmationStatus}}
+	result := CheckoutResponse{
+		ID:           t.ID,
+		EventID:      t.EventID,
+		LotID:        t.LotID,
+		CustomerID:   t.CustomerID,
+		Status:       t.Status,
+		PriceCents:   t.PriceCents,
+		Currency:     t.Currency,
+		Code:         t.Code,
+		Confirmation: model.Confirmation{Status: t.ConfirmationStatus},
+	}
 	if t.ChargeID != nil && t.StateAtPay != nil {
 		result.Payment = &model.Payment{ChargeID: *t.ChargeID, StateAtPay: *t.StateAtPay}
 	}

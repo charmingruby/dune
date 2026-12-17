@@ -13,7 +13,10 @@ func (e *Endpoint) ReserveCheckoutV1(w http.ResponseWriter, r *http.Request) {
 	if err != nil {
 		return
 	}
-	t, err := e.uc.ReserveCheckout(r.Context(), usecase.ReserveCheckoutInput{EventID: request.EventID, LotID: request.LotID, CustomerID: request.CustomerID})
+	t, err := e.uc.ReserveCheckout(
+		r.Context(),
+		usecase.ReserveCheckoutInput{EventID: request.EventID, LotID: request.LotID, CustomerID: request.CustomerID},
+	)
 	if err != nil {
 		checkoutError(w, err)
 		return

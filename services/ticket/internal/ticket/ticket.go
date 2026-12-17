@@ -1,11 +1,12 @@
 package ticket
 
 import (
+	"github.com/go-chi/chi/v5"
+	"github.com/jmoiron/sqlx"
+
 	"github.com/charmingruby/dune/services/ticket/config"
 	"github.com/charmingruby/dune/services/ticket/internal/ticket/client/billing"
 	"github.com/charmingruby/dune/services/ticket/internal/ticket/client/confirmation"
-	"github.com/go-chi/chi/v5"
-	"github.com/jmoiron/sqlx"
 
 	"github.com/charmingruby/dune/services/ticket/internal/ticket/client/notifier"
 	"github.com/charmingruby/dune/services/ticket/internal/ticket/http/endpoint"
@@ -48,7 +49,11 @@ func NewCheckout(r chi.Router, db *sqlx.DB, cfg *config.Config) error {
 	if err != nil {
 		return err
 	}
-	uc := usecase.NewCheckout(repo, billing.NewHTTP(cfg.BillingURL, cfg.BillingToken), confirmation.NewHTTP(cfg.NotificationURL))
+	uc := usecase.NewCheckout(
+		repo,
+		billing.NewHTTP(cfg.BillingURL, cfg.BillingToken),
+		confirmation.NewHTTP(cfg.NotificationURL),
+	)
 	endpoint.NewCheckout(r, uc)
 	return nil
 }

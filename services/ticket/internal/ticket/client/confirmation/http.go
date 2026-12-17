@@ -2,7 +2,7 @@ package confirmation
 
 import (
 	"context"
-	"fmt"
+	"errors"
 	"net/http"
 	"time"
 	"uuid"
@@ -15,7 +15,17 @@ import (
 type HTTP struct{ client *httpx.Client }
 
 func NewHTTP(baseURL string) *HTTP {
-	return &HTTP{client: httpx.NewClient(httpx.WithBaseURL(baseURL), httpx.WithHTTPClient(&http.Client{Timeout: 2 * time.Second, CheckRedirect: func(*http.Request, []*http.Request) error { return http.ErrUseLastResponse }}))}
+	return &HTTP{
+		client: httpx.NewClient(
+			httpx.WithBaseURL(baseURL),
+			httpx.WithHTTPClient(
+				&http.Client{
+					Timeout:       2 * time.Second,
+					CheckRedirect: func(*http.Request, []*http.Request) error { return http.ErrUseLastResponse },
+				},
+			),
+		),
+	}
 }
 
 func (n *HTTP) Register(ctx context.Context, input client.ConfirmationInput) error {
@@ -26,10 +36,10 @@ func (n *HTTP) Register(ctx context.Context, input client.ConfirmationInput) err
 		return err
 	}
 	if _, err := uuid.Parse(result.ID); err != nil {
-		return fmt.Errorf("invalid notification id")
+		return errors.New("invalid notification id")
 	}
 	if result.ID == "" {
-		return fmt.Errorf("invalid notification response")
+		return errors.New("invalid notification response")
 	}
 
 	return nil

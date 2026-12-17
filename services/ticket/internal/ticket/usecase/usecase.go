@@ -26,6 +26,10 @@ func New(
 	}
 }
 
-func NewCheckout(repo *repository.CheckoutRepository, billing client.Billing, confirmation client.ConfirmationRecorder) *Usecase {
+func NewCheckout(
+	repo *repository.CheckoutRepository,
+	billing client.Billing,
+	confirmation client.ConfirmationRecorder,
+) *Usecase {
 	return &Usecase{checkoutRepo: repo, billing: billing, confirmation: confirmation}
 }

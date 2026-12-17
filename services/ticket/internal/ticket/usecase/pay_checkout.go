@@ -21,7 +21,10 @@ func (u *Usecase) PayCheckout(ctx context.Context, id string) (*model.Checkout, 
 		return nil, customerr.Conflict("ticket is not reserved")
 	}
 
-	charge, err := u.billing.Charge(ctx, client.ChargeInput{TicketID: t.ID, AmountCents: t.PriceCents, Currency: t.Currency})
+	charge, err := u.billing.Charge(
+		ctx,
+		client.ChargeInput{TicketID: t.ID, AmountCents: t.PriceCents, Currency: t.Currency},
+	)
 	if err != nil {
 		return nil, customerr.New(customerr.TypeUpstream, "billing unavailable; repeat pay to reconcile", err)
 	}

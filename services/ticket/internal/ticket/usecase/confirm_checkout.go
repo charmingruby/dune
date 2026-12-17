@@ -26,7 +26,15 @@ func (u *Usecase) recordConfirmation(ctx context.Context, t *model.Checkout) (*m
 	if t.ConfirmationStatus == model.Registered {
 		return t, nil
 	}
-	err := u.confirmation.Register(ctx, client.ConfirmationInput{TicketID: t.ID, CustomerID: t.CustomerID, Code: *t.Code, Message: "Ticket confirmation: " + *t.Code})
+	err := u.confirmation.Register(
+		ctx,
+		client.ConfirmationInput{
+			TicketID:   t.ID,
+			CustomerID: t.CustomerID,
+			Code:       *t.Code,
+			Message:    "Ticket confirmation: " + *t.Code,
+		},
+	)
 	if err != nil {
 		logging.LoggerFromContext(ctx).Warn("confirmation remains pending", "ticket_id", t.ID, "error", err)
 		return t, customerr.New(customerr.TypeUpstream, "notification unavailable; repeat confirmation", err)

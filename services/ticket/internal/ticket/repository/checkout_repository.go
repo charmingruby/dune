@@ -37,7 +37,10 @@ func NewCheckoutRepository(db postgrex.Querier) (*CheckoutRepository, error) {
 	return &CheckoutRepository{stmts: stmts}, nil
 }
 
-func (r *CheckoutRepository) Reserve(ctx context.Context, eventID, lotID, customerID, id string) (*model.Checkout, error) {
+func (r *CheckoutRepository) Reserve(
+	ctx context.Context,
+	eventID, lotID, customerID, id string,
+) (*model.Checkout, error) {
 	return postgrex.One[model.Checkout](ctx, r.stmts, reserveCheckout, id, eventID, lotID, customerID)
 }
 
