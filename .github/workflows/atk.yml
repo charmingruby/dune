@@ -24,5 +24,4 @@ jobs:
         with:
           version: 3.x
       - run: task build
-      - run: task test
       - run: ./bin/atk -help

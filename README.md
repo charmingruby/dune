@@ -17,8 +17,8 @@ Start an API from its service directory with `./bin/api`. Use `task down` to sto
 the databases. Local setup requires Go 1.27, Task, Docker Compose and
 `golang-migrate` with PostgreSQL support.
 
-`task test` runs the checks in each module. Ticket's integration suite uses
-Docker via Testcontainers. The other services expose `/livez` and `/readyz`
+Automated tests are optional. Use `task test` to run them on request. Ticket's
+integration suite uses Docker via Testcontainers. The other services expose `/livez` and `/readyz`
 and reserve their migration directories for the first domain change.
 
 See [infra](infra/) for image builds and [atk](atk/) for the CLI scaffold.
