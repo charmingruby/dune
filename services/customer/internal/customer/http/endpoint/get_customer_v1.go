@@ -7,6 +7,7 @@ import (
 	"net/http"
 
 	"github.com/charmingruby/erebor/httpx"
+	"github.com/charmingruby/erebor/validator"
 
 	"github.com/charmingruby/dune/services/customer/internal/customer/usecase"
 )
@@ -14,6 +15,12 @@ import (
 func (e *Endpoint) GetCustomerV1(w http.ResponseWriter, r *http.Request) {
 	id, err := httpx.GetPathParam(r, "id")
 	if err != nil {
+		writeError(w, 400, "invalid_request", "invalid customer id")
+		return
+	}
+	if err := validator.Validate(struct {
+		ID string `validate:"required,uuid"`
+	}{ID: id}); err != nil {
 		writeError(w, 400, "invalid_request", "invalid customer id")
 		return
 	}

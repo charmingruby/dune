@@ -5,7 +5,7 @@ import (
 	"errors"
 	"net/http"
 
-	"github.com/charmingruby/dune/services/notification/internal/notification/client"
+	"github.com/charmingruby/dune/services/notification/internal/notification/usecase"
 )
 
 func write(w http.ResponseWriter, status int, v any) {
@@ -21,11 +21,11 @@ func writeError(w http.ResponseWriter, status int, code string) {
 }
 func handleError(w http.ResponseWriter, err error) {
 	switch {
-	case errors.Is(err, client.ErrNotFound):
+	case errors.Is(err, usecase.ErrCustomerNotFound):
 		writeError(w, 404, "not_found")
-	case errors.Is(err, client.ErrUpstreamTimeout):
+	case errors.Is(err, usecase.ErrUpstreamTimeout):
 		writeError(w, 504, "upstream_failure")
-	case errors.Is(err, client.ErrUpstream):
+	case errors.Is(err, usecase.ErrUpstream):
 		writeError(w, 502, "upstream_failure")
 	default:
 		writeError(w, 500, "internal_error")
