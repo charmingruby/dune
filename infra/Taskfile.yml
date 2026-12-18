@@ -11,12 +11,44 @@ tasks:
       - for: {var: DATABASE_SERVICES}
         cmd: docker compose -f ../services/{{.ITEM}}/docker-compose.yml up -d --wait
   down:
-    desc: Stop the four development databases
+    desc: Stop the four local development databases
     cmds:
       - for: {var: DATABASE_SERVICES}
         cmd: docker compose -f ../services/{{.ITEM}}/docker-compose.yml down
   images:
-    desc: Build the local development images
+    desc: Build development images
     cmds:
       - for: {var: IMAGE_MODULES}
         cmd: docker build -t dune/{{base .ITEM}}:dev ../{{.ITEM}}
+      - docker build -t dune/jwt-issuer:dev jwt-issuer
+  images:load:
+    desc: Load local images into the dune Kind cluster
+    cmd: kind load docker-image --name dune dune/ticket:dev dune/billing:dev dune/customer:dev dune/notification:dev dune/atk:dev dune/jwt-issuer:dev
+  cluster:up:
+    desc: Create the unmeshed dune Kind cluster
+    cmd: kind create cluster --name dune --config cluster.yaml --wait 180s
+  cluster:down:
+    desc: Delete the dune Kind cluster and its data
+    cmd: kind delete cluster --name dune
+  deploy:
+    desc: Deploy workloads, issue the ticket token and apply database migrations
+    cmd: sh scripts/deploy.sh
+  migrate:
+    desc: Apply service database migrations
+    cmd: sh scripts/migrate.sh
+  issuer:refresh:
+    desc: Refresh the ticket token and restart ticket if deployed
+    cmd: sh scripts/issuer.sh
+  mesh:install:
+    desc: Install Istio Ambient and strict mTLS on the dune cluster
+    cmd: sh scripts/ambient.sh
+  addons:install:
+    desc: Install pinned Istio sample observability addons
+    cmd: kubectl --context kind-dune apply -k istio
+  bootstrap:
+    desc: Create and deploy the unmeshed baseline
+    cmds:
+      - task: cluster:up
+      - task: images
+      - task: images:load
+      - task: deploy
