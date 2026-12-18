@@ -9,10 +9,10 @@
     "/v1/notifications": {
       "post": {
         "operationId": "createNotification",
-        "description": "Unique ticket_id; 200 created or existing snapshot unchanged on replay. Read customer name/email and persist snapshot; no actual email delivery. Missing customer 404; non-timeout upstream failure 502; upstream timeout 504.",
+        "description": "Unique ticket_id; 200 on creation and replay; existing snapshot unchanged on replay. Read customer name/email and persist snapshot; no actual email delivery. Missing customer 404; non-timeout upstream failure 502; upstream timeout 504.",
         "responses": {
           "200": {
-            "description": "Success (created resource or existing resource on idempotent replay)",
+            "description": "Existing snapshot unchanged on replay",
             "content": {
               "application/json": {
                 "schema": {
