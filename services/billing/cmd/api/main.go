@@ -15,6 +15,9 @@ import (
 	"github.com/jmoiron/sqlx"
 
 	"github.com/charmingruby/dune/services/billing/config"
+	"github.com/charmingruby/dune/services/billing/internal/billing/http/endpoint"
+	"github.com/charmingruby/dune/services/billing/internal/billing/repository"
+	"github.com/charmingruby/dune/services/billing/internal/billing/usecase"
 )
 
 const shutdownTimeout = 30 * time.Second
@@ -50,7 +53,13 @@ func run() error {
 	}
 	log.Info("postgres: connected")
 
-	srv, _ := httpx.NewServer(cfg.Port)
+	chargeRepo, err := repository.NewChargeRepository(db)
+	if err != nil {
+		log.Error("billing: repository initialization failed", "error", err)
+		return err
+	}
+	srv, router := httpx.NewServer(cfg.Port)
+	endpoint.New(router, usecase.New(chargeRepo))
 
 	shutdownErrCh := make(chan error, 1)
 	go shutdown(ctx, log, shutdownErrCh, srv, db)
