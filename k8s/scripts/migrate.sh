@@ -15,6 +15,7 @@ spec:
   backoffLimit: 3
   template:
     spec:
+      serviceAccountName: migrate
       restartPolicy: Never
       containers:
         - name: migrate
