@@ -1,0 +1,45 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: notification
+  namespace: notification
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: notification
+  template:
+    metadata:
+      labels:
+        app: notification
+    spec:
+      serviceAccountName: notification
+      initContainers:
+        - name: wait-for-postgres
+          image: postgres:16-alpine
+          command: ["sh", "-c", "until pg_isready -h postgres -U postgres -d notification; do sleep 2; done"]
+      containers:
+        - name: notification
+          image: dune/notification:dev
+          imagePullPolicy: IfNotPresent
+          ports:
+            - name: http
+              containerPort: 4003
+          env:
+            - name: PORT
+              value: "4003"
+            - name: DATABASE_URL
+              value: "postgres://postgres:postgres@postgres:5432/notification?sslmode=disable"
+            - name: CUSTOMER_URL
+              value: "http://customer.customer.svc.cluster.local:4002"
+          readinessProbe:
+            httpGet:
+              path: /readyz
+              port: http
+            periodSeconds: 3
+          livenessProbe:
+            httpGet:
+              path: /livez
+              port: http
+            initialDelaySeconds: 10
+            periodSeconds: 10

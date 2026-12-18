@@ -1,0 +1,122 @@
+version: "3"
+
+vars:
+  K: kubectl --context kind-dune
+  DATABASE_SERVICES: [ticket, billing, customer, notification]
+  IMAGE_APPS: [ticket, billing, customer, notification, threat]
+
+tasks:
+  default:
+    desc: Start or update the complete Dune cluster
+    cmds:
+      - task: up
+
+  up:
+    desc: Start or update the complete Dune cluster
+    cmds:
+      - task: cluster
+      - task: images
+      - task: mesh
+      - task: databases
+      - task: migrate
+      - task: issue-token
+      - task: workloads
+      - task: observe
+      - task: status
+
+  cluster:
+    internal: true
+    cmds:
+      - docker info >/dev/null
+      - task: create-cluster
+      - "{{.K}} cluster-info >/dev/null"
+      - "{{.K}} apply -k namespaces"
+
+  create-cluster:
+    internal: true
+    status:
+      - kind get clusters | grep -qx dune
+    cmd: kind create cluster --name dune --config cluster.yaml --wait 180s
+
+  images:
+    internal: true
+    dir: ..
+    cmds:
+      - for: {var: IMAGE_APPS}
+        cmd: docker build -t dune/{{.ITEM}}:dev -f apps/{{.ITEM}}/Dockerfile .
+      - docker build -t dune/jwt-issuer:dev apps/jwt-issuer
+      - kind load docker-image --name dune dune/ticket:dev dune/billing:dev dune/customer:dev dune/notification:dev dune/threat:dev dune/jwt-issuer:dev
+
+  mesh:
+    internal: true
+    cmds:
+      - istioctl --context kind-dune install -f infra/istio/ambient.yaml -y
+      - "{{.K}} -n istio-system rollout status daemonset/ztunnel --timeout=180s"
+      - "{{.K}} apply -k networking"
+      - for: [ticket, billing, customer, notification, threat]
+        cmd: "{{.K}} label namespace {{.ITEM}} istio.io/dataplane-mode=ambient --overwrite"
+
+  databases:
+    internal: true
+    cmds:
+      - for: {var: DATABASE_SERVICES}
+        cmd: "{{.K}} apply -k workloads/{{.ITEM}}/postgres"
+      - for: {var: DATABASE_SERVICES}
+        cmd: "{{.K}} -n {{.ITEM}} rollout status deployment/postgres --timeout=180s"
+
+  migrate:
+    internal: true
+    cmd: sh scripts/migrate.sh
+
+  issue-token:
+    internal: true
+    cmds:
+      - task: signing-key
+      - "{{.K}} apply -k workloads/jwt-issuer"
+      - "{{.K}} -n identity rollout restart deployment/jwt-issuer"
+      - "{{.K}} -n identity rollout status deployment/jwt-issuer --timeout=180s"
+      - cmd: >-
+          set -o pipefail;
+          {{.K}} -n identity exec deployment/jwt-issuer -- /issuer token |
+          {{.K}} -n ticket create secret generic billing-token --from-file=token=/dev/stdin --dry-run=client -o yaml |
+          {{.K}} apply -f -
+
+  signing-key:
+    internal: true
+    status:
+      - "{{.K}} -n identity get secret jwt-signing-key >/dev/null 2>&1"
+    cmd: >-
+      set -o pipefail;
+      openssl genpkey -algorithm RSA -pkeyopt rsa_keygen_bits:2048 2>/dev/null |
+      {{.K}} -n identity create secret generic jwt-signing-key --from-file=private.pem=/dev/stdin
+
+  token:
+    desc: Refresh the ticket billing token
+    cmds:
+      - task: issue-token
+      - "{{.K}} -n ticket rollout restart deployment/ticket"
+      - "{{.K}} -n ticket rollout status deployment/ticket --timeout=180s"
+
+  workloads:
+    internal: true
+    cmds:
+      - "{{.K}} apply -k workloads"
+      - for: {var: DATABASE_SERVICES}
+        cmd: "{{.K}} -n {{.ITEM}} rollout restart deployment/{{.ITEM}}"
+      - for: {var: DATABASE_SERVICES}
+        cmd: "{{.K}} -n {{.ITEM}} rollout status deployment/{{.ITEM}} --timeout=180s"
+
+  observe:
+    internal: true
+    cmds:
+      - "{{.K}} apply -k infra/istio"
+      - for: [prometheus, jaeger, kiali]
+        cmd: "{{.K}} -n istio-system rollout status deployment/{{.ITEM}} --timeout=180s"
+
+  status:
+    desc: Show Dune pods and migration jobs
+    cmd: "{{.K}} get pods,jobs -A"
+
+  down:
+    desc: Delete the Dune cluster and its data
+    cmd: kind delete cluster --name dune

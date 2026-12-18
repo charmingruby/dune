@@ -1,43 +1,47 @@
 version: "3"
 
 includes:
-  ticket: {taskfile: ./services/ticket/Taskfile.yml, dir: ./services/ticket}
-  billing: {taskfile: ./services/billing/Taskfile.yml, dir: ./services/billing}
-  customer: {taskfile: ./services/customer/Taskfile.yml, dir: ./services/customer}
-  notification: {taskfile: ./services/notification/Taskfile.yml, dir: ./services/notification}
-  atk: {taskfile: ./atk/Taskfile.yml, dir: ./atk}
-  infra: {taskfile: ./infra/Taskfile.yml, dir: ./infra}
+  k8s: {taskfile: ./k8s/Taskfile.yml, dir: ./k8s}
+  ticket: {taskfile: ./apps/ticket/Taskfile.yml, dir: ./apps/ticket}
+  billing: {taskfile: ./apps/billing/Taskfile.yml, dir: ./apps/billing}
+  customer: {taskfile: ./apps/customer/Taskfile.yml, dir: ./apps/customer}
+  notification: {taskfile: ./apps/notification/Taskfile.yml, dir: ./apps/notification}
+  jwt-issuer: {taskfile: ./apps/jwt-issuer/Taskfile.yml, dir: ./apps/jwt-issuer}
+  threat: {taskfile: ./apps/threat/Taskfile.yml, dir: ./apps/threat}
 
 vars:
-  SERVICES: [ticket, billing, customer, notification]
+  APPS: [ticket, billing, customer, notification, threat, jwt-issuer]
 
 tasks:
-  build:
-    desc: Build all services and atk
+  default:
+    desc: Start the complete Dune cluster
     cmds:
-      - for: {var: SERVICES}
-        task: "{{.ITEM}}:build"
-      - task: atk:build
-  test:
-    desc: Test all services and atk
-    cmds:
-      - for: {var: SERVICES}
-        task: "{{.ITEM}}:test"
-      - task: atk:test
-  lint:
-    desc: Lint all services
-    cmds:
-      - for: {var: SERVICES}
-        task: "{{.ITEM}}:lint"
+      - task: up
   up:
-    desc: Start the four local PostgreSQL instances
+    desc: Start or update the complete Dune cluster
     cmds:
-      - task: infra:up
+      - task: k8s:up
+  status:
+    desc: Show cluster workloads
+    cmds:
+      - task: k8s:status
   down:
-    desc: Stop the local PostgreSQL instances
+    desc: Delete the Dune cluster and its data
     cmds:
-      - task: infra:down
-  migrate:
-    desc: Apply the existing ticket migrations
+      - task: k8s:down
+  build:
+    desc: Build all Go services
     cmds:
-      - task: ticket:mig:up
+      - for: {var: APPS}
+        task: "{{.ITEM}}:build"
+  test:
+    desc: Test all Go services
+    cmds:
+      - for: {var: APPS}
+        task: "{{.ITEM}}:test"
+  lint:
+    desc: Lint application services
+    cmds:
+      - for: {var: APPS}
+        if: '{{and (ne .ITEM "threat") (ne .ITEM "jwt-issuer")}}'
+        task: "{{.ITEM}}:lint"

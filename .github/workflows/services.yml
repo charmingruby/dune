@@ -1,4 +1,4 @@
-name: Services
+name: Applications
 
 on:
   push:
@@ -18,16 +18,32 @@ jobs:
         service: [ticket, billing, customer, notification]
     defaults:
       run:
-        working-directory: services/${{ matrix.service }}
+        working-directory: apps/${{ matrix.service }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-go@v5
         with:
-          go-version-file: services/${{ matrix.service }}/go.mod
-          cache-dependency-path: services/${{ matrix.service }}/go.sum
+          go-version-file: apps/${{ matrix.service }}/go.mod
+          cache-dependency-path: apps/${{ matrix.service }}/go.sum
       - uses: arduino/setup-task@v2
         with:
           version: 3.x
       - run: go install github.com/golangci/golangci-lint/v2/cmd/golangci-lint@v2.13.1
       - run: task build
       - run: task lint
+
+  jwt-issuer:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: apps/jwt-issuer
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: apps/jwt-issuer/go.mod
+          cache: false
+      - uses: arduino/setup-task@v2
+        with:
+          version: 3.x
+      - run: task build
