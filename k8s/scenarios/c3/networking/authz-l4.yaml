@@ -1,7 +1,7 @@
 apiVersion: security.istio.io/v1
 kind: AuthorizationPolicy
 metadata:
-  name: allow-waypoint
+  name: allow-ticket
   namespace: billing
 spec:
   selector:
@@ -19,7 +19,7 @@ spec:
 apiVersion: security.istio.io/v1
 kind: AuthorizationPolicy
 metadata:
-  name: allow-waypoint
+  name: allow-ticket
   namespace: notification
 spec:
   selector:
@@ -37,7 +37,7 @@ spec:
 apiVersion: security.istio.io/v1
 kind: AuthorizationPolicy
 metadata:
-  name: allow-waypoint
+  name: allow-notification
   namespace: customer
 spec:
   selector:

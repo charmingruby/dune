@@ -13,9 +13,12 @@ waypoints for billing, notification and customer. Its billing policy validates
 the ticket JWT issuer, audience, subject and scope, and allows only
 `POST /v1/charges`. Waypoint access logs record HTTP policy decisions.
 
-C3 installs the pinned Gateway API CRDs before starting the mesh. Requests
-addressed directly to pod IPs retain C2 behavior in C3. Use C3b when its
-mandatory-waypoint configuration is available.
+C3 requires traffic to billing, notification and customer to arrive from
+their waypoint identities. Direct pod-IP requests to these workloads are
+denied at L4. C3 installs the pinned Gateway API CRDs before starting the mesh.
+The public ticket entry and database policies remain as in C2. See
+[Istio waypoint enforcement](https://istio.io/latest/docs/ambient/usage/waypoint/#require-traffic-to-traverse-the-waypoint)
+for the L4 identity requirement.
 
 All scenarios share the synthetic seed files in `data/` at the repository root. Seeding
 preserves existing rows. To reset C1 completely, run `task down` followed
