@@ -1,7 +1,7 @@
 # Local infrastructure
 
-The root `cluster.yaml` defines Kind. `namespaces/`, `workloads/` and
-`networking/` are applied with Kustomize. The default cluster is the C1 baseline: four independent service namespaces,
+`infra/cluster.yaml` defines Kind. The `namespaces/`, `workloads/` and
+`networking/` directories under `infra/` are applied with Kustomize. The default cluster is the C1 baseline: four independent service namespaces,
 service accounts and PostgreSQL volumes, with no mesh or network policies.
 The issuer runs in the identity namespace. All credentials and data are for
 this local experiment only.

@@ -26,7 +26,7 @@ tasks:
     cmd: kind load docker-image --name dune dune/ticket:dev dune/billing:dev dune/customer:dev dune/notification:dev dune/atk:dev dune/jwt-issuer:dev
   cluster:up:
     desc: Create the unmeshed dune Kind cluster
-    cmd: kind create cluster --name dune --config ../cluster.yaml --wait 180s
+    cmd: kind create cluster --name dune --config cluster.yaml --wait 180s
   cluster:down:
     desc: Delete the dune Kind cluster and its data
     cmd: kind delete cluster --name dune
@@ -44,7 +44,7 @@ tasks:
     cmd: sh scripts/ambient.sh
   addons:install:
     desc: Install pinned Istio sample observability addons
-    cmd: kubectl --context kind-dune apply -k addons
+    cmd: kubectl --context kind-dune apply -k istio
   bootstrap:
     desc: Create and deploy the unmeshed baseline
     cmds:
