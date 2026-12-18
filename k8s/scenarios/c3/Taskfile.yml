@@ -22,7 +22,7 @@ tasks:
   up:
     desc: Start or update C3
     preconditions:
-      - sh: test -f ../c2/networking/authz.yaml && test -f networking/waypoint.yaml
+      - sh: test -f ../c2/networking/authz-l4.yaml && test -f networking/waypoint.yaml
         msg: C2 and C3 policies are pending issues 10 and 11.
     cmds:
       - task: shared:cluster

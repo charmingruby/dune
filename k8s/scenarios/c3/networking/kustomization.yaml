@@ -3,6 +3,6 @@ kind: Kustomization
 resources:
   - ../../c2/networking
   - waypoint.yaml
-  - authz-transport.yaml
+  - authz-l4.yaml
   - auth.yaml
-  - authz-http.yaml
+  - authz-l7.yaml
