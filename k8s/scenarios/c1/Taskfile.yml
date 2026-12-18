@@ -1,0 +1,40 @@
+# yaml-language-server: $schema=https://taskfile.dev/schema.json
+
+version: "3"
+
+includes:
+  shared:
+    taskfile: ../../tasks/Taskfile.yml
+    dir: ../..
+    internal: true
+    vars:
+      SCENARIO: c1
+
+tasks:
+  default:
+    cmds:
+      - task: up
+
+  up:
+    desc: Start or update C1
+    cmds:
+      - task: shared:cluster
+      - task: shared:images
+      - task: shared:start-databases
+      - task: shared:migrate
+      - task: shared:seed
+      - task: shared:issue-token
+      - task: shared:workloads
+      - task: status
+
+  status:
+    cmds:
+      - task: shared:status
+
+  token:
+    cmds:
+      - task: shared:token
+
+  down:
+    cmds:
+      - task: shared:down

@@ -1,36 +1,17 @@
-# Local infrastructure
+# Kubernetes
 
-From the repository root, run `task up` or `task k8s:up`.
-Running `task` or `task k8s` also starts the complete stack.
+Run `task up` from the repository root to start C1. Select another scenario
+with `task up SCENARIO=c2` or `task up SCENARIO=c3`.
 
-The sequence creates or reuses the Kind cluster, builds and loads images,
-installs Istio Ambient and strict mTLS, starts PostgreSQL, applies migrations,
-starts the JWT issuer and applications, and installs observability addons.
-Rollouts are checked before proceeding. Repeating `task up` updates the
-running workloads while keeping the cluster and database volumes.
+Each scenario owns its task sequence and configuration in
+`scenarios/<scenario>/Taskfile.yml`. Reusable operations and their defaults
+live in `tasks/Taskfile.yml`. See [scenario configuration](scenarios/README.md).
 
-## Commands
+Use `task status` to inspect the selected cluster and `task k8s:token` to
+refresh its billing token. The token expires after 24 hours.
 
-| Command | Purpose |
-| --- | --- |
-| `task up` | Start or update the entire stack |
-| `task status` | Show pods and migration jobs |
-| `task k8s:token` | Refresh the ticket billing token |
-| `task down` | Delete the Kind cluster and all its data |
+`task down` deletes the selected cluster and its data.
 
-The issuer creates its signing key in a Kubernetes Secret. The ticket token
-expires after 24 hours. Refresh it before it expires with `task k8s:token`.
-
-## Prerequisites
-
-Docker, Kind, kubectl, Task, OpenSSL and Istio `istioctl` 1.31.0 are required.
-Access to container registries and the upstream Istio addon manifests is
-required. Kubernetes commands target `kind-dune` explicitly.
-
-Prometheus, Jaeger and Kiali run in `istio-system`. Open their dashboards
-with `istioctl --context kind-dune dashboard kiali`,
-`istioctl --context kind-dune dashboard jaeger` or
-`istioctl --context kind-dune dashboard prometheus`.
-
-The default stack uses Ambient with strict mTLS. It does not install C2 or C3
-authorization policies. All credentials and data are for local research.
+Docker, Kind, kubectl, Task and OpenSSL are required. C2 and C3 also require
+Istio `istioctl` 1.31.0 and access to upstream addon manifests. Those scenarios
+remain gated until their authorization policies are implemented.

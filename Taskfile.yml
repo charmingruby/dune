@@ -1,3 +1,5 @@
+# yaml-language-server: $schema=https://taskfile.dev/schema.json
+
 version: "3"
 
 includes:
@@ -10,6 +12,7 @@ includes:
   threat: {taskfile: ./apps/threat/Taskfile.yml, dir: ./apps/threat}
 
 vars:
+  SCENARIO: '{{.SCENARIO | default "c1"}}'
   APPS: [ticket, billing, customer, notification, threat, jwt-issuer]
 
 tasks:
@@ -21,14 +24,17 @@ tasks:
     desc: Start or update the complete Dune cluster
     cmds:
       - task: k8s:up
+        vars: {SCENARIO: "{{.SCENARIO}}"}
   status:
     desc: Show cluster workloads
     cmds:
       - task: k8s:status
+        vars: {SCENARIO: "{{.SCENARIO}}"}
   down:
     desc: Delete the Dune cluster and its data
     cmds:
       - task: k8s:down
+        vars: {SCENARIO: "{{.SCENARIO}}"}
   build:
     desc: Build all Go services
     cmds:

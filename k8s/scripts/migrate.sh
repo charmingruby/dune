@@ -1,8 +1,8 @@
 #!/bin/sh
 set -eu
 cd "$(dirname "$0")/../.."
-k() { kubectl --context kind-dune "$@"; }
-for service in ticket billing customer notification; do
+k() { kubectl --context "${K8S_CONTEXT:-kind-dune}" "$@"; }
+for service in ${MIGRATION_SERVICES:-ticket billing customer notification}; do
   k -n "$service" create configmap migrations --from-file="apps/$service/db/migration" --dry-run=client -o yaml | k apply -f -
   k -n "$service" delete job migrate --ignore-not-found --wait=true
   k apply -f - <<MANIFEST
