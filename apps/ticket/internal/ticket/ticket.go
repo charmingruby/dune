@@ -17,7 +17,11 @@ func New(r chi.Router, db *sqlx.DB, cfg *config.Config) error {
 	if err != nil {
 		return err
 	}
-	uc := usecase.New(repo, billing.NewHTTP(cfg.BillingURL, cfg.BillingToken), confirmation.NewHTTP(cfg.NotificationURL))
+	uc := usecase.New(
+		repo,
+		billing.NewHTTP(cfg.BillingURL, cfg.BillingToken),
+		confirmation.NewHTTP(cfg.NotificationURL),
+	)
 	endpoint.New(r, uc)
 	return nil
 }

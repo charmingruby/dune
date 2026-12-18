@@ -11,6 +11,10 @@ type Usecase struct {
 	confirmation client.ConfirmationRecorder
 }
 
-func New(repo *repository.CheckoutRepository, billing client.Billing, confirmation client.ConfirmationRecorder) *Usecase {
+func New(
+	repo *repository.CheckoutRepository,
+	billing client.Billing,
+	confirmation client.ConfirmationRecorder,
+) *Usecase {
 	return &Usecase{checkoutRepo: repo, billing: billing, confirmation: confirmation}
 }

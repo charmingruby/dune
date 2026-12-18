@@ -28,7 +28,11 @@ func NewHTTP(baseURL string) *HTTP {
 }
 
 func (n *HTTP) Register(ctx context.Context, input api.CreateNotificationRequest) error {
-	result, err := httpx.Do[api.NotificationResponse](ctx, n.client, httpx.Request{Method: http.MethodPost, URL: "/v1/notifications", Body: input, ExpectedStatus: http.StatusOK})
+	result, err := httpx.Do[api.NotificationResponse](
+		ctx,
+		n.client,
+		httpx.Request{Method: http.MethodPost, URL: "/v1/notifications", Body: input, ExpectedStatus: http.StatusOK},
+	)
 	if err != nil {
 		return err
 	}

@@ -8,6 +8,7 @@ import (
 	"github.com/charmingruby/erebor/httpx"
 
 	"github.com/chairmanruby/dune/api"
+
 	"github.com/charmingruby/dune/apps/customer/internal/customer/usecase"
 )
 
@@ -24,7 +25,11 @@ func (e *Endpoint) GetCustomerV1(w http.ResponseWriter, r *http.Request) {
 	}
 	if err != nil {
 		slog.ErrorContext(r.Context(), "customer lookup failed", "error", err)
-		httpx.WriteErrorResponse(w, http.StatusInternalServerError, httpx.ErrorResponse{Message: "Internal Server Error"})
+		httpx.WriteErrorResponse(
+			w,
+			http.StatusInternalServerError,
+			httpx.ErrorResponse{Message: "Internal Server Error"},
+		)
 		return
 	}
 	httpx.WriteOKResponse(w, api.CustomerResponse{

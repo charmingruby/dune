@@ -24,10 +24,18 @@ func handleError(w http.ResponseWriter, err error) {
 	case errors.Is(err, usecase.ErrCustomerNotFound):
 		httpx.WriteErrorResponse(w, http.StatusNotFound, httpx.ErrorResponse{Message: "customer not found"})
 	case errors.Is(err, usecase.ErrUpstreamTimeout):
-		httpx.WriteErrorResponse(w, http.StatusGatewayTimeout, httpx.ErrorResponse{Message: "customer upstream timeout"})
+		httpx.WriteErrorResponse(
+			w,
+			http.StatusGatewayTimeout,
+			httpx.ErrorResponse{Message: "customer upstream timeout"},
+		)
 	case errors.Is(err, usecase.ErrUpstream):
 		httpx.WriteErrorResponse(w, http.StatusBadGateway, httpx.ErrorResponse{Message: "customer upstream failure"})
 	default:
-		httpx.WriteErrorResponse(w, http.StatusInternalServerError, httpx.ErrorResponse{Message: "Internal Server Error"})
+		httpx.WriteErrorResponse(
+			w,
+			http.StatusInternalServerError,
+			httpx.ErrorResponse{Message: "Internal Server Error"},
+		)
 	}
 }

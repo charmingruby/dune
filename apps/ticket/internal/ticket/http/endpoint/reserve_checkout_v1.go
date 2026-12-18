@@ -6,6 +6,7 @@ import (
 	"github.com/charmingruby/erebor/httpx"
 
 	"github.com/chairmanruby/dune/api"
+
 	"github.com/charmingruby/dune/apps/ticket/internal/ticket/usecase"
 )
 
