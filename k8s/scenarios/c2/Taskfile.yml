@@ -18,7 +18,7 @@ tasks:
   up:
     desc: Start or update C2
     preconditions:
-      - sh: test -f networking/authorization.yaml
+      - sh: test -f networking/authz.yaml
         msg: C2 authorization policies are pending issue 10.
     cmds:
       - task: shared:cluster
