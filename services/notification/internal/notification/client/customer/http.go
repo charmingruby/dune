@@ -35,6 +35,10 @@ func (h *HTTP) Read(ctx context.Context, id string) (*client.Customer, error) {
 		httpx.Request{Method: http.MethodGet, URL: "/v1/customers/" + id, ExpectedStatus: 200},
 	)
 	if err != nil {
+		var timeout interface{ Timeout() bool }
+		if errors.Is(err, context.DeadlineExceeded) || (errors.As(err, &timeout) && timeout.Timeout()) {
+			return nil, fmt.Errorf("%w: %w", client.ErrUpstreamTimeout, err)
+		}
 		if errors.Is(err, httpx.ErrUnexpectedStatusCode) &&
 			strings.HasPrefix(err.Error(), "unexpected status code: got 404,") {
 			return nil, client.ErrNotFound

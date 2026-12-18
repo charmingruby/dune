@@ -7,6 +7,7 @@ import (
 
 var ErrNotFound = errors.New("customer not found")
 var ErrUpstream = errors.New("customer upstream failure")
+var ErrUpstreamTimeout = errors.New("customer upstream timeout")
 
 type Customer struct {
 	Name  string `json:"name"`

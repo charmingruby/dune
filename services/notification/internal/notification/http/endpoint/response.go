@@ -1,10 +1,8 @@
 package endpoint
 
 import (
-	"context"
 	"encoding/json"
 	"errors"
-	"net"
 	"net/http"
 
 	"github.com/charmingruby/dune/services/notification/internal/notification/client"
@@ -22,11 +20,10 @@ func writeError(w http.ResponseWriter, status int, code string) {
 	}{code, http.StatusText(status)})
 }
 func handleError(w http.ResponseWriter, err error) {
-	var timeout net.Error
 	switch {
 	case errors.Is(err, client.ErrNotFound):
 		writeError(w, 404, "not_found")
-	case errors.Is(err, context.DeadlineExceeded) || (errors.As(err, &timeout) && timeout.Timeout()):
+	case errors.Is(err, client.ErrUpstreamTimeout):
 		writeError(w, 504, "upstream_failure")
 	case errors.Is(err, client.ErrUpstream):
 		writeError(w, 502, "upstream_failure")

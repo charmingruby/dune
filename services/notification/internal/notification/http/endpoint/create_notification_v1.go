@@ -29,7 +29,7 @@ func (e *Endpoint) CreateNotificationV1(w http.ResponseWriter, r *http.Request) 
 		writeError(w, 400, "invalid_request")
 		return
 	}
-	n, created, err := e.uc.Create(
+	n, _, err := e.uc.Create(
 		r.Context(),
 		model.Notification{TicketID: in.TicketID, CustomerID: in.CustomerID, Code: in.Code, Message: in.Message},
 	)
@@ -37,9 +37,5 @@ func (e *Endpoint) CreateNotificationV1(w http.ResponseWriter, r *http.Request) 
 		handleError(w, err)
 		return
 	}
-	status := 200
-	if created {
-		status = 201
-	}
-	write(w, status, n)
+	write(w, http.StatusOK, n)
 }
