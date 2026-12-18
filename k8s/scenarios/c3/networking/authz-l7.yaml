@@ -1,0 +1,65 @@
+apiVersion: security.istio.io/v1
+kind: AuthorizationPolicy
+metadata:
+  name: billing-http
+  namespace: billing
+spec:
+  targetRefs:
+    - group: ""
+      kind: Service
+      name: billing
+  action: ALLOW
+  rules:
+    - from:
+        - source:
+            principals: ["cluster.local/ns/ticket/sa/ticket"]
+            requestPrincipals: ["https://dune.local/*"]
+      to:
+        - operation:
+            methods: ["POST"]
+            paths: ["/v1/charges"]
+      when:
+        - key: request.auth.claims[sub]
+          values: ["ticket"]
+        - key: request.auth.claims[scope]
+          values: ["charge:create"]
+---
+apiVersion: security.istio.io/v1
+kind: AuthorizationPolicy
+metadata:
+  name: notification-http
+  namespace: notification
+spec:
+  targetRefs:
+    - group: ""
+      kind: Service
+      name: notification
+  action: ALLOW
+  rules:
+    - from:
+        - source:
+            principals: ["cluster.local/ns/ticket/sa/ticket"]
+      to:
+        - operation:
+            methods: ["POST"]
+            paths: ["/v1/notifications"]
+---
+apiVersion: security.istio.io/v1
+kind: AuthorizationPolicy
+metadata:
+  name: customer-http
+  namespace: customer
+spec:
+  targetRefs:
+    - group: ""
+      kind: Service
+      name: customer
+  action: ALLOW
+  rules:
+    - from:
+        - source:
+            principals: ["cluster.local/ns/notification/sa/notification"]
+      to:
+        - operation:
+            methods: ["GET"]
+            paths: ["/v1/customers/{*}"]

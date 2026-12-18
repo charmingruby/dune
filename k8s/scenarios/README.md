@@ -8,8 +8,14 @@ Add Kustomize patches in a scenario's directories to customize it.
 
 `task up` starts C1 in `dune-c1`. Use `task up SCENARIO=c2` or
 `task up SCENARIO=c3` once their policies have been implemented.
-C2 and C3 startup is currently gated on the policy manifests from issues
-#10 and #11.
+C2 enforces service identities at ztunnel. C3 adds service-addressed
+waypoints for billing, notification and customer. Its billing policy validates
+the ticket JWT issuer, audience, subject and scope, and allows only
+`POST /v1/charges`. Waypoint access logs record HTTP policy decisions.
+
+C3 installs the pinned Gateway API CRDs before starting the mesh. Requests
+addressed directly to pod IPs retain C2 behavior in C3. Use C3b when its
+mandatory-waypoint configuration is available.
 
 All scenarios share the synthetic seed files in `data/` at the repository root. Seeding
 preserves existing rows. To reset C1 completely, run `task down` followed

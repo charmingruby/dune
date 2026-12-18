@@ -2,6 +2,10 @@
 
 version: "3"
 
+vars:
+  K: kubectl --context kind-dune-c3
+  GATEWAY_API: https://github.com/kubernetes-sigs/gateway-api/releases/download/v1.7.0/experimental-install.yaml
+
 includes:
   shared:
     taskfile: ../../tasks/Taskfile.yml
@@ -18,12 +22,14 @@ tasks:
   up:
     desc: Start or update C3
     preconditions:
-      - sh: test -f ../c2/networking/authorization.yaml && test -f networking/waypoint.yaml
+      - sh: test -f ../c2/networking/authz-l4.yaml && test -f networking/waypoint.yaml
         msg: C2 and C3 policies are pending issues 10 and 11.
     cmds:
       - task: shared:cluster
       - task: shared:images
+      - task: gateway-api
       - task: shared:mesh
+      - task: waypoints
       - task: shared:start-databases
       - task: shared:migrate
       - task: shared:seed
@@ -31,6 +37,20 @@ tasks:
       - task: shared:workloads
       - task: shared:observe
       - task: status
+
+  gateway-api:
+    internal: true
+    cmds:
+      - "{{.K}} apply --server-side -f {{.GATEWAY_API}}"
+      - "{{.K}} wait --for=condition=Established crd/gateways.gateway.networking.k8s.io --timeout=120s"
+
+  waypoints:
+    internal: true
+    cmds:
+      - for: [billing, notification, customer]
+        cmd: "{{.K}} -n {{.ITEM}} wait --for=condition=Programmed gateway/waypoint --timeout=180s"
+      - for: [billing, notification, customer]
+        cmd: "{{.K}} -n {{.ITEM}} rollout status deployment/waypoint --timeout=180s"
 
   status:
     cmds:

@@ -375,6 +375,9 @@
       "exp"
     ],
     "properties": {
+      "iss": {
+        "const": "https://dune.local"
+      },
       "sub": {
         "const": "ticket"
       },

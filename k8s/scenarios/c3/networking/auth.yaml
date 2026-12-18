@@ -1,0 +1,14 @@
+apiVersion: security.istio.io/v1
+kind: RequestAuthentication
+metadata:
+  name: billing-jwt
+  namespace: billing
+spec:
+  targetRefs:
+    - group: ""
+      kind: Service
+      name: billing
+  jwtRules:
+    - issuer: https://dune.local
+      audiences: ["billing"]
+      jwksUri: http://jwt-issuer.identity.svc.cluster.local:8080/jwks
