@@ -2,8 +2,10 @@ package repository
 
 import (
 	"context"
-	"github.com/charmingruby/dune/services/customer/internal/customer/model"
+
 	"github.com/charmingruby/erebor/store/postgrex"
+
+	"github.com/charmingruby/dune/services/customer/internal/customer/model"
 )
 
 const findCustomer = "find customer"

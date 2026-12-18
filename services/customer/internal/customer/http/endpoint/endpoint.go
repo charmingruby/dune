@@ -1,8 +1,9 @@
 package endpoint
 
 import (
-	"github.com/charmingruby/dune/services/customer/internal/customer/usecase"
 	"github.com/go-chi/chi/v5"
+
+	"github.com/charmingruby/dune/services/customer/internal/customer/usecase"
 )
 
 type Endpoint struct{ uc *usecase.Usecase }

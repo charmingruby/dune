@@ -3,11 +3,13 @@ package endpoint
 import (
 	"encoding/json"
 	"errors"
-	"github.com/charmingruby/dune/services/customer/internal/customer/usecase"
-	"github.com/charmingruby/erebor/httpx"
 	"log/slog"
 	"net/http"
 	"uuid"
+
+	"github.com/charmingruby/erebor/httpx"
+
+	"github.com/charmingruby/dune/services/customer/internal/customer/usecase"
 )
 
 func (e *Endpoint) GetCustomerV1(w http.ResponseWriter, r *http.Request) {
