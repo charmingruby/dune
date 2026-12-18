@@ -3,7 +3,7 @@
   "info": {
     "title": "Dune ticket",
     "version": "1.0.0",
-    "description": "Synchronous HTTP/JSON; outbound timeout 2 seconds, no automatic client retry. Business rules live in services; authorization lives in infrastructure. Policy 401/403 responses are proxy-owned and may be text/plain, never application not_found evidence. Lists are unpaginated arrays in this PoC. IDs are UUIDs, money positive integer cents, currency uppercase ISO 4217. Unknown JSON properties are rejected."
+    "description": "Synchronous HTTP/JSON; outbound timeout 2 seconds, no automatic client retry. Business rules live in services; authorization lives in infrastructure. Policy 401/403 responses are proxy-owned and may be text/plain, never application not_found evidence. Lists are unpaginated arrays in this PoC. IDs are UUIDs, money positive integer cents, currency uppercase ISO 4217. Unknown JSON properties are accepted and ignored."
   },
   "paths": {
     "/v1/tickets": {
@@ -22,11 +22,11 @@
             }
           },
           "400": {
-            "description": "Invalid request",
+            "description": "Invalid JSON or request validation failure",
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/Error"
+                  "$ref": "#/components/schemas/RequestValidationError"
                 }
               }
             }
@@ -58,7 +58,7 @@
             "application/json": {
               "schema": {
                 "type": "object",
-                "additionalProperties": false,
+                "additionalProperties": true,
                 "required": [
                   "event_id",
                   "lot_id",
@@ -514,6 +514,48 @@
                 ]
               }
             }
+          }
+        }
+      },
+      "RequestValidationError": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "message"
+        ],
+        "properties": {
+          "message": {
+            "type": "string",
+            "minLength": 1
+          },
+          "fields": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/FieldError"
+            }
+          }
+        }
+      },
+      "FieldError": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "field",
+          "code",
+          "message"
+        ],
+        "properties": {
+          "field": {
+            "type": "string",
+            "minLength": 1
+          },
+          "code": {
+            "type": "string",
+            "minLength": 1
+          },
+          "message": {
+            "type": "string",
+            "minLength": 1
           }
         }
       }

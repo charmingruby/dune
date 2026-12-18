@@ -32,6 +32,10 @@ curl -i -H 'Content-Type: application/json' http://localhost:4003/v1/notificatio
 
 Repeat the POST with changed code/message and compare the complete response.
 Change the customer record and repeat again: name/email must remain unchanged.
-Unknown fields, malformed UUIDs and blank code/message return 400; missing
-customer returns 404; customer failures return 502 and timeouts return 504.
-Database failures return 500. Health probes are /livez and /readyz.
+Unknown JSON fields are accepted and ignored. Invalid JSON and field validation
+failures (including malformed or missing UUIDs) return 400 with Erebor's
+validation body: `{"message":"..."}` or, when fields fail validation,
+`{"message":"...","fields":[{"field":"...","code":"...","message":"..."}]}`.
+Blank code/message after trimming return the `{"code":"invalid_request","message":"Bad Request"}`
+body. Missing customers return 404; customer failures return 502 and timeouts
+return 504. Database failures return 500. Health probes are /livez and /readyz.
