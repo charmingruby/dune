@@ -36,6 +36,8 @@ Unknown JSON fields are accepted and ignored. Invalid JSON and field validation
 failures (including malformed or missing UUIDs) return 400 with Erebor's
 validation body: `{"message":"..."}` or, when fields fail validation,
 `{"message":"...","fields":[{"field":"...","code":"...","message":"..."}]}`.
-Blank code/message after trimming return the `{"code":"invalid_request","message":"Bad Request"}`
-body. Missing customers return 404; customer failures return 502 and timeouts
-return 504. Database failures return 500. Health probes are /livez and /readyz.
+Whitespace-only code/message (for example spaces) pass the length check and
+return the `{"code":"invalid_request","message":"Bad Request"}` body; empty
+strings fail validation and use the validation body above. Missing customers
+return 404; customer failures return 502 and timeouts return 504. Database
+failures return 500. Health probes are /livez and /readyz.
