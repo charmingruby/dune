@@ -15,6 +15,7 @@ import (
 	"github.com/jmoiron/sqlx"
 
 	"github.com/charmingruby/dune/services/customer/config"
+	"github.com/charmingruby/dune/services/customer/internal/customer"
 )
 
 const shutdownTimeout = 30 * time.Second
@@ -50,7 +51,12 @@ func run() error {
 	}
 	log.Info("postgres: connected")
 
-	srv, _ := httpx.NewServer(cfg.Port)
+	srv, router := httpx.NewServer(cfg.Port)
+	if err := customer.New(router, db); err != nil {
+		log.Error("customer: module error", "error", err)
+		_ = db.Close()
+		return err
+	}
 
 	shutdownErrCh := make(chan error, 1)
 	go shutdown(ctx, log, shutdownErrCh, srv, db)
