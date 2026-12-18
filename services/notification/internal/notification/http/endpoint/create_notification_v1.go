@@ -22,14 +22,14 @@ func (r *CreateNotificationV1Request) UnmarshalJSON(data []byte) error {
 	return jsonv2.Unmarshal(data, (*payload)(r), jsonv2.RejectUnknownMembers(true))
 }
 
-type parseResponseWriter struct {
+type contractWriter struct {
 	http.ResponseWriter
 	status int
 }
 
-func (w *parseResponseWriter) WriteHeader(status int) { w.status = status }
+func (w *contractWriter) WriteHeader(status int) { w.status = status }
 
-func (w *parseResponseWriter) Write(body []byte) (int, error) {
+func (w *contractWriter) Write(body []byte) (int, error) {
 	if w.status >= http.StatusBadRequest {
 		writeError(w.ResponseWriter, w.status, "invalid_request")
 		return len(body), nil
@@ -40,10 +40,11 @@ func (w *parseResponseWriter) Write(body []byte) (int, error) {
 
 func (e *Endpoint) CreateNotificationV1(w http.ResponseWriter, r *http.Request) {
 	r.Body = http.MaxBytesReader(w, r.Body, 1<<20)
-	request, err := httpx.ParseRequest[CreateNotificationV1Request](&parseResponseWriter{ResponseWriter: w}, r)
+	request, err := httpx.ParseRequest[CreateNotificationV1Request](&contractWriter{ResponseWriter: w}, r)
 	if err != nil {
 		return
 	}
+
 	if strings.TrimSpace(request.Code) == "" || strings.TrimSpace(request.Message) == "" {
 		writeError(w, http.StatusBadRequest, "invalid_request")
 		return
@@ -62,5 +63,6 @@ func (e *Endpoint) CreateNotificationV1(w http.ResponseWriter, r *http.Request) 
 		handleError(w, err)
 		return
 	}
+
 	httpx.WriteOKResponse(w, n)
 }

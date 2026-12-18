@@ -8,5 +8,6 @@ func (e *Endpoint) ListNotificationsV1(w http.ResponseWriter, r *http.Request) {
 		handleError(w, err)
 		return
 	}
+
 	write(w, 200, n)
 }

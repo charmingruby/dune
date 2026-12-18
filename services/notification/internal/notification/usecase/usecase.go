@@ -24,10 +24,6 @@ func New(r *repository.NotificationRepository, c client.CustomerReader) *Usecase
 	return &Usecase{r, c}
 }
 
-func internalError(operation string, err error) error {
-	return fmt.Errorf("%w: %s: %w", ErrInternal, operation, err)
-}
-
 func mapCustomerError(err error) error {
 	switch {
 	case errors.Is(err, client.ErrNotFound):
@@ -37,6 +33,6 @@ func mapCustomerError(err error) error {
 	case errors.Is(err, client.ErrUpstream):
 		return ErrUpstream
 	default:
-		return internalError("read customer", err)
+		return fmt.Errorf("%w: read customer: %w", ErrInternal, err)
 	}
 }
