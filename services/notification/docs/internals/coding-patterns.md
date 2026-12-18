@@ -4,6 +4,10 @@ Implementation reference for a domain feature. Rules below are the pattern; code
 
 > **Module structure**: see [architecture.md](./architecture.md).
 
+## Service module boundary
+
+Each `services/<service>` directory is a separate Go module. Source links to `services/ticket/internal/...` below are examples only; Go forbids importing those `internal` packages from sibling services. Keep error classification and API-envelope mapping within this service, and do not add an `internal/shared` package solely to copy ticket helpers into a service with one domain. The ticket-only `core.Model` and `customerr` examples are not public Erebor APIs; use service-local domain constructors and typed usecase errors while preserving this module's published contract.
+
 ## Readability
 
 - Separate logical steps with a blank line: setup, validation, domain work, persistence/publishing, and response/return. This applies to constructors, handlers, usecases, adapters, and tests.

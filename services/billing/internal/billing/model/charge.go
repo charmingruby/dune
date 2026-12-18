@@ -1,7 +1,6 @@
 package model
 
 import (
-	"errors"
 	"time"
 
 	"github.com/google/uuid"
@@ -13,8 +12,6 @@ const (
 	PaidStatus     ChargeStatus = "paid"
 	RefundedStatus ChargeStatus = "refunded"
 )
-
-var ErrInvalidChargeStatus = errors.New("invalid charge status")
 
 type Charge struct {
 	CreatedAt   time.Time    `db:"created_at"   json:"created_at"`
@@ -32,28 +29,23 @@ type NewChargeInput struct {
 	AmountCents int64
 }
 
-func NewCharge(input NewChargeInput) *Charge {
+func NewCharge(input NewChargeInput) (*Charge, error) {
+	id, err := uuid.NewV7()
+	if err != nil {
+		return nil, err
+	}
 	now := time.Now().UTC()
 	return &Charge{
-		ID:          uuid.NewString(),
+		ID:          id.String(),
 		CreatedAt:   now,
 		UpdatedAt:   now,
 		TicketID:    input.TicketID,
 		AmountCents: input.AmountCents,
 		Currency:    input.Currency,
 		Status:      PaidStatus,
-	}
+	}, nil
 }
 
-func (c *Charge) Refund() error {
-	if c.Status != PaidStatus {
-		return ErrInvalidChargeStatus
-	}
-
-	c.Status = RefundedStatus
-	c.UpdatedAt = time.Now().UTC()
-
-	return nil
+func (s ChargeStatus) Valid() bool {
+	return s == PaidStatus || s == RefundedStatus
 }
-
-var _ = time.Time{}

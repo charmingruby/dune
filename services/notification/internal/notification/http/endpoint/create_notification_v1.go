@@ -1,41 +1,46 @@
 package endpoint
 
 import (
-	"encoding/json"
-	"io"
 	"net/http"
-	"regexp"
 	"strings"
 
-	"github.com/charmingruby/dune/services/notification/internal/notification/model"
+	"github.com/charmingruby/erebor/httpx"
+
+	"github.com/charmingruby/dune/services/notification/internal/notification/usecase"
 )
 
-var uuid = regexp.MustCompile(`(?i)^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$`)
+type CreateNotificationV1Request struct {
+	TicketID   string `json:"ticket_id"   validate:"required,uuid"`
+	CustomerID string `json:"customer_id" validate:"required,uuid"`
+	Code       string `json:"code"        validate:"required,min=1"`
+	Message    string `json:"message"     validate:"required,min=1"`
+}
 
 func (e *Endpoint) CreateNotificationV1(w http.ResponseWriter, r *http.Request) {
-	var in struct {
-		TicketID   string `json:"ticket_id"`
-		CustomerID string `json:"customer_id"`
-		Code       string `json:"code"`
-		Message    string `json:"message"`
-	}
-	d := json.NewDecoder(http.MaxBytesReader(w, r.Body, 1<<20))
-	d.DisallowUnknownFields()
-	err := d.Decode(&in)
-	if err != nil || d.Decode(new(any)) != io.EOF || !uuid.MatchString(in.TicketID) ||
-		!uuid.MatchString(in.CustomerID) ||
-		strings.TrimSpace(in.Code) == "" ||
-		strings.TrimSpace(in.Message) == "" {
-		writeError(w, 400, "invalid_request")
+	r.Body = http.MaxBytesReader(w, r.Body, 1<<20)
+	request, err := httpx.ParseRequest[CreateNotificationV1Request](w, r)
+	if err != nil {
 		return
 	}
+
+	if strings.TrimSpace(request.Code) == "" || strings.TrimSpace(request.Message) == "" {
+		writeError(w, http.StatusBadRequest, "invalid_request")
+		return
+	}
+
 	n, _, err := e.uc.Create(
 		r.Context(),
-		model.Notification{TicketID: in.TicketID, CustomerID: in.CustomerID, Code: in.Code, Message: in.Message},
+		usecase.CreateNotificationInput{
+			TicketID:   request.TicketID,
+			CustomerID: request.CustomerID,
+			Code:       request.Code,
+			Message:    request.Message,
+		},
 	)
 	if err != nil {
 		handleError(w, err)
 		return
 	}
-	write(w, http.StatusOK, n)
+
+	httpx.WriteOKResponse(w, n)
 }

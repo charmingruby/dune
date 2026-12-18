@@ -5,6 +5,11 @@ specified in [api/openapi.json](api/openapi.json). Production startup registers
 these checkout routes; the original Lab helpdesk code and its existing tests
 remain as an unregistered template reference.
 
+Unknown JSON properties on reservation requests are accepted and ignored.
+Invalid JSON and request-field validation failures return 400 with Erebor's
+`{"message":"..."}` or `{"message":"...","fields":[{"field":"...","code":"...","message":"..."}]}`
+body. Path and business errors keep the `{"code":"...","message":"..."}` envelope.
+
 From the repository root:
 
 ```sh
