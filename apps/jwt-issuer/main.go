@@ -17,6 +17,7 @@ import (
 )
 
 const keyID = "dune-ticket"
+const issuer = "https://dune.local"
 
 var encoding = base64.RawURLEncoding
 
@@ -65,7 +66,7 @@ func main() {
 func sign(key *rsa.PrivateKey) (string, error) {
 	now := time.Now().Unix()
 	claims, err := json.Marshal(map[string]any{
-		"sub": "ticket", "aud": "billing", "scope": "charge:create",
+		"iss": issuer, "sub": "ticket", "aud": "billing", "scope": "charge:create",
 		"iat": now, "exp": now + 86400,
 	})
 	if err != nil {

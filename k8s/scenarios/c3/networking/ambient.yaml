@@ -3,6 +3,7 @@ kind: IstioOperator
 spec:
   profile: ambient
   meshConfig:
+    accessLogFile: /dev/stdout
     enableTracing: true
     defaultConfig:
       tracing:
