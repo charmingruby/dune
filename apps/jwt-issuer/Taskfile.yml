@@ -1,0 +1,9 @@
+version: "3"
+
+tasks:
+  build:
+    desc: Build the JWT issuer
+    cmd: go build -trimpath -o bin/issuer .
+  test:
+    desc: Run JWT issuer Go checks
+    cmd: go test -race ./...

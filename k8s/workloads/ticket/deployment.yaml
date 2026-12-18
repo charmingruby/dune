@@ -1,0 +1,52 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ticket
+  namespace: ticket
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: ticket
+  template:
+    metadata:
+      labels:
+        app: ticket
+    spec:
+      serviceAccountName: ticket
+      initContainers:
+        - name: wait-for-postgres
+          image: postgres:16-alpine
+          command: ["sh", "-c", "until pg_isready -h postgres -U postgres -d ticket; do sleep 2; done"]
+      containers:
+        - name: ticket
+          image: dune/ticket:dev
+          imagePullPolicy: IfNotPresent
+          ports:
+            - name: http
+              containerPort: 4000
+          env:
+            - name: PORT
+              value: "4000"
+            - name: DATABASE_URL
+              value: "postgres://postgres:postgres@postgres:5432/ticket?sslmode=disable"
+            - name: BILLING_URL
+              value: "http://billing.billing.svc.cluster.local:4001"
+            - name: NOTIFICATION_URL
+              value: "http://notification.notification.svc.cluster.local:4003"
+            - name: BILLING_TOKEN
+              valueFrom:
+                secretKeyRef:
+                  name: billing-token
+                  key: token
+          readinessProbe:
+            httpGet:
+              path: /readyz
+              port: http
+            periodSeconds: 3
+          livenessProbe:
+            httpGet:
+              path: /livez
+              port: http
+            initialDelaySeconds: 10
+            periodSeconds: 10

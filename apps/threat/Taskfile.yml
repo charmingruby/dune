@@ -1,0 +1,9 @@
+version: "3"
+
+tasks:
+  build:
+    desc: Build the threat CLI
+    cmd: go build -trimpath -o bin/threat ./cmd/threat
+  test:
+    desc: Run the threat Go checks
+    cmd: go test -race ./...

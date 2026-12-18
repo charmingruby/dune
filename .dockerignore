@@ -1,0 +1,8 @@
+.git
+**/.git
+**/.agents
+**/.codex
+**/.env
+**/.env.*
+**/bin
+**/node_modules

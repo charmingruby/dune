@@ -1,9 +1,0 @@
-version: "3"
-
-tasks:
-  build:
-    desc: Build the atk CLI
-    cmd: go build -trimpath -o bin/atk ./cmd/atk
-  test:
-    desc: Run the atk Go checks
-    cmd: go test -race ./...
