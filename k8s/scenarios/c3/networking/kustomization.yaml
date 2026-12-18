@@ -3,6 +3,8 @@ kind: Kustomization
 resources:
   - ../../c2/networking
   - waypoint.yaml
-  - authz-l4.yaml
   - auth.yaml
   - authz-l7.yaml
+# Replace the inherited C2 client identities with the waypoint identities.
+patches:
+  - path: authz-l4.yaml
