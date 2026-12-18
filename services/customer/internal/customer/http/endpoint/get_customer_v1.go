@@ -5,7 +5,6 @@ import (
 	"errors"
 	"log/slog"
 	"net/http"
-	"uuid"
 
 	"github.com/charmingruby/erebor/httpx"
 
@@ -15,10 +14,6 @@ import (
 func (e *Endpoint) GetCustomerV1(w http.ResponseWriter, r *http.Request) {
 	id, err := httpx.GetPathParam(r, "id")
 	if err != nil {
-		writeError(w, 400, "invalid_request", "invalid customer id")
-		return
-	}
-	if _, err := uuid.Parse(id); err != nil || len(id) != 36 {
 		writeError(w, 400, "invalid_request", "invalid customer id")
 		return
 	}

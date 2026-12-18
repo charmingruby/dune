@@ -1,9 +1,9 @@
 # Dune Customer
 
 Customer owns buyer name, email and document in its PostgreSQL database.
-`GET /v1/customers/{id}` returns those fields and the UUID as JSON. Invalid
-UUIDs return 400 `invalid_request`, missing customers return 404 `not_found`,
-and database failures return 500 `internal_error`. Authorization is owned by
+`GET /v1/customers/{id}` returns those fields and the UUID as JSON. Missing path parameters return 400 `invalid_request`, missing customers return
+404 `not_found`, and database failures return 500 `internal_error`. UUID parsing
+is left to PostgreSQL; malformed IDs follow the storage-error response. Authorization is owned by
 infrastructure. The experimental export endpoint is not implemented.
 
 Run from the repository root:
