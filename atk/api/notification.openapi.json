@@ -9,7 +9,7 @@
     "/v1/notifications": {
       "post": {
         "operationId": "createNotification",
-        "description": "Unique ticket_id; 201 created; 200 existing snapshot unchanged on replay. Read customer name/email and persist snapshot; no actual email delivery. Missing customer 404; non-timeout upstream failure 502; upstream timeout 504.",
+        "description": "Unique ticket_id; 200 on creation and replay; existing snapshot unchanged on replay. Read customer name/email and persist snapshot; no actual email delivery. Missing customer 404; non-timeout upstream failure 502; upstream timeout 504.",
         "responses": {
           "200": {
             "description": "Existing snapshot unchanged on replay",
@@ -67,16 +67,6 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "201": {
-            "description": "Created snapshot",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Notification"
                 }
               }
             }

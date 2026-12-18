@@ -15,8 +15,7 @@ services/notification/bin/api
 ```
 
 POST /v1/notifications accepts ticket_id and customer_id UUIDs plus nonempty
-code and message. It returns 201 with the saved snapshot on creation and 200
-with the original snapshot on replay, even when submitted fields or customer
+code and message. It returns 200 with the saved snapshot on creation and replay, even when submitted fields or customer
 data have changed. Replays do not read customer. A database unique constraint
 on ticket_id resolves concurrent inserts without replacing the winning snapshot.
 GET /v1/notifications returns an unpaginated array, ordered by creation and ID.
