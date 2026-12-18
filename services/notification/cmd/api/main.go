@@ -15,6 +15,7 @@ import (
 	"github.com/jmoiron/sqlx"
 
 	"github.com/charmingruby/dune/services/notification/config"
+	"github.com/charmingruby/dune/services/notification/internal/notification"
 )
 
 const shutdownTimeout = 30 * time.Second
@@ -50,7 +51,11 @@ func run() error {
 	}
 	log.Info("postgres: connected")
 
-	srv, _ := httpx.NewServer(cfg.Port)
+	srv, router := httpx.NewServer(cfg.Port)
+	if err := notification.New(router, db, cfg.CustomerURL); err != nil {
+		_ = db.Close()
+		return err
+	}
 
 	shutdownErrCh := make(chan error, 1)
 	go shutdown(ctx, log, shutdownErrCh, srv, db)
