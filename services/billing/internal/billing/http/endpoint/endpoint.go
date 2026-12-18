@@ -36,22 +36,6 @@ func writeError(w http.ResponseWriter, s int, c, m string) {
 	_ = json.NewEncoder(w).Encode(errorResponse{Code: c, Message: m})
 }
 
-type billingParseWriter struct {
-	http.ResponseWriter
-	status int
-}
-
-func (w *billingParseWriter) WriteHeader(status int) { w.status = status }
-
-func (w *billingParseWriter) Write(body []byte) (int, error) {
-	if w.status >= http.StatusBadRequest {
-		writeError(w.ResponseWriter, w.status, "invalid_request", "invalid request body")
-		return len(body), nil
-	}
-	w.ResponseWriter.WriteHeader(w.status)
-	return w.ResponseWriter.Write(body)
-}
-
 func handleError(w http.ResponseWriter, r *http.Request, err error, internalMessage string) {
 	switch {
 	case errors.Is(err, usecase.ErrNotFound):
@@ -66,6 +50,6 @@ func handleError(w http.ResponseWriter, r *http.Request, err error, internalMess
 
 func parseBody[T any](w http.ResponseWriter, r *http.Request) (*T, bool) {
 	r.Body = http.MaxBytesReader(w, r.Body, 1<<20)
-	parsed, err := httpx.ParseRequest[T](&billingParseWriter{ResponseWriter: w}, r)
+	parsed, err := httpx.ParseRequest[T](w, r)
 	return parsed, err == nil
 }

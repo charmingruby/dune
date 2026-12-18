@@ -3,7 +3,6 @@ package endpoint
 import (
 	"context"
 	"encoding/json"
-	jsonv2 "encoding/json/v2"
 	"errors"
 	"net"
 	"net/http"
@@ -21,12 +20,6 @@ type ReserveCheckoutRequest struct {
 	EventID    string `json:"event_id"    validate:"required,uuid"`
 	LotID      string `json:"lot_id"      validate:"required,uuid"`
 	CustomerID string `json:"customer_id" validate:"required,uuid"`
-}
-
-// UnmarshalJSON keeps the frozen request shape strict while ParseRequest owns decoding and validation.
-func (r *ReserveCheckoutRequest) UnmarshalJSON(data []byte) error {
-	type payload ReserveCheckoutRequest
-	return jsonv2.Unmarshal(data, (*payload)(r), jsonv2.RejectUnknownMembers(true))
 }
 
 type CheckoutResponse struct {
@@ -71,23 +64,6 @@ func NewCheckout(r chi.Router, uc *usecase.Usecase) *Endpoint {
 		r.Post("/{id}/confirmation", e.ConfirmCheckoutV1)
 	})
 	return e
-}
-
-// contractWriter adapts Erebor's validation response to this application's frozen error envelope.
-type contractWriter struct {
-	http.ResponseWriter
-	status int
-}
-
-func (w *contractWriter) WriteHeader(status int) { w.status = status }
-
-func (w *contractWriter) Write(body []byte) (int, error) {
-	if w.status >= 400 {
-		checkoutError(w.ResponseWriter, customerr.Validation("invalid request"))
-		return len(body), nil
-	}
-	w.ResponseWriter.WriteHeader(w.status)
-	return w.ResponseWriter.Write(body)
 }
 
 func checkoutID(w http.ResponseWriter, r *http.Request) (string, bool) {

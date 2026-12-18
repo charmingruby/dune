@@ -9,7 +9,7 @@ import (
 )
 
 func (e *Endpoint) ReserveCheckoutV1(w http.ResponseWriter, r *http.Request) {
-	request, err := httpx.ParseRequest[ReserveCheckoutRequest](&contractWriter{ResponseWriter: w}, r)
+	request, err := httpx.ParseRequest[ReserveCheckoutRequest](w, r)
 	if err != nil {
 		return
 	}

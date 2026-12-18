@@ -1,7 +1,6 @@
 package endpoint
 
 import (
-	jsonv2 "encoding/json/v2"
 	"net/http"
 	"strings"
 
@@ -17,30 +16,9 @@ type CreateNotificationV1Request struct {
 	Message    string `json:"message"     validate:"required,min=1"`
 }
 
-func (r *CreateNotificationV1Request) UnmarshalJSON(data []byte) error {
-	type payload CreateNotificationV1Request
-	return jsonv2.Unmarshal(data, (*payload)(r), jsonv2.RejectUnknownMembers(true))
-}
-
-type contractWriter struct {
-	http.ResponseWriter
-	status int
-}
-
-func (w *contractWriter) WriteHeader(status int) { w.status = status }
-
-func (w *contractWriter) Write(body []byte) (int, error) {
-	if w.status >= http.StatusBadRequest {
-		writeError(w.ResponseWriter, w.status, "invalid_request")
-		return len(body), nil
-	}
-	w.ResponseWriter.WriteHeader(w.status)
-	return w.ResponseWriter.Write(body)
-}
-
 func (e *Endpoint) CreateNotificationV1(w http.ResponseWriter, r *http.Request) {
 	r.Body = http.MaxBytesReader(w, r.Body, 1<<20)
-	request, err := httpx.ParseRequest[CreateNotificationV1Request](&contractWriter{ResponseWriter: w}, r)
+	request, err := httpx.ParseRequest[CreateNotificationV1Request](w, r)
 	if err != nil {
 		return
 	}
