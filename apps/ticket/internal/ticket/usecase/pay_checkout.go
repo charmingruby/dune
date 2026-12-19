@@ -3,7 +3,7 @@ package usecase
 import (
 	"context"
 
-	"github.com/chairmanruby/dune/api"
+	"github.com/chairmanruby/dune/pkg/api"
 
 	"github.com/charmingruby/dune/apps/ticket/internal/shared/core"
 	"github.com/charmingruby/dune/apps/ticket/internal/shared/customerr"

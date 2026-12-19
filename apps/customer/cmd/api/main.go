@@ -10,9 +10,12 @@ import (
 	"time"
 
 	"github.com/charmingruby/erebor/httpx"
-	"github.com/charmingruby/erebor/o11y/logging"
 	"github.com/charmingruby/erebor/store/postgrex"
 	"github.com/jmoiron/sqlx"
+
+	"github.com/chairmanruby/dune/pkg/o11y/logger"
+	"github.com/chairmanruby/dune/pkg/o11y/metric"
+	"github.com/chairmanruby/dune/pkg/o11y/tracer"
 
 	"github.com/charmingruby/dune/apps/customer/config"
 	"github.com/charmingruby/dune/apps/customer/internal/customer"
@@ -35,13 +38,39 @@ func run() error {
 	)
 	defer stop()
 
-	log := logging.InitLogger()
+	log := logger.New("customer")
 
 	cfg, err := config.Load()
 	if err != nil {
 		log.Error("config: error loading config", "error", err)
 		return err
 	}
+
+	traces, err := tracer.New(ctx, "customer", cfg.OTLPEndpoint)
+	if err != nil {
+		log.Error("tracing: initialization failed", "error", err)
+		return err
+	}
+	defer func() {
+		shutdownCtx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
+		defer cancel()
+		if err := traces.Shutdown(shutdownCtx); err != nil {
+			log.Error("tracing: shutdown failed", "error", err)
+		}
+	}()
+
+	metrics, err := metric.New(ctx, "customer", cfg.OTLPEndpoint)
+	if err != nil {
+		log.Error("metrics: initialization failed", "error", err)
+		return err
+	}
+	defer func() {
+		shutdownCtx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
+		defer cancel()
+		if err := metrics.Shutdown(shutdownCtx); err != nil {
+			log.Error("metrics: shutdown failed", "error", err)
+		}
+	}()
 
 	log.Info("postgres: connecting...")
 	db, err := postgrex.Connect(ctx, cfg.DatabaseURL)
@@ -52,6 +81,9 @@ func run() error {
 	log.Info("postgres: connected")
 
 	srv, router := httpx.NewServer(cfg.Port)
+	if cfg.OTLPEndpoint != "" {
+		srv.Handler = tracer.HTTPHandler(srv.Handler, "customer")
+	}
 	if err := customer.New(router, db); err != nil {
 		log.Error("customer: module error", "error", err)
 		_ = db.Close()

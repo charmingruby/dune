@@ -1,7 +1,7 @@
 ARG GO_VERSION=1.27.0
 FROM golang:${GO_VERSION}-bookworm AS builder
 WORKDIR /src/apps/notification
-COPY api /src/api
+COPY pkg /src/pkg
 COPY apps/notification/go.mod apps/notification/go.sum* ./
 RUN go mod download && go mod verify
 COPY apps/notification/ ./

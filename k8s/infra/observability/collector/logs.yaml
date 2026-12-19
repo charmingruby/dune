@@ -1,0 +1,23 @@
+receivers:
+  file_log:
+    include:
+      - /var/log/pods/ticket_*/*/*.log
+      - /var/log/pods/billing_*/*/*.log
+      - /var/log/pods/customer_*/*/*.log
+      - /var/log/pods/notification_*/*/*.log
+      - /var/log/pods/istio-system_*/*/*.log
+    include_file_path: true
+    start_at: end
+    operators:
+      - type: container
+processors:
+  batch: {}
+exporters:
+  otlphttp/loki:
+    endpoint: http://loki.observability.svc:3100/otlp
+service:
+  pipelines:
+    logs:
+      receivers: [file_log]
+      processors: [batch]
+      exporters: [otlphttp/loki]

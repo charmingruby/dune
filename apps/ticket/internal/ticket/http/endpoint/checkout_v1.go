@@ -10,7 +10,7 @@ import (
 	"github.com/charmingruby/erebor/httpx"
 	"github.com/go-chi/chi/v5"
 
-	"github.com/chairmanruby/dune/api"
+	"github.com/chairmanruby/dune/pkg/api"
 
 	"github.com/charmingruby/dune/apps/ticket/internal/shared/customerr"
 	"github.com/charmingruby/dune/apps/ticket/internal/ticket/model"

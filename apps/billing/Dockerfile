@@ -1,7 +1,7 @@
 ARG GO_VERSION=1.27.0
 FROM golang:${GO_VERSION}-bookworm AS builder
 WORKDIR /src/apps/billing
-COPY api /src/api
+COPY pkg /src/pkg
 COPY apps/billing/go.mod apps/billing/go.sum* ./
 RUN go mod download && go mod verify
 COPY apps/billing/ ./

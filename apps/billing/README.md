@@ -25,4 +25,4 @@ curl -i -X POST http://localhost:4001/v1/charges \
   -d '{"ticket_id":"11111111-1111-4111-8111-111111111111","amount_cents":5000,"currency":"BRL"}'
 ```
 
-Use the same `ticket_id` to replay safely. The service does not perform automated authorization; infrastructure owns that policy. API details are in [billing.openapi.json](../../api/openapi/billing.openapi.json).
+Use the same `ticket_id` to replay safely. The service does not perform automated authorization; infrastructure owns that policy. API details are in [billing.openapi.json](../../pkg/api/openapi/billing.openapi.json).

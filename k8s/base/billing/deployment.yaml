@@ -20,12 +20,14 @@ spec:
           command: ["sh", "-c", "until pg_isready -h postgres -U postgres -d billing; do sleep 2; done"]
       containers:
         - name: billing
-          image: dune/billing:dev
-          imagePullPolicy: IfNotPresent
+          image: charmingruby/dune-billing:latest
+          imagePullPolicy: Always
           ports:
             - name: http
               containerPort: 4001
           env:
+            - name: OTEL_EXPORTER_OTLP_ENDPOINT
+              value: "http://otel-collector.observability.svc.cluster.local:4318"
             - name: PORT
               value: "4001"
             - name: DATABASE_URL

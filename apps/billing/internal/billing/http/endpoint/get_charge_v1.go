@@ -6,7 +6,7 @@ import (
 	"github.com/charmingruby/erebor/httpx"
 	"github.com/google/uuid"
 
-	"github.com/chairmanruby/dune/api"
+	"github.com/chairmanruby/dune/pkg/api"
 )
 
 func (e *Endpoint) GetChargeV1(w http.ResponseWriter, r *http.Request) {

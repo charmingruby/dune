@@ -1,0 +1,60 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: otel-collector
+spec:
+  replicas: 1
+  selector:
+    matchLabels: {app: otel-collector}
+  template:
+    metadata:
+      labels: {app: otel-collector}
+    spec:
+      containers:
+        - name: collector
+          image: otel/opentelemetry-collector-contrib:0.167.0
+          args: [--config=/etc/otel/gateway.yaml]
+          ports:
+            - {name: otlp-http, containerPort: 4318}
+            - {name: prometheus, containerPort: 8889}
+          readinessProbe:
+            tcpSocket: {port: otlp-http}
+          volumeMounts:
+            - {name: config, mountPath: /etc/otel}
+      volumes:
+        - name: config
+          configMap: {name: otel-gateway-config}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: otel-collector
+spec:
+  selector: {app: otel-collector}
+  ports:
+    - {name: otlp-http, port: 4318, targetPort: otlp-http}
+    - {name: prometheus, port: 8889, targetPort: prometheus}
+---
+apiVersion: apps/v1
+kind: DaemonSet
+metadata:
+  name: otel-logs
+spec:
+  selector:
+    matchLabels: {app: otel-logs}
+  template:
+    metadata:
+      labels: {app: otel-logs}
+    spec:
+      containers:
+        - name: collector
+          image: otel/opentelemetry-collector-contrib:0.167.0
+          args: [--config=/etc/otel/logs.yaml]
+          volumeMounts:
+            - {name: config, mountPath: /etc/otel}
+            - {name: pod-logs, mountPath: /var/log/pods, readOnly: true}
+      volumes:
+        - name: config
+          configMap: {name: otel-logs-config}
+        - name: pod-logs
+          hostPath: {path: /var/log/pods, type: Directory}

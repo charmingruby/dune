@@ -4,7 +4,7 @@ version: "3"
 
 includes:
   shared:
-    taskfile: ../../tasks/Taskfile.yml
+    taskfile: ../../Taskfile.yml
     dir: ../..
     internal: true
     vars:
@@ -19,17 +19,16 @@ tasks:
     desc: Start or update C1
     cmds:
       - task: shared:cluster
-      - task: shared:images
       - task: shared:start-databases
       - task: shared:migrate
       - task: shared:seed
       - task: shared:issue-token
+      - task: observe
       - task: shared:workloads
-      - task: status
 
-  status:
+  observe:
     cmds:
-      - task: shared:status
+      - task: shared:observe
 
   token:
     cmds:
@@ -38,3 +37,19 @@ tasks:
   down:
     cmds:
       - task: shared:down
+
+  pf-grafana:
+    desc: Forward grafana to localhost
+    cmd: kubectl --context kind-dune-c1 -n observability port-forward svc/grafana 3000:3000
+
+  pf-jaeger:
+    desc: Forward jaeger to localhost
+    cmd: kubectl --context kind-dune-c1 -n observability port-forward svc/tracing 16686:80
+
+  pf-prometheus:
+    desc: Forward prometheus to localhost
+    cmd: kubectl --context kind-dune-c1 -n observability port-forward svc/prometheus 9090:9090
+
+  pf-loki:
+    desc: Forward loki to localhost
+    cmd: kubectl --context kind-dune-c1 -n observability port-forward svc/loki 3100:3100
