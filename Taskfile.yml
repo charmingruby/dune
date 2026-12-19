@@ -3,7 +3,9 @@
 version: "3"
 
 includes:
-  k8s: {taskfile: ./k8s/Taskfile.yml, dir: ./k8s}
+  c1: {taskfile: ./k8s/scenarios/c1/Taskfile.yml, dir: ./k8s/scenarios/c1, internal: true}
+  c2: {taskfile: ./k8s/scenarios/c2/Taskfile.yml, dir: ./k8s/scenarios/c2, internal: true}
+  c3: {taskfile: ./k8s/scenarios/c3/Taskfile.yml, dir: ./k8s/scenarios/c3, internal: true}
   ticket: {taskfile: ./apps/ticket/Taskfile.yml, dir: ./apps/ticket}
   billing: {taskfile: ./apps/billing/Taskfile.yml, dir: ./apps/billing}
   customer: {taskfile: ./apps/customer/Taskfile.yml, dir: ./apps/customer}
@@ -23,18 +25,15 @@ tasks:
   up:
     desc: Start or update the complete Dune cluster
     cmds:
-      - task: k8s:up
-        vars: {SCENARIO: "{{.SCENARIO}}"}
+      - task: "{{.SCENARIO}}:up"
   observe:
     desc: Update the selected scenario observability stack
     cmds:
-      - task: k8s:observe
-        vars: {SCENARIO: "{{.SCENARIO}}"}
+      - task: "{{.SCENARIO}}:observe"
   down:
     desc: Delete the Dune cluster and its data
     cmds:
-      - task: k8s:down
-        vars: {SCENARIO: "{{.SCENARIO}}"}
+      - task: "{{.SCENARIO}}:down"
   build:
     desc: Build all Go services
     cmds:

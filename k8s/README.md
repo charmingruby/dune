@@ -5,7 +5,7 @@ C2 or C3 directory to start another scenario.
 
 Each scenario owns its task sequence and configuration in
 `scenarios/<scenario>/Taskfile.yml`. Reusable operations and their defaults
-live in `SharedTasks.yml`. See [scenario configuration](scenarios/README.md).
+live in `Taskfile.yml`. See [scenario configuration](scenarios/README.md).
 
 Use `task token` inside the scenario to refresh its billing token. The token
 expires after 24 hours.

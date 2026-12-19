@@ -8,7 +8,7 @@ vars:
 
 includes:
   shared:
-    taskfile: ../../SharedTasks.yml
+    taskfile: ../../Taskfile.yml
     dir: ../..
     internal: true
     vars:
