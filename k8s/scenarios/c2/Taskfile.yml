@@ -4,7 +4,7 @@ version: "3"
 
 includes:
   shared:
-    taskfile: ../../tasks/Taskfile.yml
+    taskfile: ../../SharedTasks.yml
     dir: ../..
     internal: true
     vars:
