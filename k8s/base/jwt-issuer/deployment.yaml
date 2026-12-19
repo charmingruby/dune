@@ -16,8 +16,8 @@ spec:
       serviceAccountName: jwt-issuer
       containers:
         - name: jwt-issuer
-          image: dune/jwt-issuer:dev
-          imagePullPolicy: IfNotPresent
+          image: charmingruby/dune-jwt-issuer:latest
+          imagePullPolicy: Always
           ports:
             - name: http
               containerPort: 8080

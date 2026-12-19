@@ -42,6 +42,6 @@ vars:
 ```
 
 The shared Taskfile also exposes `WORKLOADS`, `NAMESPACES`, `NETWORKING`,
-`MESH_CONFIG`, `DATA_DIR`, `IMAGE_APPS`, `TOOL_IMAGES`,
+`MESH_CONFIG`, `DATA_DIR`,
 `APPLICATION_SERVICES`, `MESH_NAMESPACES`, `ISSUER_MANIFESTS` and
 `OBSERVABILITY` for scenario overrides. Paths are relative to `k8s/`.

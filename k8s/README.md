@@ -90,24 +90,10 @@ Create a Docker Hub access token with write access to these repositories.
 In the GitHub repository settings, add the Actions secret
 `DOCKERHUB_PASSWORD` containing the token.
 
-Scenario startup pulls published images from `charmingruby` by default.
-The workflow publishes a `sha-<full-commit-sha>` tag for each image on every
-push. The `latest` tag follows the default branch. Use `IMAGE_TAG` to select
-a commit.
+Scenario startup pulls `charmingruby/dune-*:latest` images directly from
+Docker Hub. The workflow publishes a `sha-<full-commit-sha>` tag for each image
+on every push. The `latest` tag follows the default branch.
 
-```sh
-task up IMAGE_TAG=sha-0123456789abcdef0123456789abcdef01234567
-```
-
-Pass the same tag to `task token` when refreshing the issuer if you use a
-custom image selection.
-
-For local development, build and load images into Kind explicitly
-
-```sh
-task up IMAGE_SOURCE=local IMAGE_TAG=dev
-```
-
-Run these commands inside the selected scenario directory. The default
-published mode requires the images to have been released and the Kind nodes
-to have access to Docker Hub.
+To pin a commit, update the image tags in the deployments under `k8s/base/`.
+Run `task up` inside the selected scenario directory. The Kind nodes need access
+to Docker Hub.

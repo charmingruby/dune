@@ -20,8 +20,8 @@ spec:
           command: ["sh", "-c", "until pg_isready -h postgres -U postgres -d notification; do sleep 2; done"]
       containers:
         - name: notification
-          image: dune/notification:dev
-          imagePullPolicy: IfNotPresent
+          image: charmingruby/dune-notification:latest
+          imagePullPolicy: Always
           ports:
             - name: http
               containerPort: 4003

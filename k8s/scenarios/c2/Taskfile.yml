@@ -22,7 +22,6 @@ tasks:
         msg: C2 authorization policies are pending issue 10.
     cmds:
       - task: shared:cluster
-      - task: shared:images
       - task: shared:mesh
       - task: shared:start-databases
       - task: shared:migrate

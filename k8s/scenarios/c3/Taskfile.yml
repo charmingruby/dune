@@ -26,7 +26,6 @@ tasks:
         msg: C2 and C3 policies are pending issues 10 and 11.
     cmds:
       - task: shared:cluster
-      - task: shared:images
       - task: gateway-api
       - task: shared:mesh
       - task: waypoints
