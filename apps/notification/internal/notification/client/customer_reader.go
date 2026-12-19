@@ -4,7 +4,7 @@ import (
 	"context"
 	"errors"
 
-	"github.com/chairmanruby/dune/api"
+	"github.com/chairmanruby/dune/pkg/api"
 )
 
 var ErrNotFound = errors.New("customer not found")

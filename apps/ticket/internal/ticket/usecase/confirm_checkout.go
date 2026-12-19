@@ -5,7 +5,7 @@ import (
 
 	"github.com/charmingruby/erebor/o11y/logging"
 
-	"github.com/chairmanruby/dune/api"
+	"github.com/chairmanruby/dune/pkg/api"
 
 	"github.com/charmingruby/dune/apps/ticket/internal/shared/customerr"
 	"github.com/charmingruby/dune/apps/ticket/internal/ticket/model"

@@ -8,7 +8,9 @@ import (
 
 	"github.com/charmingruby/erebor/httpx"
 
-	"github.com/chairmanruby/dune/api"
+	"github.com/chairmanruby/dune/pkg/o11y/tracer"
+
+	"github.com/chairmanruby/dune/pkg/api"
 )
 
 type HTTP struct {
@@ -23,6 +25,7 @@ func NewHTTP(baseURL, token string) *HTTP {
 			httpx.WithHTTPClient(
 				&http.Client{
 					Timeout:       2 * time.Second,
+					Transport:     tracer.Transport(http.DefaultTransport),
 					CheckRedirect: func(*http.Request, []*http.Request) error { return http.ErrUseLastResponse },
 				},
 			),

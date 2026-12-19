@@ -25,10 +25,10 @@ tasks:
     cmds:
       - task: k8s:up
         vars: {SCENARIO: "{{.SCENARIO}}"}
-  status:
-    desc: Show cluster workloads
+  observe:
+    desc: Update the selected scenario observability stack
     cmds:
-      - task: k8s:status
+      - task: k8s:observe
         vars: {SCENARIO: "{{.SCENARIO}}"}
   down:
     desc: Delete the Dune cluster and its data
@@ -40,11 +40,6 @@ tasks:
     cmds:
       - for: {var: APPS}
         task: "{{.ITEM}}:build"
-  test:
-    desc: Test all Go services
-    cmds:
-      - for: {var: APPS}
-        task: "{{.ITEM}}:test"
   lint:
     desc: Lint application services
     cmds:

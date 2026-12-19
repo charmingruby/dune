@@ -7,7 +7,7 @@ module with its own dependencies and Lab conventions. Read the service's
 Use the appropriate GitHub issue for product context, its decision record,
 and acceptance criteria.
 
-The Go module in `api/` provides shared HTTP request and response types.
-OpenAPI documents live in `api/openapi/`.
-Services import the root API module using their local module replacements.
-The attack evidence schema lives at `api/openapi/attack-result.schema.json`.
+The Go module in `pkg/` provides shared HTTP types in `pkg/api/` and Dune telemetry in `pkg/o11y/`.
+OpenAPI documents live in `pkg/api/openapi/`.
+Services import the shared module using their local module replacements.
+The attack evidence schema lives at `pkg/api/openapi/attack-result.schema.json`.

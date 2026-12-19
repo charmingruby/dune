@@ -5,7 +5,7 @@ import (
 
 	"github.com/charmingruby/erebor/httpx"
 
-	"github.com/chairmanruby/dune/api"
+	"github.com/chairmanruby/dune/pkg/api"
 )
 
 func (e *Endpoint) ListChargesV1(w http.ResponseWriter, r *http.Request) {

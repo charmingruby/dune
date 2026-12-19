@@ -9,4 +9,4 @@ spec:
       tracing:
         sampling: 100
         zipkin:
-          address: zipkin.istio-system.svc.cluster.local:9411
+          address: zipkin.observability.svc.cluster.local:9411

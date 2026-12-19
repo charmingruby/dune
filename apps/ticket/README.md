@@ -1,7 +1,7 @@
 # Dune Ticket
 
 Ticket owns lot prices and the checkout lifecycle. Its five HTTP endpoints are
-specified in [ticket.openapi.json](../../api/openapi/ticket.openapi.json).
+specified in [ticket.openapi.json](../../pkg/api/openapi/ticket.openapi.json).
 
 Unknown JSON properties on reservation requests are accepted and ignored.
 Invalid JSON and request-field validation failures return 400 with Erebor's

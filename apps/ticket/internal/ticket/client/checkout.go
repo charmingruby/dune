@@ -3,7 +3,7 @@ package client
 import (
 	"context"
 
-	"github.com/chairmanruby/dune/api"
+	"github.com/chairmanruby/dune/pkg/api"
 )
 
 type Billing interface {

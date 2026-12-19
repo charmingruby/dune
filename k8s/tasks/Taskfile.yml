@@ -11,7 +11,8 @@ vars:
   NETWORKING: "{{.SCENARIO_DIR}}/networking"
   MESH_CONFIG: "{{.NETWORKING}}/ambient.yaml"
   ISSUER_MANIFESTS: base/jwt-issuer
-  OBSERVABILITY: infra/istio
+  OBSERVABILITY: infra/observability
+  MESH_OBSERVABILITY: infra/istio
   DATA_DIR: ../data
   DATABASE_SERVICES: [ticket, billing, customer, notification]
   APPLICATION_SERVICES: [ticket, billing, customer, notification]
@@ -19,6 +20,12 @@ vars:
   SEED_SERVICES: [customer, ticket]
   IMAGE_APPS: [ticket, billing, customer, notification, threat]
   TOOL_IMAGES: [jwt-issuer]
+  IMAGE_TAG: '{{.IMAGE_TAG | default "latest"}}'
+  IMAGE_SOURCE: '{{.IMAGE_SOURCE | default "published"}}'
+
+env:
+  IMAGE_TAG: "{{.IMAGE_TAG}}"
+  IMAGE_SOURCE: "{{.IMAGE_SOURCE}}"
 
 tasks:
   cluster:
@@ -26,6 +33,7 @@ tasks:
     cmds:
       - docker info >/dev/null
       - task: create-cluster
+      - task: resume-cluster
       - "{{.K}} cluster-info >/dev/null"
       - "{{.K}} apply -k {{.NAMESPACES}}"
 
@@ -35,18 +43,38 @@ tasks:
       - kind get clusters | grep -qx {{.CLUSTER}}
     cmd: kind create cluster --name {{.CLUSTER}} --config {{.SCENARIO_DIR}}/cluster.yaml --wait 180s
 
+  resume-cluster:
+    internal: true
+    cmd: |
+      docker ps -aq --filter label=io.x-k8s.kind.cluster={{.CLUSTER}} --filter status=exited |
+        while IFS= read -r node; do docker start "$node" >/dev/null; done
+      for attempt in $(seq 1 80); do
+        if {{.K}} get nodes >/dev/null 2>&1; then
+          {{.K}} wait --for=condition=Ready nodes --all --timeout=240s
+          exit $?
+        fi
+        sleep 3
+      done
+      exit 1
+
   images:
+    internal: true
+    cmds:
+      - task: build-images
+        if: '{{eq .IMAGE_SOURCE "local"}}'
+
+  build-images:
     internal: true
     dir: ..
     cmds:
       - for: {var: IMAGE_APPS}
-        cmd: docker build -t dune/{{.ITEM}}:dev -f apps/{{.ITEM}}/Dockerfile .
+        cmd: docker build -t charmingruby/dune-{{.ITEM}}:{{.IMAGE_TAG}} -f apps/{{.ITEM}}/Dockerfile .
       - for: {var: TOOL_IMAGES}
-        cmd: docker build -t dune/{{.ITEM}}:dev apps/{{.ITEM}}
+        cmd: docker build -t charmingruby/dune-{{.ITEM}}:{{.IMAGE_TAG}} apps/{{.ITEM}}
       - for: {var: IMAGE_APPS}
-        cmd: kind load docker-image --name {{.CLUSTER}} dune/{{.ITEM}}:dev
+        cmd: kind load docker-image --name {{.CLUSTER}} charmingruby/dune-{{.ITEM}}:{{.IMAGE_TAG}}
       - for: {var: TOOL_IMAGES}
-        cmd: kind load docker-image --name {{.CLUSTER}} dune/{{.ITEM}}:dev
+        cmd: kind load docker-image --name {{.CLUSTER}} charmingruby/dune-{{.ITEM}}:{{.IMAGE_TAG}}
 
   mesh:
     internal: true
@@ -81,7 +109,9 @@ tasks:
     internal: true
     cmds:
       - task: signing-key
-      - "{{.K}} apply -k {{.ISSUER_MANIFESTS}}"
+      - cmd: >-
+          set -o pipefail;
+          sh scripts/render-images.sh {{.ISSUER_MANIFESTS}} | {{.K}} apply -f -
       - "{{.K}} -n identity rollout restart deployment/jwt-issuer"
       - "{{.K}} -n identity rollout status deployment/jwt-issuer --timeout=180s"
       - cmd: >-
@@ -109,7 +139,9 @@ tasks:
   workloads:
     internal: true
     cmds:
-      - "{{.K}} apply -k {{.WORKLOADS}}"
+      - cmd: >-
+          set -o pipefail;
+          sh scripts/render-images.sh {{.WORKLOADS}} | {{.K}} apply -f -
       - for: {var: APPLICATION_SERVICES}
         cmd: "{{.K}} -n {{.ITEM}} rollout restart deployment/{{.ITEM}}"
       - for: {var: APPLICATION_SERVICES}
@@ -118,13 +150,18 @@ tasks:
   observe:
     internal: true
     cmds:
+      - "{{.K}} create namespace observability --dry-run=client -o yaml | {{.K}} apply -f -"
       - "{{.K}} apply -k {{.OBSERVABILITY}}"
-      - for: [prometheus, jaeger, kiali]
-        cmd: "{{.K}} -n istio-system rollout status deployment/{{.ITEM}} --timeout=180s"
+      - for: [prometheus, kube-state-metrics, loki, jaeger, otel-collector, grafana]
+        cmd: "{{.K}} -n observability rollout status deployment/{{.ITEM}} --timeout=240s"
+      - "{{.K}} -n observability rollout status daemonset/otel-logs --timeout=240s"
 
-  status:
-    desc: Show Dune pods and migration jobs
-    cmd: "{{.K}} get pods,jobs -A"
+  observe-mesh:
+    internal: true
+    cmds:
+      - "{{.K}} apply -k {{.MESH_OBSERVABILITY}}"
+      - "{{.K}} -n istio-system rollout restart deployment/kiali"
+      - "{{.K}} -n istio-system rollout status deployment/kiali --timeout=240s"
 
   down:
     desc: Delete the Dune cluster and its data

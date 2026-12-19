@@ -21,10 +21,10 @@ tasks:
     cmds:
       - task: "{{.SCENARIO}}:up"
 
-  status:
-    desc: Show the selected scenario's pods and jobs
+  observe:
+    desc: Update the selected scenario observability stack
     cmds:
-      - task: "{{.SCENARIO}}:status"
+      - task: "{{.SCENARIO}}:observe"
 
   token:
     desc: Refresh the selected scenario's billing token
