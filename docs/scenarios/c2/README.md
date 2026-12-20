@@ -1,6 +1,6 @@
-# C1
+# C2
 
-Kubernetes baseline without Istio.
+Istio Ambient with identity-based L4 authorization.
 
 ## Start
 
@@ -12,6 +12,7 @@ task up
 
 This prepares the cluster and installs the applications and observability stack.
 Docker, Kind, kubectl, Task and OpenSSL must be available.
+Istio 1.31.0 and istioctl are also required.
 
 ## Access
 
@@ -40,6 +41,9 @@ task pf-loki
 The addresses are http://localhost:9090, http://localhost:16686/jaeger and
 http://localhost:3100 respectively.
 
+To open Kiali, run `task pf-kiali` in another terminal.
+Open http://localhost:20001/kiali.
+
 ## Validate
 
 With the port forwards running, query the services
@@ -56,14 +60,14 @@ ticket. This command creates a temporary pod with curl and records a synthetic
 purchase in the scenario.
 
 ```sh
-kubectl --context kind-dune-c1 -n default run dune-check --rm -i \
+kubectl --context kind-dune-c2 -n default run dune-check --rm -i \
   --restart=Never --image=curlimages/curl:8.16.0 --command -- sh -c '
     set -eu
     response=$(curl -fsS http://ticket.ticket.svc.cluster.local:4000/v1/tickets/ \
       -H "Content-Type: application/json" \
       -d "{\"event_id\":\"33333333-3333-4333-8333-333333333333\",\"lot_id\":\"22222222-2222-4222-8222-222222222222\",\"customer_id\":\"11111111-1111-4111-8111-111111111111\"}")
     id=$(printf "%s" "$response" | cut -d \" -f 4)
-    : "${id:?Resposta sem identificador}"
+    : "${id:?Missing identifier}"
     curl -fsS -X POST "http://ticket.ticket.svc.cluster.local:4000/v1/tickets/$id/pay"
   '
 ```
@@ -78,7 +82,7 @@ Metric export may take about a minute.
 Close port forwards with Ctrl+C. To stop the nodes while preserving data, run
 
 ```sh
-docker stop dune-c1-worker dune-c1-control-plane
+docker stop dune-c2-worker dune-c2-control-plane
 ```
 
 The next `task up` in this directory resumes the cluster. `task token` renews

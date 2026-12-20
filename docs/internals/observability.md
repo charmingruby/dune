@@ -1,22 +1,6 @@
-# Kubernetes
+# Observability
 
-Enter `k8s/scenarios/c1` and run `task up` to start C1. Use the corresponding
-C2 or C3 directory to start another scenario.
-
-Each scenario owns its task sequence and configuration in
-`scenarios/<scenario>/Taskfile.yml`. Reusable operations and their defaults
-live in `Taskfile.yml`. See [scenario configuration](scenarios/README.md).
-
-Use `task token` inside the scenario to refresh its billing token. The token
-expires after 24 hours.
-
-`task down` deletes the selected cluster and its data.
-
-Docker, Kind, kubectl, Task and OpenSSL are required. C2 and C3 also require
-Istio `istioctl` 1.31.0 and access to upstream addon manifests. The scenarios install their own
-authorization policies and mesh components.
-
-## Observability
+## Stack
 
 All scenarios deploy the shared stack in the `observability` namespace:
 Prometheus scrapes Kubernetes/cAdvisor, kube-state-metrics, annotated pods and
@@ -53,7 +37,7 @@ This local research stack uses ephemeral storage. Restarting storage pods can
 lose historical data. Grafana allows anonymous viewing and Loki has authentication
 disabled, so keep these services internal and use local port forwarding.
 
-## Observability access
+## Access
 
 Inside a scenario directory, run one of the following commands in a terminal
 
@@ -69,31 +53,3 @@ Each command keeps its port forward open. C2 and C3 also provide
 query Loki, for example `{k8s_namespace_name="ticket"} | json`. Request logs
 include `trace_id` and `span_id` when a trace context is present. The TraceID
 link opens the corresponding trace in Jaeger when it has been retained.
-
-## Container images
-
-The [release workflow](../.github/workflows/release-image.yml) publishes images
-to Docker Hub on every push. It builds all six services for
-`linux/amd64` and `linux/arm64`, using a separate cache for each image.
-A manual run is also available from the GitHub Actions tab.
-
-Create these public repositories under `charmingruby`
-
-- `dune-ticket`
-- `dune-billing`
-- `dune-customer`
-- `dune-notification`
-- `dune-threat`
-- `dune-jwt-issuer`
-
-Create a Docker Hub access token with write access to these repositories.
-In the GitHub repository settings, add the Actions secret
-`DOCKERHUB_PASSWORD` containing the token.
-
-Scenario startup pulls `charmingruby/dune-*:latest` images directly from
-Docker Hub. The workflow publishes a `sha-<full-commit-sha>` tag for each image
-on every push. The `latest` tag follows the default branch.
-
-To pin a commit, update the image tags in the deployments under `k8s/base/`.
-Run `task up` inside the selected scenario directory. The Kind nodes need access
-to Docker Hub.

@@ -2,7 +2,7 @@
 
 Each scenario owns its Kind cluster, namespaces and workload composition.
 Shared manifests live in `k8s/base` and `k8s/namespaces`. Each service in
-`base` includes its PostgreSQL manifests. Scenario workloads can customize
+`base` includes its PostgreSQL configuration. Scenario workloads can customize
 both the service and its database.
 Add Kustomize patches in a scenario's directories to customize it.
 
@@ -25,8 +25,7 @@ preserves existing rows. To reset C1 completely, run `task down` followed
 by `task up`. This deletes the C1 cluster and all its data. Select another
 scenario with `SCENARIO=c2` or `SCENARIO=c3` for both commands.
 
-C1 has no Istio installation or native NetworkPolicy. C2 and C3 install
-Ambient and their scenario-specific networking when ready.
+C1 has no Istio installation or native NetworkPolicy. C2 and C3 install Ambient and their scenario-specific networking.
 
 ## Task configuration
 
@@ -45,3 +44,9 @@ The shared Taskfile also exposes `WORKLOADS`, `NAMESPACES`, `NETWORKING`,
 `MESH_CONFIG`, `DATA_DIR`,
 `APPLICATION_SERVICES`, `MESH_NAMESPACES`, `ISSUER_MANIFESTS` and
 `OBSERVABILITY` for scenario overrides. Paths are relative to `k8s/`.
+
+## Scenario guides
+
+- [C1](c1/README.md)
+- [C2](c2/README.md)
+- [C3](c3/README.md)

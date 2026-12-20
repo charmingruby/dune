@@ -67,7 +67,7 @@ kubectl --context kind-dune-c3 -n default run dune-check --rm -i \
       -H "Content-Type: application/json" \
       -d "{\"event_id\":\"33333333-3333-4333-8333-333333333333\",\"lot_id\":\"22222222-2222-4222-8222-222222222222\",\"customer_id\":\"11111111-1111-4111-8111-111111111111\"}")
     id=$(printf "%s" "$response" | cut -d \" -f 4)
-    : "${id:?Resposta sem identificador}"
+    : "${id:?Missing identifier}"
     curl -fsS -X POST "http://ticket.ticket.svc.cluster.local:4000/v1/tickets/$id/pay"
   '
 ```
