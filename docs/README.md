@@ -3,6 +3,8 @@
 ## Project
 
 - [Architecture](project/architecture.md)
+- [Service criticality](project/services.md)
+- [End to end flows](project/flows.md)
 - [Research](project/research.md)
 
 ## Scenarios
