@@ -18,7 +18,12 @@ tasks:
   lint:
     desc: Lint the API
     cmds:
-      - go fmt ./...
+      - cmd: |
+          files=$(gofmt -l .)
+          if [ -n "$files" ]; then
+            printf '%s\n' "$files"
+            exit 1
+          fi
       - golangci-lint run ./...
 
   lint:fix:

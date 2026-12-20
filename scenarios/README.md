@@ -33,8 +33,8 @@ Run `task up` or `task validate` in a scenario directory. From this
 directory or the repository root, select a scenario with
 `task up SCENARIO=c2` or `task validate SCENARIO=c2`.
 
-Each scenario's Taskfile delegates cluster operations to its Kubernetes
-Taskfile under `k8s/scenarios/`. HTTP requests live in the scenario's
+Each scenario's Taskfile defines its startup sequence and delegates reusable
+Kubernetes operations to `k8s/Taskfile.yml`. HTTP requests live in the scenario's
 `requests/` directory. Run `task validate:ticket` in any scenario or
 `task validate:customer` in C1.
 

@@ -1,15 +1,43 @@
 # Architecture
 
-Dune runs independent Go services on Kubernetes. Ticket calls billing and
-notification, and notification reads customer data. Each API service has
-its own PostgreSQL database and migration files.
+Dune runs four Go business services on Kubernetes. Each service has its own
+PostgreSQL database and Kubernetes service account.
 
-Shared HTTP contracts live in `pkg/api/`. Telemetry
-configuration lives in `pkg/o11y/`. Services consume the shared Go module
-through local module replacements and use Erebor for infrastructure.
+## Service dependencies
 
-The Kubernetes bases define the workloads. Each scenario composes its
-resources and access policies in `k8s/scenarios/`. The shared observability
-stack collects application and Kubernetes signals for Grafana.
+```mermaid
+flowchart LR
+    Client[Client] -->|HTTP| Ticket[ticket]
+    Ticket -->|Create charge| Billing[billing]
+    Ticket -->|Register confirmation| Notification[notification]
+    Notification -->|Read customer| Customer[customer]
+    Ticket --> TicketDB[(ticket PostgreSQL)]
+    Billing --> BillingDB[(billing PostgreSQL)]
+    Notification --> NotificationDB[(notification PostgreSQL)]
+    Customer --> CustomerDB[(customer PostgreSQL)]
+```
 
-See [Scenarios](../../scenarios/README.md) for the policy differences.
+The ticket Service is the application entry point inside the cluster.
+Notification reads customer data through the customer API. Each service
+accesses only its own database during the purchase flow.
+
+## Authorization
+
+The JWT issuer signs a token with the `charge:create` scope for billing.
+The scenario setup stores the token in a Kubernetes Secret and supplies it
+to ticket. Ticket sends the token with its charge request.
+
+C1 has no Istio policies. C2 uses Istio Ambient to authorize connections by
+workload identity at layer 4. C3 also checks HTTP requests at layer 7.
+Its policies require access to billing, notification and customer through
+their waypoints.
+
+## Contracts and telemetry
+
+The Go types in `pkg/api/` define shared HTTP request and response fields.
+The services use `pkg/o11y/` for telemetry. Kubernetes manifests in
+`k8s/` configure the workloads, policies and observability stack.
+
+See [Service criticality](services.md), [End to end flows](flows.md) and
+[Scenarios](../../scenarios/README.md) for the service roles and policy
+differences.

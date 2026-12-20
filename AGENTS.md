@@ -3,6 +3,8 @@
 - Use the root Taskfile for orchestration.
 - Read the service's `AGENTS.md` before changing its code.
 - Follow existing Erebor conventions and service boundaries.
+- See [Go service conventions](docs/internals/go-services.md) for package boundaries.
+- Preserve automated tests and only add or run them when explicitly requested.
 - Keep scenarios independently configurable.
 - Reuse shared tasks and manifests where appropriate.
 - Write repository documentation in English.

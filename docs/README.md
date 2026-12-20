@@ -3,6 +3,8 @@
 ## Project
 
 - [Architecture](project/architecture.md)
+- [Service criticality](project/services.md)
+- [End to end flows](project/flows.md)
 - [Research](project/research.md)
 
 ## Scenarios
@@ -11,6 +13,7 @@
 
 ## Internals
 
+- [Go services](internals/go-services.md)
 - [Commands](internals/commands.md)
 - [Kubernetes](internals/kubernetes.md)
 - [Observability](internals/observability.md)

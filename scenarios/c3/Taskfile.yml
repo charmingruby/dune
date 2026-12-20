@@ -3,10 +3,12 @@
 version: "3"
 
 includes:
-  k8s:
-    taskfile: ../../k8s/scenarios/c3/Taskfile.yml
-    dir: ../../k8s/scenarios/c3
+  infra:
+    taskfile: ../../k8s/Taskfile.yml
+    dir: ../../k8s
     internal: true
+    vars:
+      SCENARIO: c3
   runner:
     taskfile: ../../k8s/infra/runner/Taskfile.yml
     dir: ../../k8s/infra/runner
@@ -14,46 +16,75 @@ includes:
     vars:
       SCENARIO: c3
 
+vars:
+  C3_K: kubectl --context kind-dune-c3
+  GATEWAY_API: https://github.com/kubernetes-sigs/gateway-api/releases/download/v1.7.0/experimental-install.yaml
+
 tasks:
   default:
     cmds:
       - task: up
 
   up:
+    desc: Start or update C3
     cmds:
-      - task: k8s:up
+      - task: infra:cluster
+      - task: gateway-api
+      - task: infra:mesh
+      - task: waypoints
+      - task: infra:start-databases
+      - task: infra:migrate
+      - task: infra:seed
+      - task: infra:issue-token
+      - task: observe
+      - task: infra:workloads
+
+  gateway-api:
+    internal: true
+    cmds:
+      - "{{.C3_K}} apply --server-side -f {{.GATEWAY_API}}"
+      - "{{.C3_K}} wait --for=condition=Established crd/gateways.gateway.networking.k8s.io --timeout=120s"
+
+  waypoints:
+    internal: true
+    cmds:
+      - for: [billing, notification, customer]
+        cmd: "{{.C3_K}} -n {{.ITEM}} wait --for=condition=Programmed gateway/waypoint --timeout=180s"
+      - for: [billing, notification, customer]
+        cmd: "{{.C3_K}} -n {{.ITEM}} rollout status deployment/waypoint --timeout=180s"
 
   observe:
     cmds:
-      - task: k8s:observe
+      - task: infra:observe
+      - task: infra:observe-mesh
 
   token:
     cmds:
-      - task: k8s:token
+      - task: infra:token
 
   down:
     cmds:
-      - task: k8s:down
+      - task: infra:down
 
   pf-grafana:
     cmds:
-      - task: k8s:pf-grafana
+      - task: infra:pf-grafana
 
   pf-prometheus:
     cmds:
-      - task: k8s:pf-prometheus
+      - task: infra:pf-prometheus
 
   pf-jaeger:
     cmds:
-      - task: k8s:pf-jaeger
+      - task: infra:pf-jaeger
 
   pf-loki:
     cmds:
-      - task: k8s:pf-loki
+      - task: infra:pf-loki
 
   pf-kiali:
     cmds:
-      - task: k8s:pf-kiali
+      - task: infra:pf-kiali
 
   validate:
     desc: Validate the scenario HTTP flows
