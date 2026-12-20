@@ -27,23 +27,36 @@ scenario with `SCENARIO=c2` or `SCENARIO=c3` for both commands.
 
 C1 has no Istio installation or native NetworkPolicy. C2 and C3 install Ambient and their scenario-specific networking.
 
-## Task configuration
+## Commands
 
-Each scenario chooses its steps in its own `up` task. Override shared task
-defaults in the `shared.vars` mapping of that scenario's Taskfile. For example
+Run `task up` or `task validate` in a scenario directory. From this
+directory or the repository root, select a scenario with
+`task up SCENARIO=c2` or `task validate SCENARIO=c2`.
 
-```yaml
-vars:
-  SCENARIO: c1
-  CLUSTER: dune-c1
-  DATABASE_SERVICES: [ticket, billing, customer, notification]
-  SEED_SERVICES: [customer, ticket]
+Each scenario's Taskfile delegates cluster operations to its Kubernetes
+Taskfile under `k8s/scenarios/`. HTTP requests live in the scenario's
+`requests/` directory. Run `task validate:ticket` in any scenario or
+`task validate:customer` in C1.
+
+## HTTP validation
+
+The runner creates a Kubernetes Job in the ticket namespace using the
+ticket service account. This lets the request reach the ticket entry point
+in the mesh scenarios. The Job mounts the selected Hurl file from a
+ConfigMap and prints its results in the terminal. The next validation
+replaces the previous Job and ConfigMap in that namespace.
+
+Ticket validation creates a synthetic reservation and payment. Run
+validations sequentially because they reuse the same Job name. Inspect the
+last run with
+
+```sh
+kubectl --context kind-dune-c1 -n ticket logs job/dune-hurl
 ```
 
-The shared Taskfile also exposes `WORKLOADS`, `NAMESPACES`, `NETWORKING`,
-`MESH_CONFIG`, `DATA_DIR`,
-`APPLICATION_SERVICES`, `MESH_NAMESPACES`, `ISSUER_MANIFESTS` and
-`OBSERVABILITY` for scenario overrides. Paths are relative to `k8s/`.
+Replace `c1` with the selected scenario. C2 and C3 validate the public
+ticket flow. Direct customer lookup is included in C1, where mesh identity
+policies do not apply.
 
 ## Scenario guides
 

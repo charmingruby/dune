@@ -1,0 +1,17 @@
+# yaml-language-server: $schema=https://taskfile.dev/schema.json
+
+version: "3"
+
+vars:
+  RUN_K: kubectl --context kind-dune-{{.SCENARIO}} -n ticket
+
+tasks:
+  run:
+    cmds:
+      - "{{.RUN_K}} delete job dune-hurl --ignore-not-found --wait=true"
+      - "{{.RUN_K}} create configmap dune-hurl --from-file=request.hurl=../{{.SCENARIO}}/requests/{{.REQUEST}}.hurl --dry-run=client -o yaml | {{.RUN_K}} apply -f -"
+      - "{{.RUN_K}} create -f job.yaml"
+      - cmd: >-
+          {{.RUN_K}} wait --for=condition=complete job/dune-hurl --timeout=120s ||
+          { {{.RUN_K}} logs job/dune-hurl >&2; exit 1; }
+      - "{{.RUN_K}} logs job/dune-hurl"

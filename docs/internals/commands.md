@@ -2,11 +2,12 @@
 
 ## Scenarios
 
-Run commands from `k8s/scenarios/c1`, `c2` or `c3`.
+Run commands from `scenarios/c1`, `c2` or `c3`.
 
 | Command | Description |
 | --- | --- |
 | `task up` | Start or update the selected scenario |
+| `task validate` | Run the scenario Hurl requests |
 | `task observe` | Update its observability stack |
 | `task token` | Refresh the ticket billing token |
 | `task pf-grafana` | Forward Grafana to port 3000 |

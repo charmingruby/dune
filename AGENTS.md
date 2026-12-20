@@ -8,5 +8,6 @@
 - Write repository documentation in English.
 - Consult the relevant GitHub issue for product decisions.
 
+Scenario documentation and Hurl requests live in `scenarios/`.
 Applications live in `apps/`, Kubernetes resources in `k8s/`, and shared
 contracts and telemetry in `pkg/`. See [Documentation](docs/README.md).

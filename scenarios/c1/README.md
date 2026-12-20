@@ -51,22 +51,15 @@ curl -fsS http://localhost:3100/ready
 curl -fsS http://localhost:16686/jaeger/api/services
 ```
 
-To generate application traffic with synthetic data, reserve and pay for a
-ticket. This command creates a temporary pod with curl and records a synthetic
-purchase in the scenario.
+Run the HTTP validation from this directory
 
 ```sh
-kubectl --context kind-dune-c1 -n default run dune-check --rm -i \
-  --restart=Never --image=curlimages/curl:8.16.0 --command -- sh -c '
-    set -eu
-    response=$(curl -fsS http://ticket.ticket.svc.cluster.local:4000/v1/tickets/ \
-      -H "Content-Type: application/json" \
-      -d "{\"event_id\":\"33333333-3333-4333-8333-333333333333\",\"lot_id\":\"22222222-2222-4222-8222-222222222222\",\"customer_id\":\"11111111-1111-4111-8111-111111111111\"}")
-    id=$(printf "%s" "$response" | cut -d \" -f 4)
-    : "${id:?Missing identifier}"
-    curl -fsS -X POST "http://ticket.ticket.svc.cluster.local:4000/v1/tickets/$id/pay"
-  '
+task validate
 ```
+
+The Hurl requests run in a temporary Kubernetes Job and use synthetic data.
+Ticket validation creates a reservation and payment. Job logs contain the
+response checks. Running validation again creates another synthetic ticket.
 
 In Grafana, open Dune / Applications to view requests and latency. In Explore,
 select Loki and query `{k8s_namespace_name="ticket"} | json`. The `trace_id`

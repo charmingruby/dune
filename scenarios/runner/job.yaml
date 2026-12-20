@@ -1,0 +1,29 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: dune-hurl
+spec:
+  backoffLimit: 0
+  template:
+    spec:
+      serviceAccountName: ticket
+      automountServiceAccountToken: false
+      restartPolicy: Never
+      containers:
+        - name: hurl
+          image: ghcr.io/orange-opensource/hurl:7.1.0
+          args:
+            - --test
+            - --variable
+            - ticket_url=http://ticket.ticket.svc.cluster.local:4000
+            - --variable
+            - customer_url=http://customer.customer.svc.cluster.local:4002
+            - /requests/request.hurl
+          volumeMounts:
+            - name: requests
+              mountPath: /requests
+              readOnly: true
+      volumes:
+        - name: requests
+          configMap:
+            name: dune-hurl

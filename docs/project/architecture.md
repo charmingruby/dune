@@ -12,4 +12,4 @@ The Kubernetes bases define the workloads. Each scenario composes its
 resources and access policies in `k8s/scenarios/`. The shared observability
 stack collects application and Kubernetes signals for Grafana.
 
-See [Scenarios](../scenarios/README.md) for the policy differences.
+See [Scenarios](../../scenarios/README.md) for the policy differences.

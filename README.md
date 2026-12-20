@@ -25,7 +25,7 @@ and an observability stack.
 
 - [Architecture](docs/project/architecture.md)
 - [Research](docs/project/research.md)
-- [Scenarios](docs/scenarios/README.md)
+- [Scenarios](scenarios/README.md)
 - [Commands](docs/internals/commands.md)
 - [Kubernetes](docs/internals/kubernetes.md)
 - [Observability](docs/internals/observability.md)

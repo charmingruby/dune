@@ -7,7 +7,7 @@
 
 ## Scenarios
 
-- [Scenario overview](scenarios/README.md)
+- [Scenario overview](../scenarios/README.md)
 
 ## Internals
 

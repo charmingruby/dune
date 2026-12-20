@@ -1,0 +1,68 @@
+# yaml-language-server: $schema=https://taskfile.dev/schema.json
+
+version: "3"
+
+includes:
+  k8s:
+    taskfile: ../../k8s/scenarios/c3/Taskfile.yml
+    dir: ../../k8s/scenarios/c3
+    internal: true
+  runner:
+    taskfile: ../runner/Taskfile.yml
+    dir: ../runner
+    internal: true
+    vars:
+      SCENARIO: c3
+
+tasks:
+  default:
+    cmds:
+      - task: up
+
+  up:
+    cmds:
+      - task: k8s:up
+
+  observe:
+    cmds:
+      - task: k8s:observe
+
+  token:
+    cmds:
+      - task: k8s:token
+
+  down:
+    cmds:
+      - task: k8s:down
+
+  pf-grafana:
+    cmds:
+      - task: k8s:pf-grafana
+
+  pf-prometheus:
+    cmds:
+      - task: k8s:pf-prometheus
+
+  pf-jaeger:
+    cmds:
+      - task: k8s:pf-jaeger
+
+  pf-loki:
+    cmds:
+      - task: k8s:pf-loki
+
+  pf-kiali:
+    cmds:
+      - task: k8s:pf-kiali
+
+  validate:
+    desc: Validate the scenario HTTP flows
+    cmds:
+      - task: validate:ticket
+
+  validate:ticket:
+    desc: Validate ticket reservation and payment
+    cmds:
+      - task: runner:run
+        vars:
+          REQUEST: ticket
