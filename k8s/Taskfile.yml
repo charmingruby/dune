@@ -3,8 +3,7 @@
 version: "3"
 
 vars:
-  CLUSTER: dune-{{.SCENARIO}}
-  K: kubectl --context kind-{{.CLUSTER}}
+  K: kubectl --context kind-dune-{{.SCENARIO}}
   SCENARIO_DIR: scenarios/{{.SCENARIO}}
   NAMESPACES: "{{.SCENARIO_DIR}}/namespaces"
   WORKLOADS: "{{.SCENARIO_DIR}}/workloads"
@@ -32,13 +31,13 @@ tasks:
   create-cluster:
     internal: true
     status:
-      - kind get clusters | grep -qx {{.CLUSTER}}
-    cmd: kind create cluster --name {{.CLUSTER}} --config {{.SCENARIO_DIR}}/cluster.yaml --wait 180s
+      - kind get clusters | grep -qx dune-{{.SCENARIO}}
+    cmd: kind create cluster --name dune-{{.SCENARIO}} --config {{.SCENARIO_DIR}}/cluster.yaml --wait 180s
 
   resume-cluster:
     internal: true
     cmd: |
-      docker ps -aq --filter label=io.x-k8s.kind.cluster={{.CLUSTER}} --filter status=exited |
+      docker ps -aq --filter label=io.x-k8s.kind.cluster=dune-{{.SCENARIO}} --filter status=exited |
         while IFS= read -r node; do docker start "$node" >/dev/null; done
       for attempt in $(seq 1 80); do
         if {{.K}} get nodes >/dev/null 2>&1; then
@@ -52,7 +51,7 @@ tasks:
   mesh:
     internal: true
     cmds:
-      - istioctl --context kind-{{.CLUSTER}} install -f {{.MESH_CONFIG}} -y
+      - istioctl --context kind-dune-{{.SCENARIO}} install -f {{.MESH_CONFIG}} -y
       - "{{.K}} -n istio-system rollout status daemonset/ztunnel --timeout=180s"
       - "{{.K}} apply -k {{.NETWORKING}}"
       - for: {var: MESH_NAMESPACES}
@@ -145,4 +144,24 @@ tasks:
 
   down:
     desc: Delete the Dune cluster and its data
-    cmd: kind delete cluster --name {{.CLUSTER}}
+    cmd: kind delete cluster --name dune-{{.SCENARIO}}
+
+  pf-grafana:
+    internal: true
+    cmd: "{{.K}} -n observability port-forward svc/grafana 3000:3000"
+
+  pf-prometheus:
+    internal: true
+    cmd: "{{.K}} -n observability port-forward svc/prometheus 9090:9090"
+
+  pf-jaeger:
+    internal: true
+    cmd: "{{.K}} -n observability port-forward svc/tracing 16686:80"
+
+  pf-loki:
+    internal: true
+    cmd: "{{.K}} -n observability port-forward svc/loki 3100:3100"
+
+  pf-kiali:
+    internal: true
+    cmd: "{{.K}} -n istio-system port-forward svc/kiali 20001:20001"

@@ -3,10 +3,12 @@
 version: "3"
 
 includes:
-  k8s:
-    taskfile: ../../k8s/scenarios/c2/Taskfile.yml
-    dir: ../../k8s/scenarios/c2
+  infra:
+    taskfile: ../../k8s/Taskfile.yml
+    dir: ../../k8s
     internal: true
+    vars:
+      SCENARIO: c2
   runner:
     taskfile: ../../k8s/infra/runner/Taskfile.yml
     dir: ../../k8s/infra/runner
@@ -20,40 +22,49 @@ tasks:
       - task: up
 
   up:
+    desc: Start or update C2
     cmds:
-      - task: k8s:up
+      - task: infra:cluster
+      - task: infra:mesh
+      - task: infra:start-databases
+      - task: infra:migrate
+      - task: infra:seed
+      - task: infra:issue-token
+      - task: observe
+      - task: infra:workloads
 
   observe:
     cmds:
-      - task: k8s:observe
+      - task: infra:observe
+      - task: infra:observe-mesh
 
   token:
     cmds:
-      - task: k8s:token
+      - task: infra:token
 
   down:
     cmds:
-      - task: k8s:down
+      - task: infra:down
 
   pf-grafana:
     cmds:
-      - task: k8s:pf-grafana
+      - task: infra:pf-grafana
 
   pf-prometheus:
     cmds:
-      - task: k8s:pf-prometheus
+      - task: infra:pf-prometheus
 
   pf-jaeger:
     cmds:
-      - task: k8s:pf-jaeger
+      - task: infra:pf-jaeger
 
   pf-loki:
     cmds:
-      - task: k8s:pf-loki
+      - task: infra:pf-loki
 
   pf-kiali:
     cmds:
-      - task: k8s:pf-kiali
+      - task: infra:pf-kiali
 
   validate:
     desc: Validate the scenario HTTP flows

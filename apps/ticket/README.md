@@ -67,5 +67,4 @@ The public service deliberately holds a charge capability for the experiment.
 Its decision record and validation evidence live in GitHub issue #4. Do not add
 or run automated tests unless explicitly requested; preserve existing tests.
 
-See [service conventions](docs/internals/coding-patterns.md) and
-[integration boundaries](docs/internals/external-integrations.md).
+See [Go service conventions](../../docs/internals/go-services.md).
