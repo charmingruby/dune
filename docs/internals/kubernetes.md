@@ -6,7 +6,7 @@ configuration and persistent volume claim in their namespace.
 
 ## Composition
 
-`k8s/base/postgres` provides the common PostgreSQL manifests. Each service
+`k8s/infra/postgres` provides the common PostgreSQL manifests. Each service
 sets its namespace, database name and readiness probe in its own
 `postgres/` directory. Scenario workload kustomizations can apply further
 patches. Namespaces remain independent across scenarios.
