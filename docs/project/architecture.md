@@ -1,8 +1,7 @@
 # Architecture
 
-Dune runs a ticket sales application as independent Go services on Kubernetes.
-Each business service owns its PostgreSQL database and runs with its own
-Kubernetes service account.
+Dune runs four Go business services on Kubernetes. Each service has its own
+PostgreSQL database and Kubernetes service account.
 
 ## Service dependencies
 
@@ -18,28 +17,27 @@ flowchart LR
     Customer --> CustomerDB[(customer PostgreSQL)]
 ```
 
-The client represents the application entry point. The ticket Service is
-exposed inside the cluster; the diagram does not imply a public internet
-endpoint. A ticket request does not directly query the customer database.
+The ticket Service is the application entry point inside the cluster.
+Notification reads customer data through the customer API. Each service
+accesses only its own database during the purchase flow.
 
-## Infrastructure
+## Authorization
 
-The JWT issuer provides the ticket service with a signed token for
-`charge:create` at billing. The token is stored in a Kubernetes Secret and
-provided to the ticket process. The issuer is test infrastructure for the
-experiment.
+The JWT issuer signs a token with the `charge:create` scope for billing.
+The scenario setup stores the token in a Kubernetes Secret and supplies it
+to ticket. Ticket sends the token with its charge request.
 
-The application relies on infrastructure for service authorization. C1 has
-no mesh enforcement. C2 adds identity based L4 authorization through Istio
-Ambient. C3 adds L7 authorization at waypoints and restricts access to the
-protected workloads to their waypoint identities.
+C1 has no Istio policies. C2 uses Istio Ambient to authorize connections by
+workload identity at layer 4. C3 also checks HTTP requests at layer 7.
+Its policies require access to billing, notification and customer through
+their waypoints.
 
-Shared HTTP types live in `pkg/api/` and telemetry configuration in
-`pkg/o11y/`. Kubernetes resources and policies live in `k8s/`. The
-observability stack collects application and cluster signals for Grafana.
+## Contracts and telemetry
 
-## Further reading
+The Go types in `pkg/api/` define shared HTTP request and response fields.
+The services use `pkg/o11y/` for telemetry. Kubernetes manifests in
+`k8s/` configure the workloads, policies and observability stack.
 
-- [Service criticality](services.md)
-- [End to end flows and validation](flows.md)
-- [Scenarios](../../scenarios/README.md)
+See [Service criticality](services.md), [End to end flows](flows.md) and
+[Scenarios](../../scenarios/README.md) for the service roles and policy
+differences.

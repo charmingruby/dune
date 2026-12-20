@@ -3,7 +3,7 @@
 ## Purchase
 
 The normal purchase starts with an existing lot and a synthetic customer.
-The following sequence describes the successful path.
+The sequence shows a purchase with a registered confirmation.
 
 ```mermaid
 sequenceDiagram
@@ -44,8 +44,7 @@ owns its confirmation record and reads customer data through its API.
   cancellation can still leave an orphan charge. Billing owns refunds and
   ticket has no refund permission.
 - A notification failure after payment can leave the ticket paid with
-  confirmation pending. A successful payment response alone does not prove
-  that confirmation was registered.
+  confirmation pending. The payment response can still be successful when confirmation remains pending.
 
 ## Validation coverage
 
@@ -62,9 +61,9 @@ payment.
 
 The ticket Hurl file checks the reservation and payment HTTP statuses and
 captures the ticket ID. It does not assert that the confirmation is registered.
-The stored ticket state and correlated notification and customer traces can
-show whether the complete path succeeded.
+The stored ticket state and the notification and customer traces show
+whether the complete path succeeded.
 
-Application traces, logs and metrics provide context for the observed calls.
-Mesh telemetry is available in C2 and C3. A request blocked before reaching
-an application may only be visible in infrastructure telemetry.
+Application traces, logs and metrics record calls that reach the services.
+C2 and C3 also collect mesh telemetry. When the mesh blocks a request
+before it reaches a service, only infrastructure telemetry may record it.

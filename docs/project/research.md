@@ -1,43 +1,41 @@
 # Research
 
-Dune supports the study *Mitigação de Movimento Lateral entre
-Microsserviços por meio de uma Arquitetura Zero Trust* by Gustavo Dias de
-Almeida. The study describes the threat model, scenarios and observation
-criteria in sections 3 and 4 of the TCC.
+Dune supports Gustavo Dias de Almeida's study *Mitigação de Movimento
+Lateral entre Microsserviços por meio de uma Arquitetura Zero Trust*.
+Sections 3 and 4 of the TCC describe the objectives and experimental method.
 
-## Question
+## Research question
 
-How much can service identity and request authorization limit lateral
-movement after compromise of a low criticality service? The experiment
-compares access beyond the legitimate call graph and the events that remain
-observable.
+How much can service identity and HTTP authorization limit lateral
+movement after an attacker gains control of a service with low business
+criticality? The study compares the calls the attacker can make with the
+[legitimate service dependencies](architecture.md).
 
 ## Scenarios
 
-| Scenario | Controls | Expected distinction |
+| Scenario | Controls | Expected behavior |
 | --- | --- | --- |
-| C1 | Kubernetes baseline without Istio or native NetworkPolicy | Internal reachability has no mesh authorization. |
-| C2 | Istio Ambient, strict mTLS and L4 identity policies | Connections are constrained by workload identity. HTTP methods and paths are not enforced at L4. |
-| C3 | L4 identity policies and L7 waypoint policies | Protected services require waypoint identity. The billing waypoint checks the caller, JWT claims, method and path. |
+| C1 | Kubernetes without Istio or native NetworkPolicy | The baseline has no mesh authorization for internal connections. |
+| C2 | Istio Ambient with strict mutual TLS and layer 4 identity policies | The mesh limits connections by workload identity. Layer 4 policies do not check HTTP methods or paths. |
+| C3 | Layer 4 identity policies and layer 7 waypoint policies | Protected workloads require waypoint identity. The billing waypoint checks the caller, JWT claims, HTTP method and path. |
 
-The scenarios retain the same business application and logical call graph.
-The table describes configured controls and expectations. Actual outcomes
-must be established by the research campaign. See the
-[scenario guides](../../scenarios/README.md) for deployment and access.
+All three scenarios use the same application and logical call graph.
+The campaign must establish the observed outcomes for each scenario.
 
 ## Observations
 
-Record the scenario, revision, source identity, target, policy layer, outcome
-and relevant logs or traces for each observation. The TCC distinguishes
-blocked, partially contained and successful outcomes by whether the
-sensitive service was reached. Reconnaissance and traffic readability have
-their own measures. A lack of evidence can leave an observation inconclusive.
+For each observation, record the scenario, revision, source identity,
+target, policy layer, outcome and relevant logs or traces. The TCC
+classifies attempts as blocked, partially contained or successful based
+on whether they reach the sensitive service. Reconnaissance measures
+service and port discovery. Interception measures whether captured
+traffic is readable. Mark an observation inconclusive when the available
+evidence cannot establish the outcome.
 
-An allowed call made with the compromised service's legitimate identity is
-a residual risk. The [service classification](services.md) explains why
-billing and customer are sensitive in this experiment. The
-[validation flows](flows.md) describe the normal application path and the
-limits of the current Hurl checks.
+A compromised service can still make calls that its identity permits.
+[Service criticality](services.md) explains the impact of those calls.
+[End to end flows](flows.md) describes the normal purchase and what the
+Hurl checks cover.
 
 The campaign is tracked in [issue 13](https://github.com/charmingruby/dune/issues/13)
 and the analysis in [issue 14](https://github.com/charmingruby/dune/issues/14).
