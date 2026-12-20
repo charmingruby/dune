@@ -9,7 +9,7 @@ tasks:
   run:
     cmds:
       - "{{.RUN_K}} delete job dune-hurl --ignore-not-found --wait=true"
-      - "{{.RUN_K}} create configmap dune-hurl --from-file=request.hurl=../../{{.SCENARIO}}/requests/{{.REQUEST}}.hurl --dry-run=client -o yaml | {{.RUN_K}} apply -f -"
+      - "{{.RUN_K}} create configmap dune-hurl --from-file=request.hurl=../../../scenarios/{{.SCENARIO}}/requests/{{.REQUEST}}.hurl --dry-run=client -o yaml | {{.RUN_K}} apply -f -"
       - "{{.RUN_K}} create -f job.yaml"
       - cmd: >-
           {{.RUN_K}} wait --for=condition=complete job/dune-hurl --timeout=120s ||

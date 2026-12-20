@@ -8,8 +8,8 @@ includes:
     dir: ../../k8s/scenarios/c2
     internal: true
   runner:
-    taskfile: ../infra/runner/Taskfile.yml
-    dir: ../infra/runner
+    taskfile: ../../k8s/infra/runner/Taskfile.yml
+    dir: ../../k8s/infra/runner
     internal: true
     vars:
       SCENARIO: c2

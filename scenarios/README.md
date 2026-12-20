@@ -40,7 +40,7 @@ Taskfile under `k8s/scenarios/`. HTTP requests live in the scenario's
 
 ## HTTP validation
 
-The runner in `scenarios/infra/runner/` creates a Kubernetes Job in the ticket namespace using the
+The runner in `k8s/infra/runner/` creates a Kubernetes Job in the ticket namespace using the
 ticket service account. This lets the request reach the ticket entry point
 in the mesh scenarios. The Job mounts the selected Hurl file from a
 ConfigMap and prints its results in the terminal. The next validation
