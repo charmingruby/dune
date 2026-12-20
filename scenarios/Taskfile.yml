@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=https://taskfile.dev/schema.json
+
+version: "3"
+
+includes:
+  c1: {taskfile: ./c1/Taskfile.yml, dir: ./c1}
+  c2: {taskfile: ./c2/Taskfile.yml, dir: ./c2}
+  c3: {taskfile: ./c3/Taskfile.yml, dir: ./c3}
+
+vars:
+  SCENARIO: '{{.SCENARIO | default "c1"}}'
+
+tasks:
+  up:
+    desc: Start the selected scenario
+    cmds:
+      - task: "{{.SCENARIO}}:up"
+
+  validate:
+    desc: Validate the selected scenario
+    cmds:
+      - task: "{{.SCENARIO}}:validate"
+
+  observe:
+    desc: Update scenario observability
+    cmds:
+      - task: "{{.SCENARIO}}:observe"
+
+  down:
+    desc: Delete the selected cluster and its data
+    cmds:
+      - task: "{{.SCENARIO}}:down"

@@ -67,10 +67,21 @@ tasks:
 
   migrate:
     internal: true
-    env:
-      K8S_CONTEXT: kind-{{.CLUSTER}}
-      MIGRATION_SERVICES: '{{join " " .DATABASE_SERVICES}}'
-    cmd: sh scripts/migrate.sh
+    cmds:
+      - for: {var: DATABASE_SERVICES}
+        task: migrate-service
+        vars:
+          SERVICE: "{{.ITEM}}"
+
+  migrate-service:
+    internal: true
+    cmds:
+      - "{{.K}} -n {{.SERVICE}} create configmap migrations --from-file=../apps/{{.SERVICE}}/db/migration --dry-run=client -o yaml | {{.K}} apply -f -"
+      - "{{.K}} -n {{.SERVICE}} delete job migrate --ignore-not-found --wait=true"
+      - "{{.K}} -n {{.SERVICE}} create -f infra/migration/job.yaml"
+      - cmd: >-
+          {{.K}} -n {{.SERVICE}} wait --for=condition=complete job/migrate --timeout=180s ||
+          { {{.K}} -n {{.SERVICE}} logs job/migrate >&2; exit 1; }
 
   seed:
     internal: true

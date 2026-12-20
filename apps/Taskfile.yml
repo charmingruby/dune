@@ -1,0 +1,51 @@
+# yaml-language-server: $schema=https://taskfile.dev/schema.json
+
+version: "3"
+
+vars:
+  MIGRATIONS_PATH: db/migration
+
+tasks:
+  default:
+    desc: Run the API with hot reload
+    cmd: air
+    silent: true
+
+  build:
+    desc: Build the API binary
+    cmd: go build -ldflags="-s -w" -trimpath -o bin/api ./cmd/api
+
+  lint:
+    desc: Lint the API
+    cmds:
+      - go fmt ./...
+      - golangci-lint run ./...
+
+  lint:fix:
+    desc: Fix lint issues
+    cmds:
+      - go fmt ./...
+      - golangci-lint run --fix ./...
+
+  test:
+    desc: Run Go tests
+    cmd: go test -race ./...
+
+  mig:up:
+    desc: Apply database migrations
+    cmd: migrate -path {{.MIGRATIONS_PATH}} -database "{{.DATABASE_URL | default .DEFAULT_DATABASE_URL}}" up
+    silent: true
+
+  mig:down:
+    desc: Roll back database migrations
+    cmd: migrate -path {{.MIGRATIONS_PATH}} -database "{{.DATABASE_URL | default .DEFAULT_DATABASE_URL}}" down
+    silent: true
+
+  mig:new:
+    desc: Create a migration
+    cmd: migrate create -ext sql -dir {{.MIGRATIONS_PATH}} -seq {{.name}}
+    silent: true
+
+  compose:
+    desc: Start the local database
+    cmd: docker compose up -d --wait
