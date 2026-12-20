@@ -4,7 +4,7 @@ Dune runs independent Go services on Kubernetes. Ticket calls billing and
 notification, and notification reads customer data. Each API service has
 its own PostgreSQL database and migration files.
 
-Shared HTTP contracts and OpenAPI documents live in `pkg/api/`. Telemetry
+Shared HTTP contracts live in `pkg/api/`. Telemetry
 configuration lives in `pkg/o11y/`. Services consume the shared Go module
 through local module replacements and use Erebor for infrastructure.
 

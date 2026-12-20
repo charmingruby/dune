@@ -74,4 +74,4 @@ CRITICAL: Only load the reference below that matches your current task. Do NOT r
 1. Copy the pattern from `../ticket/internal/ticket/`.
 2. If `../ticket/internal/ticket/` doesn't cover the case, pick the option that adds the least new structure.
 
-HTTP types are in the shared `pkg/api/` Go package. OpenAPI documents are in `../../pkg/api/openapi/`.
+HTTP types are in the shared `pkg/api/` Go package.
