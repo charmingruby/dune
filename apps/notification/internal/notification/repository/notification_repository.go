@@ -20,7 +20,7 @@ var queries = map[string]string{
 
 type NotificationRepository struct{ stmts *postgrex.Statements }
 
-func New(db postgrex.Querier) (*NotificationRepository, error) {
+func NewNotificationRepository(db postgrex.Querier) (*NotificationRepository, error) {
 	s, err := postgrex.Prepare(db, queries)
 	if err != nil {
 		return nil, err

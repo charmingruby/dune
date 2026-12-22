@@ -85,6 +85,7 @@ func run() error {
 		srv.Handler = tracer.HTTPHandler(srv.Handler, "notification")
 	}
 	if err := notification.New(router, db, cfg.CustomerURL); err != nil {
+		log.Error("notification: module error", "error", err)
 		_ = db.Close()
 		return err
 	}

@@ -18,9 +18,7 @@ import (
 	"github.com/chairmanruby/dune/pkg/o11y/tracer"
 
 	"github.com/charmingruby/dune/apps/billing/config"
-	"github.com/charmingruby/dune/apps/billing/internal/billing/http/endpoint"
-	"github.com/charmingruby/dune/apps/billing/internal/billing/repository"
-	"github.com/charmingruby/dune/apps/billing/internal/billing/usecase"
+	"github.com/charmingruby/dune/apps/billing/internal/billing"
 )
 
 const shutdownTimeout = 30 * time.Second
@@ -82,16 +80,15 @@ func run() error {
 	}
 	log.Info("postgres: connected")
 
-	chargeRepo, err := repository.NewChargeRepository(db)
-	if err != nil {
-		log.Error("billing: repository initialization failed", "error", err)
-		return err
-	}
 	srv, router := httpx.NewServer(cfg.Port)
 	if cfg.OTLPEndpoint != "" {
 		srv.Handler = tracer.HTTPHandler(srv.Handler, "billing")
 	}
-	endpoint.New(router, usecase.New(chargeRepo))
+	if err := billing.New(router, db); err != nil {
+		log.Error("billing: module error", "error", err)
+		_ = db.Close()
+		return err
+	}
 
 	shutdownErrCh := make(chan error, 1)
 	go shutdown(ctx, log, shutdownErrCh, srv, db)

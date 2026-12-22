@@ -1,20 +1,22 @@
 # Dune Ticket
 
 Ticket owns lot prices and the checkout lifecycle. Shared HTTP types live in
-`pkg/api/`. The endpoints are registered in the ticket HTTP endpoint package.
+`pkg/api/`. Routes are registered in [endpoint.go](internal/ticket/http/endpoint/endpoint.go).
 
 Unknown JSON properties on reservation requests are accepted and ignored.
 Invalid JSON and request-field validation failures return 400 with Erebor's
 `{"message":"..."}` or `{"message":"...","fields":[{"field":"...","code":"...","message":"..."}]}`
 body. Path and business errors use `{"message":"..."}`.
 
-From the repository root:
+## Local development
+
+Run from the repository root.
 
 ```sh
 task ticket:compose
 task ticket:mig:up
 task ticket:build
-task ticket:run
+./apps/ticket/bin/api
 ```
 
 Configuration comes from environment variables (see `.env.example`):
@@ -23,6 +25,11 @@ Billing and notification URLs must return HTTP 200 for creation and idempotent
 replay. The token is
 sent only to `POST /v1/charges`; redirects are disabled. Both clients have a
 2-second timeout and perform no retries.
+
+## Example requests
+
+Start Billing and Notification at their configured URLs before exercising the
+payment and confirmation flow.
 
 Provision lots directly in the ticket database before reserving; there is no
 lot administration API or inventory control. For example:
@@ -64,7 +71,8 @@ After registration, confirmation replay returns the existing local result.
 No customer details, email delivery, queues, or user login are added here.
 
 The public service deliberately holds a charge capability for the experiment.
-Its decision record and validation evidence live in GitHub issue #4. Do not add
-or run automated tests unless explicitly requested; preserve existing tests.
+Its decision record and validation evidence live in GitHub issue #4.
 
-See [Go service conventions](../../docs/internals/go-services.md).
+## Code organization
+
+See the [domain wiring](internal/ticket/ticket.go) and the [Go service conventions](../../docs/internals/go-services.md).

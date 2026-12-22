@@ -11,6 +11,11 @@ writes the response. The usecase owns business rules and coordinates the
 repository and outbound clients. Repositories own SQL and persistence.
 Keep request validation at the boundary and business invariants in the domain.
 
+The API entry point starts infrastructure and calls the domain package's
+`New` function. That function assembles repositories, outbound clients, and
+usecases. The `http/endpoint/endpoint.go` file registers routes, and each
+operation has its own handler file.
+
 Use Erebor directly for infrastructure and HTTP helpers. Keep application
 wiring in the service and avoid wrappers that only re-export Erebor APIs.
 Outbound clients implement interfaces owned by the consuming service. Use the
@@ -24,6 +29,10 @@ Each service owns its PostgreSQL database and SQL migration pairs under
 workloads start. Review down migrations before using them because they may
 drop data. Services communicate through HTTP, without reading each other's
 databases.
+
+When adding PostgreSQL integration tests, call `postgrex.ConnectContainer`
+directly with the service's database name and `db/migration`. Erebor applies
+the migrations and registers cleanup for the test database.
 
 ## Changes
 

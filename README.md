@@ -21,11 +21,16 @@ and an observability stack.
 | C2 | Istio Ambient with L4 authorization |
 | C3 | Istio Ambient with L4 and L7 authorization through waypoints |
 
+## Skills
+
+Follow the [installation instructions in the qwer README](https://github.com/charmingruby/qwer#install).
+
 ## Documentation
 
 - [Architecture](docs/project/architecture.md)
 - [Research](docs/project/research.md)
 - [Scenarios](scenarios/README.md)
+- [Go services](docs/internals/go-services.md)
 - [Commands](docs/internals/commands.md)
 - [Kubernetes](docs/internals/kubernetes.md)
 - [Observability](docs/internals/observability.md)

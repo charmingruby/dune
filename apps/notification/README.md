@@ -5,13 +5,15 @@ Notification reads customer name/email over HTTP through a consumer-owned port;
 billing is not a dependency. Set CUSTOMER_URL (default http://localhost:4002).
 Outbound calls have a two-second timeout, no retries, and do not follow redirects.
 
-From the repository root:
+## Local development
+
+Run from the repository root.
 
 ```sh
-task up
+task notification:compose
 task notification:mig:up
 task notification:build
-apps/notification/bin/api
+./apps/notification/bin/api
 ```
 
 POST /v1/notifications accepts ticket_id and customer_id UUIDs plus nonempty
@@ -21,7 +23,9 @@ on ticket_id resolves concurrent inserts without replacing the winning snapshot.
 GET /v1/notifications returns an unpaginated array, ordered by creation and ID.
 Authorization belongs to infrastructure.
 
-Manual validation with an existing customer UUID:
+## Example requests
+
+Start Customer on `CUSTOMER_URL` and use an existing customer UUID.
 
 ```sh
 curl --fail http://localhost:4003/readyz
@@ -41,3 +45,7 @@ return the `{"message":"Bad Request"}` body; empty
 strings fail validation and use the validation body above. Missing customers
 return 404; customer failures return 502 and timeouts return 504. Database
 failures return 500. Health probes are /livez and /readyz.
+
+## Code organization
+
+See the [domain wiring](internal/notification/notification.go) and the [Go service conventions](../../docs/internals/go-services.md).

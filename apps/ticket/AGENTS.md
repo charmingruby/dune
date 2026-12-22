@@ -1,6 +1,5 @@
 # Ticket
 
-- Follow the repository [instructions](../../AGENTS.md).
-- Follow the shared [Go service conventions](../../docs/internals/go-services.md).
-- Consult the [service README](README.md) for its behavior and dependencies.
-- Keep automated tests unchanged unless the user explicitly requests tests.
+- Follow the [Dune instructions](../../AGENTS.md), including its test rules and qwer skills.
+- Use the [service README](README.md) for behavior, configuration, and local setup.
+- Follow the [Go service conventions](../../docs/internals/go-services.md). Domain wiring starts in [`ticket.New`](internal/ticket/ticket.go).
