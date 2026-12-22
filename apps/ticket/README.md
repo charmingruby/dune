@@ -75,4 +75,4 @@ Its decision record and validation evidence live in GitHub issue #4.
 
 ## Code organization
 
-See the [domain wiring](internal/ticket/ticket.go) and the [Go service conventions](../../docs/internals/go-services.md).
+See the [domain wiring](internal/ticket/ticket.go).

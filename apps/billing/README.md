@@ -35,4 +35,4 @@ Use the same `ticket_id` to replay safely. The service does not perform automate
 
 ## Code organization
 
-See the [domain wiring](internal/billing/billing.go) and the [Go service conventions](../../docs/internals/go-services.md).
+See the [domain wiring](internal/billing/billing.go).

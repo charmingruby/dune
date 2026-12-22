@@ -48,4 +48,4 @@ failures return 500. Health probes are /livez and /readyz.
 
 ## Code organization
 
-See the [domain wiring](internal/notification/notification.go) and the [Go service conventions](../../docs/internals/go-services.md).
+See the [domain wiring](internal/notification/notification.go).

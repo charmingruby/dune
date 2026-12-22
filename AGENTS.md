@@ -2,7 +2,7 @@
 
 - Use the root Taskfile for orchestration.
 - Read the service's `AGENTS.md` before changing its code.
-- Follow [Go service conventions](docs/internals/go-services.md) for package boundaries and [the Erebor guides](https://github.com/charmingruby/qwer/blob/main/docs/erebor/README.md) for reusable APIs.
+- Follow [Lab guides in qwer](https://github.com/charmingruby/qwer/blob/main/docs/lab/README.md) for package boundaries and [the Erebor guides](https://github.com/charmingruby/qwer/blob/main/docs/erebor/README.md) for reusable APIs.
 - Preserve automated tests and only add or run them when explicitly requested.
 - Keep scenarios independently configurable.
 - Reuse shared tasks and manifests where appropriate.

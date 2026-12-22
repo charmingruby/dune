@@ -39,4 +39,4 @@ Erebor also exposes `/livez` and `/readyz`.
 
 ## Code organization
 
-See the [domain wiring](internal/customer/customer.go) and the [Go service conventions](../../docs/internals/go-services.md).
+See the [domain wiring](internal/customer/customer.go).
