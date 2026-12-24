@@ -6,6 +6,7 @@
 - [Service criticality](project/services.md)
 - [End to end flows](project/flows.md)
 - [Research](project/research.md)
+- [Report](report/README.md)
 
 ## Scenarios
 
