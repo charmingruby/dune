@@ -11,7 +11,7 @@ import (
 )
 
 func New(r chi.Router, db *sqlx.DB, base string) error {
-	repo, err := repository.New(db)
+	repo, err := repository.NewNotificationRepository(db)
 	if err != nil {
 		return err
 	}

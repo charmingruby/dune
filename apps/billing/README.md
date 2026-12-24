@@ -7,17 +7,23 @@ validation failures return 400 with Erebor's `{"message":"..."}` or
 `{"message":"...","fields":[{"field":"...","code":"...","message":"..."}]}`
 body. Business errors use `{"message":"..."}`.
 
-Run these commands from this directory:
+## Local development
+
+Run from the repository root.
 
 ```sh
-task compose
-task mig:up
-task build
-./bin/api
-curl --fail http://localhost:4001/readyz
+task billing:compose
+task billing:mig:up
+task billing:build
+./apps/billing/bin/api
 ```
 
-To create or replay a charge:
+The API listens on port `4001` by default. Check readiness with
+`curl --fail http://localhost:4001/readyz`.
+
+## Example requests
+
+Use the following request to create or replay a charge.
 
 ```sh
 curl -i -X POST http://localhost:4001/v1/charges \
@@ -26,3 +32,7 @@ curl -i -X POST http://localhost:4001/v1/charges \
 ```
 
 Use the same `ticket_id` to replay safely. The service does not perform automated authorization; infrastructure owns that policy. Shared HTTP types live in `pkg/api/`.
+
+## Code organization
+
+See the [domain wiring](internal/billing/billing.go).

@@ -87,6 +87,7 @@ func run() error {
 
 	if err := ticket.New(router, db, cfg); err != nil {
 		log.Error("ticket: module error", "error", err)
+		_ = db.Close()
 		return err
 	}
 

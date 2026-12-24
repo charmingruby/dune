@@ -3,7 +3,7 @@ module github.com/chairmanruby/dune/pkg
 go 1.27.0
 
 require (
-	github.com/charmingruby/erebor v0.0.10
+	github.com/charmingruby/erebor v0.1.0
 	go.opentelemetry.io/contrib/instrumentation/net/http/otelhttp v0.73.0
 	go.opentelemetry.io/otel v1.48.0
 	go.opentelemetry.io/otel/exporters/otlp/otlpmetric/otlpmetrichttp v1.48.0

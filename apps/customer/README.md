@@ -6,13 +6,15 @@ failures return 500. Errors use Erebor's `{"message":"..."}` response. UUID pars
 is left to PostgreSQL; malformed IDs follow the storage-error response. Authorization is owned by
 infrastructure. The experimental export endpoint is not implemented.
 
-Run from the repository root:
+## Local development
+
+Run from the repository root.
 
 ```sh
-task up
+task customer:compose
 task customer:mig:up
 task customer:build
-apps/customer/bin/api
+./apps/customer/bin/api
 ```
 
 The default database is `localhost:5434/customer`, and HTTP listens on port
@@ -33,5 +35,8 @@ curl -i http://localhost:4002/v1/customers/22222222-2222-4222-8222-222222222222
 curl -i http://localhost:4002/v1/customers/invalid
 ```
 
-Erebor also exposes `/livez` and `/readyz`. Automated tests require an explicit
-user request, as specified in AGENTS.md.
+Erebor also exposes `/livez` and `/readyz`.
+
+## Code organization
+
+See the [domain wiring](internal/customer/customer.go).

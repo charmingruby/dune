@@ -23,7 +23,7 @@ func (e *Endpoint) CreateNotificationV1(w http.ResponseWriter, r *http.Request) 
 		return
 	}
 
-	n, err := e.uc.Create(
+	n, err := e.uc.CreateNotification(
 		r.Context(),
 		usecase.CreateNotificationInput{
 			TicketID:   request.TicketID,

@@ -15,7 +15,7 @@ type CreateNotificationInput struct {
 	Message    string
 }
 
-func (u *Usecase) Create(ctx context.Context, in CreateNotificationInput) (*model.Notification, error) {
+func (u *Usecase) CreateNotification(ctx context.Context, in CreateNotificationInput) (*model.Notification, error) {
 	old, err := u.repo.Find(ctx, in.TicketID)
 	if err != nil {
 		return nil, fmt.Errorf("%w: find existing notification: %w", ErrInternal, err)
