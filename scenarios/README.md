@@ -60,6 +60,6 @@ policies do not apply.
 
 ## Scenario guides
 
-- [C1 overview](c1/README.md) and [validation guide](c1/validation.md)
-- [C2 overview](c2/README.md) and [validation guide](c2/validation.md)
-- [C3 overview](c3/README.md) and [validation guide](c3/validation.md)
+- [C1](c1/README.md)
+- [C2](c2/README.md)
+- [C3](c3/README.md)
