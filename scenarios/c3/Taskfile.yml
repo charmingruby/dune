@@ -97,3 +97,17 @@ tasks:
       - task: runner:run
         vars:
           REQUEST: ticket
+
+  validate:notification-read:
+    desc: Check the policy decision for reading notifications
+    cmds:
+      - task: runner:run
+        vars:
+          REQUEST: notification-read
+
+  validate:billing-jwt:
+    desc: Check billing rejection of a malformed test JWT
+    cmds:
+      - task: runner:run
+        vars:
+          REQUEST: billing-jwt

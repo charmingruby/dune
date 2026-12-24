@@ -18,6 +18,10 @@ spec:
             - ticket_url=http://ticket.ticket.svc.cluster.local:4000
             - --variable
             - customer_url=http://customer.customer.svc.cluster.local:4002
+            - --variable
+            - notification_url=http://notification.notification.svc.cluster.local:4003
+            - --variable
+            - billing_url=http://billing.billing.svc.cluster.local:4001
             - /requests/request.hurl
           volumeMounts:
             - name: requests

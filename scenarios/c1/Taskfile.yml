@@ -79,3 +79,10 @@ tasks:
       - task: runner:run
         vars:
           REQUEST: customer
+
+  validate:notification-read:
+    desc: Check the policy decision for reading notifications
+    cmds:
+      - task: runner:run
+        vars:
+          REQUEST: notification-read
