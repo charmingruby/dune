@@ -15,7 +15,7 @@ Run from the repository root.
 task billing:compose
 task billing:mig:up
 task billing:build
-./apps/billing/bin/api
+(cd apps/billing && ./bin/api)
 ```
 
 The API listens on port `4001` by default. Check readiness with
@@ -35,4 +35,4 @@ Use the same `ticket_id` to replay safely. The service does not perform automate
 
 ## Code organization
 
-See the [domain wiring](internal/billing/billing.go).
+See the [domain wiring](../../internal/billing/billing.go).

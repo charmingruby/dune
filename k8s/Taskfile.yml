@@ -75,7 +75,7 @@ tasks:
   migrate-service:
     internal: true
     cmds:
-      - "{{.K}} -n {{.SERVICE}} create configmap migrations --from-file=../apps/{{.SERVICE}}/db/migration --dry-run=client -o yaml | {{.K}} apply -f -"
+      - "{{.K}} -n {{.SERVICE}} create configmap migrations --from-file=../internal/{{.SERVICE}}/db/migration --dry-run=client -o yaml | {{.K}} apply -f -"
       - "{{.K}} -n {{.SERVICE}} delete job migrate --ignore-not-found --wait=true"
       - "{{.K}} -n {{.SERVICE}} create -f infra/migration/job.yaml"
       - cmd: >-

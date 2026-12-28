@@ -1,7 +1,7 @@
 # Dune Ticket
 
 Ticket owns lot prices and the checkout lifecycle. Shared HTTP types live in
-`pkg/api/`. Routes are registered in [endpoint.go](internal/ticket/http/endpoint/endpoint.go).
+`pkg/api/`. Routes are registered in [endpoint.go](../../internal/ticket/http/endpoint/endpoint.go).
 
 Unknown JSON properties on reservation requests are accepted and ignored.
 Invalid JSON and request-field validation failures return 400 with Erebor's
@@ -16,7 +16,7 @@ Run from the repository root.
 task ticket:compose
 task ticket:mig:up
 task ticket:build
-./apps/ticket/bin/api
+task ticket:run
 ```
 
 Configuration comes from environment variables (see `.env.example`):
@@ -75,4 +75,4 @@ Its decision record and validation evidence live in GitHub issue #4.
 
 ## Code organization
 
-See the [domain wiring](internal/ticket/ticket.go).
+See the [domain wiring](../../internal/ticket/ticket.go).

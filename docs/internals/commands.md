@@ -30,6 +30,27 @@ require istioctl 1.31.0. Nodes need access to Docker Hub.
 
 ## Applications
 
-The API services expose `task build`, `task lint`, `task test`,
-`task compose` and `task mig:up` in their directories. Migration commands
-require the migrate CLI. Hot reload requires Air.
+Run Go and service commands from the repository root.
+
+| Command | Description |
+| --- | --- |
+| `task build` | Build all six binaries |
+| `task <app>:build` | Build one binary |
+| `task lint` | Lint the four business services |
+| `task test` | Run Go checks with the race detector across the module |
+| `task <app>:test` | Run Go checks for one binary and its domain |
+| `task <service>:compose` | Start the service's local PostgreSQL instance |
+| `task <service>:mig:up` | Apply the service's SQL migrations |
+| `task <service>:default` | Run the service with Air hot reload |
+
+Local builds write the API binaries to `apps/<service>/bin/api`, the issuer to
+`apps/jwt-issuer/bin/issuer` and the CLI to `apps/threat/bin/threat`. Run each API
+from its `apps/<service>` directory to load that service's local `.env`. Migration
+commands require the migrate CLI and use `internal/<service>/db/migration/`.
+Set `DATABASE_URL` to override the migration target.
+
+Use the repository root as the Docker context for every binary.
+
+```sh
+docker build -f apps/ticket/Dockerfile -t dune-ticket:local .
+```

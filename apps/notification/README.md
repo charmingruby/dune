@@ -13,7 +13,7 @@ Run from the repository root.
 task notification:compose
 task notification:mig:up
 task notification:build
-./apps/notification/bin/api
+(cd apps/notification && ./bin/api)
 ```
 
 POST /v1/notifications accepts ticket_id and customer_id UUIDs plus nonempty
@@ -48,4 +48,4 @@ failures return 500. Health probes are /livez and /readyz.
 
 ## Code organization
 
-See the [domain wiring](internal/notification/notification.go).
+See the [domain wiring](../../internal/notification/notification.go).

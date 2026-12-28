@@ -49,6 +49,9 @@ tasks:
     cmds:
       - for: {var: APPS}
         task: "{{.ITEM}}:build"
+  test:
+    desc: Run Go tests across the module
+    cmd: go test -race ./...
   lint:
     desc: Lint application services
     cmds:

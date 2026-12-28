@@ -10,6 +10,8 @@ includes:
     taskfile: ../Taskfile.yml
     dir: .
     flatten: true
+    vars:
+      APP: ticket
 
 tasks:
   run:

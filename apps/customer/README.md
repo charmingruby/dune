@@ -14,7 +14,7 @@ Run from the repository root.
 task customer:compose
 task customer:mig:up
 task customer:build
-./apps/customer/bin/api
+(cd apps/customer && ./bin/api)
 ```
 
 The default database is `localhost:5434/customer`, and HTTP listens on port
@@ -39,4 +39,4 @@ Erebor also exposes `/livez` and `/readyz`.
 
 ## Code organization
 
-See the [domain wiring](internal/customer/customer.go).
+See the [domain wiring](../../internal/customer/customer.go).

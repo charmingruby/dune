@@ -1,11 +1,12 @@
 ARG GO_VERSION=1.27.0
 FROM golang:${GO_VERSION}-bookworm AS builder
-WORKDIR /src/apps/customer
-COPY pkg /src/pkg
-COPY apps/customer/go.mod apps/customer/go.sum* ./
+WORKDIR /src
+COPY go.mod go.sum ./
 RUN go mod download && go mod verify
-COPY apps/customer/ ./
-RUN CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o /app/bin ./cmd/api
+COPY cmd/customer/ ./cmd/customer/
+COPY internal/customer/ ./internal/customer/
+COPY pkg/ ./pkg/
+RUN CGO_ENABLED=0 go build -mod=readonly -trimpath -ldflags="-s -w" -o /app/bin ./cmd/customer
 
 FROM gcr.io/distroless/static-debian12:nonroot
 COPY --from=builder /app/bin /app/bin

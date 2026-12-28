@@ -10,7 +10,7 @@ import (
 	sdkmetric "go.opentelemetry.io/otel/sdk/metric"
 	"go.opentelemetry.io/otel/sdk/resource"
 
-	"github.com/chairmanruby/dune/pkg/o11y"
+	"github.com/charmingruby/dune/pkg/o11y"
 )
 
 // Meter owns the process's metric provider.

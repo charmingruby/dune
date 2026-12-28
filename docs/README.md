@@ -14,6 +14,7 @@
 
 ## Internals
 
+- [Go services](internals/go-services.md)
 - [Commands](internals/commands.md)
 - [Kubernetes](internals/kubernetes.md)
 - [Observability](internals/observability.md)

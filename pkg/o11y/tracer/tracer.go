@@ -13,7 +13,7 @@ import (
 	"go.opentelemetry.io/otel/sdk/resource"
 	sdktrace "go.opentelemetry.io/otel/sdk/trace"
 
-	"github.com/chairmanruby/dune/pkg/o11y"
+	"github.com/charmingruby/dune/pkg/o11y"
 )
 
 // Tracer owns the process's trace provider.
