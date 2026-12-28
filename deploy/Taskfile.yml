@@ -9,15 +9,15 @@ vars:
 tasks:
   default:
     desc: Run the API with hot reload
-    dotenv: ["config/{{.APP}}.env"]
+    dotenv: ["cmd/{{.APP}}/.env"]
     cmds:
       - mkdir -p tmp
-      - air -c config/{{.APP}}.air.toml
+      - air -c cmd/{{.APP}}/.air.toml
     silent: true
 
   run:
     desc: Run the built API binary
-    dotenv: ["config/{{.APP}}.env"]
+    dotenv: ["cmd/{{.APP}}/.env"]
     cmd: ./bin/{{.APP}}
 
   build:

@@ -19,7 +19,7 @@ task ticket:build
 task ticket:run
 ```
 
-Configuration comes from environment variables (see [ticket.env.example](../../config/ticket.env.example)):
+Configuration comes from environment variables (see [.env.example](../../cmd/ticket/.env.example)):
 `DATABASE_URL`, `PORT`, `BILLING_URL`, `NOTIFICATION_URL`, and `BILLING_TOKEN`.
 Billing and notification URLs must return HTTP 200 for creation and idempotent
 replay. The token is

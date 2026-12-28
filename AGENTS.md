@@ -10,10 +10,10 @@
 - Consult the relevant GitHub issue for product decisions.
 
 Scenario documentation and Hurl requests live in `scenarios/`.
-Go entry points live in `cmd/`, service domains in `internal/`, and per-service
-runtime settings in `config/`. Each service owns its migrations under
-`db/<service>/migration/`. Shared seed files live in `db/seed/`. Dockerfiles
-live in `build/`, Kubernetes resources in `k8s/`, and shared contracts and
+Go entry points and local development files live in `cmd/`, service domains
+in `internal/`, and typed configuration in `config/`. Each service owns its
+migrations under `db/<service>/migration/`. Shared seed files live in `db/seed/`. Dockerfiles
+live in `deploy/`, Kubernetes resources in `k8s/`, and shared contracts and
 telemetry in `pkg/`. See [Documentation](docs/README.md).
 
 ## Skills

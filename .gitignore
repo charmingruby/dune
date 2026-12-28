@@ -3,4 +3,3 @@ tmp/
 .claude/
 bin/
 .DS_Store
-/config/*.env

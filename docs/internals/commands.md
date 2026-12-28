@@ -46,8 +46,9 @@ Run Go and service commands from the repository root.
 
 Local builds write the binaries to `bin/`. The API file names match their
 services. The issuer is `bin/issuer` and the CLI is `bin/threat`.
-Copy `config/<service>.env.example` to `config/<service>.env` to set local
-overrides for the run and Air tasks.
+Copy `cmd/<service>/.env.example` to `cmd/<service>/.env` to set local
+overrides for the run and Air tasks. The Air config lives at
+`cmd/<service>/.air.toml`.
 
 Migration commands require the migrate CLI and use `db/<service>/migration/`.
 Set `DATABASE_URL` to override the migration target. The scenario tasks load
@@ -56,5 +57,5 @@ seed data from `db/seed/`.
 Use the repository root as the Docker context for every binary.
 
 ```sh
-docker build -f build/ticket.Dockerfile -t dune-ticket:local .
+docker build -f deploy/ticket.Dockerfile -t dune-ticket:local .
 ```

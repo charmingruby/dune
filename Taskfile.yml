@@ -5,16 +5,16 @@ version: "3"
 includes:
   scenarios: {taskfile: ./scenarios/Taskfile.yml, dir: ./scenarios, internal: true}
   ticket:
-    taskfile: ./build/Taskfile.yml
+    taskfile: ./deploy/Taskfile.yml
     vars: {APP: ticket, DB_PORT: "5432"}
   billing:
-    taskfile: ./build/Taskfile.yml
+    taskfile: ./deploy/Taskfile.yml
     vars: {APP: billing, DB_PORT: "5433"}
   customer:
-    taskfile: ./build/Taskfile.yml
+    taskfile: ./deploy/Taskfile.yml
     vars: {APP: customer, DB_PORT: "5434"}
   notification:
-    taskfile: ./build/Taskfile.yml
+    taskfile: ./deploy/Taskfile.yml
     vars: {APP: notification, DB_PORT: "5435"}
 
 vars:
