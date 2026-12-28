@@ -7,14 +7,6 @@ vars:
   DEFAULT_DATABASE_URL: postgres://postgres:postgres@localhost:{{.DB_PORT}}/{{.APP}}?sslmode=disable
 
 tasks:
-  default:
-    desc: Run the API with hot reload
-    dotenv: ["cmd/{{.APP}}/.env"]
-    cmds:
-      - mkdir -p tmp
-      - air -c cmd/{{.APP}}/.air.toml
-    silent: true
-
   run:
     desc: Run the built API binary
     dotenv: ["cmd/{{.APP}}/.env"]

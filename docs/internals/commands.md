@@ -42,13 +42,11 @@ Run Go and service commands from the repository root.
 | `task <service>:compose` | Start the service's local PostgreSQL instance |
 | `task <service>:mig:up` | Apply the service's SQL migrations |
 | `task <service>:run` | Run the built API |
-| `task <service>:default` | Run the service with Air hot reload |
 
 Local builds write the binaries to `bin/`. The API file names match their
 services. The issuer is `bin/issuer` and the CLI is `bin/threat`.
 Copy `cmd/<service>/.env.example` to `cmd/<service>/.env` to set local
-overrides for the run and Air tasks. The Air config lives at
-`cmd/<service>/.air.toml`.
+overrides for `task <service>:run`.
 
 Migration commands require the migrate CLI and use `db/<service>/migration/`.
 Set `DATABASE_URL` to override the migration target. The scenario tasks load
