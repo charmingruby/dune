@@ -4,6 +4,7 @@ package tracer
 import (
 	"context"
 	"net/http"
+	"strings"
 
 	"go.opentelemetry.io/contrib/instrumentation/net/http/otelhttp"
 	"go.opentelemetry.io/otel"
@@ -12,8 +13,6 @@ import (
 	"go.opentelemetry.io/otel/propagation"
 	"go.opentelemetry.io/otel/sdk/resource"
 	sdktrace "go.opentelemetry.io/otel/sdk/trace"
-
-	"github.com/charmingruby/dune/pkg/o11y"
 )
 
 // Tracer owns the process's trace provider.
@@ -26,11 +25,7 @@ func New(ctx context.Context, service, endpoint string) (*Tracer, error) {
 	if endpoint == "" {
 		return &Tracer{}, nil
 	}
-	url, err := o11y.Endpoint(endpoint, "traces")
-	if err != nil {
-		return nil, err
-	}
-	exporter, err := otlptracehttp.New(ctx, otlptracehttp.WithEndpointURL(url))
+	exporter, err := otlptracehttp.New(ctx, otlptracehttp.WithEndpointURL(strings.TrimRight(endpoint, "/")+"/v1/traces"))
 	if err != nil {
 		return nil, err
 	}
