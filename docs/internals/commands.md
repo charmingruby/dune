@@ -41,16 +41,20 @@ Run Go and service commands from the repository root.
 | `task <app>:test` | Run Go checks for one binary and its domain |
 | `task <service>:compose` | Start the service's local PostgreSQL instance |
 | `task <service>:mig:up` | Apply the service's SQL migrations |
+| `task <service>:run` | Run the built API |
 | `task <service>:default` | Run the service with Air hot reload |
 
-Local builds write the API binaries to `apps/<service>/bin/api`, the issuer to
-`apps/jwt-issuer/bin/issuer` and the CLI to `apps/threat/bin/threat`. Run each API
-from its `apps/<service>` directory to load that service's local `.env`. Migration
-commands require the migrate CLI and use `internal/<service>/db/migration/`.
-Set `DATABASE_URL` to override the migration target.
+Local builds write the binaries to `bin/`. The API file names match their
+services. The issuer is `bin/issuer` and the CLI is `bin/threat`.
+Copy `config/<service>.env.example` to `config/<service>.env` to set local
+overrides for the run and Air tasks.
+
+Migration commands require the migrate CLI and use `db/<service>/migration/`.
+Set `DATABASE_URL` to override the migration target. The scenario tasks load
+seed data from `db/seed/`.
 
 Use the repository root as the Docker context for every binary.
 
 ```sh
-docker build -f apps/ticket/Dockerfile -t dune-ticket:local .
+docker build -f build/ticket.Dockerfile -t dune-ticket:local .
 ```

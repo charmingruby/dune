@@ -30,7 +30,6 @@ Follow the [installation instructions in the qwer README](https://github.com/cha
 - [Architecture](docs/project/architecture.md)
 - [Research](docs/project/research.md)
 - [Scenarios](scenarios/README.md)
-- [Go services](docs/internals/go-services.md)
 - [Commands](docs/internals/commands.md)
 - [Kubernetes](docs/internals/kubernetes.md)
 - [Observability](docs/internals/observability.md)

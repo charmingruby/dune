@@ -20,7 +20,7 @@ The public ticket entry and database policies remain as in C2. See
 [Istio waypoint enforcement](https://istio.io/latest/docs/ambient/usage/waypoint/#require-traffic-to-traverse-the-waypoint)
 for the L4 identity requirement.
 
-All scenarios share the synthetic seed files in `data/`. Seeding
+All scenarios share the synthetic seed files in `db/seed/`. Seeding
 preserves existing rows. To reset C1 completely, run `task down` followed
 by `task up`. This deletes the C1 cluster and all its data. Select another
 scenario with `SCENARIO=c2` or `SCENARIO=c3` for both commands.

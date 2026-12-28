@@ -4,12 +4,18 @@ version: "3"
 
 includes:
   scenarios: {taskfile: ./scenarios/Taskfile.yml, dir: ./scenarios, internal: true}
-  ticket: {taskfile: ./apps/ticket/Taskfile.yml, dir: ./apps/ticket}
-  billing: {taskfile: ./apps/billing/Taskfile.yml, dir: ./apps/billing}
-  customer: {taskfile: ./apps/customer/Taskfile.yml, dir: ./apps/customer}
-  notification: {taskfile: ./apps/notification/Taskfile.yml, dir: ./apps/notification}
-  jwt-issuer: {taskfile: ./apps/jwt-issuer/Taskfile.yml, dir: ./apps/jwt-issuer}
-  threat: {taskfile: ./apps/threat/Taskfile.yml, dir: ./apps/threat}
+  ticket:
+    taskfile: ./build/Taskfile.yml
+    vars: {APP: ticket, DB_PORT: "5432"}
+  billing:
+    taskfile: ./build/Taskfile.yml
+    vars: {APP: billing, DB_PORT: "5433"}
+  customer:
+    taskfile: ./build/Taskfile.yml
+    vars: {APP: customer, DB_PORT: "5434"}
+  notification:
+    taskfile: ./build/Taskfile.yml
+    vars: {APP: notification, DB_PORT: "5435"}
 
 vars:
   SCENARIO: '{{.SCENARIO | default "c1"}}'
@@ -58,3 +64,16 @@ tasks:
       - for: {var: APPS}
         if: '{{and (ne .ITEM "threat") (ne .ITEM "jwt-issuer")}}'
         task: "{{.ITEM}}:lint"
+
+  jwt-issuer:build:
+    desc: Build the JWT issuer
+    cmd: go build -trimpath -o bin/issuer ./cmd/jwt-issuer
+  jwt-issuer:test:
+    desc: Run JWT issuer Go checks
+    cmd: go test -race ./cmd/jwt-issuer ./internal/jwtissuer/...
+  threat:build:
+    desc: Build the threat CLI
+    cmd: go build -trimpath -o bin/threat ./cmd/threat
+  threat:test:
+    desc: Run threat Go checks
+    cmd: go test -race ./cmd/threat

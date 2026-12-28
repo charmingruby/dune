@@ -17,8 +17,8 @@ import (
 	"github.com/charmingruby/dune/pkg/o11y/metric"
 	"github.com/charmingruby/dune/pkg/o11y/tracer"
 
+	"github.com/charmingruby/dune/config"
 	"github.com/charmingruby/dune/internal/billing"
-	"github.com/charmingruby/dune/internal/billing/config"
 )
 
 const shutdownTimeout = 30 * time.Second
@@ -40,7 +40,7 @@ func run() error {
 
 	log := logger.New("billing")
 
-	cfg, err := config.Load()
+	cfg, err := config.LoadBillingConfig()
 	if err != nil {
 		log.Error("config: error loading config", "error", err)
 		return err

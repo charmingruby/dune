@@ -6,3 +6,6 @@
 **/.env.*
 **/bin
 **/node_modules
+config/*.env
+config/*.env.*
+**/tmp

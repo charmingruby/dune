@@ -12,9 +12,16 @@
 
 - [Scenario overview](../scenarios/README.md)
 
+## Services
+
+- [Ticket](services/ticket.md)
+- [Billing](services/billing.md)
+- [Customer](services/customer.md)
+- [Notification](services/notification.md)
+- [Threat CLI](services/threat.md)
+
 ## Internals
 
-- [Go services](internals/go-services.md)
 - [Commands](internals/commands.md)
 - [Kubernetes](internals/kubernetes.md)
 - [Observability](internals/observability.md)
