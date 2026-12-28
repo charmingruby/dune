@@ -12,6 +12,14 @@
 
 - [Scenario overview](../scenarios/README.md)
 
+## Services
+
+- [Ticket](services/ticket.md)
+- [Billing](services/billing.md)
+- [Customer](services/customer.md)
+- [Notification](services/notification.md)
+- [Threat CLI](services/threat.md)
+
 ## Internals
 
 - [Commands](internals/commands.md)

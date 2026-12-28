@@ -1,7 +1,7 @@
 # Dune
 
 - Use the root Taskfile for orchestration.
-- Read the service's `AGENTS.md` before changing its code.
+- Read the relevant [service guide](docs/README.md#services) before changing its code.
 - Follow [Lab guides in qwer](https://github.com/charmingruby/qwer/blob/main/docs/lab/README.md) for package boundaries and [the Erebor guides](https://github.com/charmingruby/qwer/blob/main/docs/erebor/README.md) for reusable APIs.
 - Preserve automated tests and only add or run them when explicitly requested.
 - Keep scenarios independently configurable.
@@ -10,8 +10,11 @@
 - Consult the relevant GitHub issue for product decisions.
 
 Scenario documentation and Hurl requests live in `scenarios/`.
-Applications live in `apps/`, Kubernetes resources in `k8s/`, and shared
-contracts and telemetry in `pkg/`. See [Documentation](docs/README.md).
+Go entry points and local development files live in `cmd/`, service domains
+in `internal/`, and typed configuration in `config/`. Each service owns its
+migrations under `db/<service>/migration/`. Shared seed files live in `db/seed/`. Dockerfiles
+live in `deploy/`, Kubernetes resources in `k8s/`, and shared contracts and
+telemetry in `pkg/`. See [Documentation](docs/README.md).
 
 ## Skills
 

@@ -3,14 +3,13 @@ package metric
 
 import (
 	"context"
+	"strings"
 
 	"go.opentelemetry.io/otel"
 	"go.opentelemetry.io/otel/attribute"
 	"go.opentelemetry.io/otel/exporters/otlp/otlpmetric/otlpmetrichttp"
 	sdkmetric "go.opentelemetry.io/otel/sdk/metric"
 	"go.opentelemetry.io/otel/sdk/resource"
-
-	"github.com/chairmanruby/dune/pkg/o11y"
 )
 
 // Meter owns the process's metric provider.
@@ -23,11 +22,7 @@ func New(ctx context.Context, service, endpoint string) (*Meter, error) {
 	if endpoint == "" {
 		return &Meter{}, nil
 	}
-	url, err := o11y.Endpoint(endpoint, "metrics")
-	if err != nil {
-		return nil, err
-	}
-	exporter, err := otlpmetrichttp.New(ctx, otlpmetrichttp.WithEndpointURL(url))
+	exporter, err := otlpmetrichttp.New(ctx, otlpmetrichttp.WithEndpointURL(strings.TrimRight(endpoint, "/")+"/v1/metrics"))
 	if err != nil {
 		return nil, err
 	}

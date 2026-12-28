@@ -12,7 +12,7 @@ vars:
   ISSUER_MANIFESTS: base/jwt-issuer
   OBSERVABILITY: infra/observability
   MESH_OBSERVABILITY: infra/istio
-  DATA_DIR: ../data
+  DB_DIR: ../db
   DATABASE_SERVICES: [ticket, billing, customer, notification]
   APPLICATION_SERVICES: [ticket, billing, customer, notification]
   MESH_NAMESPACES: [ticket, billing, customer, notification, threat]
@@ -75,7 +75,7 @@ tasks:
   migrate-service:
     internal: true
     cmds:
-      - "{{.K}} -n {{.SERVICE}} create configmap migrations --from-file=../apps/{{.SERVICE}}/db/migration --dry-run=client -o yaml | {{.K}} apply -f -"
+      - "{{.K}} -n {{.SERVICE}} create configmap migrations --from-file={{.DB_DIR}}/{{.SERVICE}}/migration --dry-run=client -o yaml | {{.K}} apply -f -"
       - "{{.K}} -n {{.SERVICE}} delete job migrate --ignore-not-found --wait=true"
       - "{{.K}} -n {{.SERVICE}} create -f infra/migration/job.yaml"
       - cmd: >-
@@ -86,7 +86,7 @@ tasks:
     internal: true
     cmds:
       - for: {var: SEED_SERVICES}
-        cmd: "{{.K}} -n {{.ITEM}} exec -i deployment/postgres -- psql -v ON_ERROR_STOP=1 -U postgres -d {{.ITEM}} < {{.DATA_DIR}}/{{.ITEM}}.sql"
+        cmd: "{{.K}} -n {{.ITEM}} exec -i deployment/postgres -- psql -v ON_ERROR_STOP=1 -U postgres -d {{.ITEM}} < {{.DB_DIR}}/seed/{{.ITEM}}.sql"
 
   issue-token:
     internal: true

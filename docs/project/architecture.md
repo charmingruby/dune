@@ -1,7 +1,9 @@
 # Architecture
 
 Dune runs four Go business services on Kubernetes. Each service has its own
-PostgreSQL database and Kubernetes service account.
+PostgreSQL database and Kubernetes service account. The binaries share a Go
+module and are built and deployed through separate images. The commands in
+`cmd/` use domain packages in `internal/` and per-service settings in `config/`.
 
 ## Service dependencies
 

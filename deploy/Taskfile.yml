@@ -1,0 +1,57 @@
+# yaml-language-server: $schema=https://taskfile.dev/schema.json
+
+version: "3"
+
+vars:
+  MIGRATIONS_PATH: db/{{.APP}}/migration
+  DEFAULT_DATABASE_URL: postgres://postgres:postgres@localhost:{{.DB_PORT}}/{{.APP}}?sslmode=disable
+
+tasks:
+  run:
+    desc: Run the built API binary
+    dotenv: ["cmd/{{.APP}}/.env"]
+    cmd: ./bin/{{.APP}}
+
+  build:
+    desc: Build the API binary
+    cmd: go build -ldflags="-s -w" -trimpath -o bin/{{.APP}} ./cmd/{{.APP}}
+
+  lint:
+    desc: Lint the API
+    cmds:
+      - cmd: |
+          files=$(gofmt -l ./config ./cmd/{{.APP}} ./internal/{{.APP}})
+          if [ -n "$files" ]; then
+            printf '%s\n' "$files"
+            exit 1
+          fi
+      - golangci-lint run ./config ./cmd/{{.APP}} ./internal/{{.APP}}/...
+
+  lint:fix:
+    desc: Fix lint issues
+    cmds:
+      - go fmt ./config ./cmd/{{.APP}} ./internal/{{.APP}}/...
+      - golangci-lint run --fix ./config ./cmd/{{.APP}} ./internal/{{.APP}}/...
+
+  test:
+    desc: Run Go tests
+    cmd: go test -race ./config ./cmd/{{.APP}} ./internal/{{.APP}}/...
+
+  mig:up:
+    desc: Apply database migrations
+    cmd: migrate -path "{{.MIGRATIONS_PATH}}" -database "{{.DATABASE_URL | default .DEFAULT_DATABASE_URL}}" up
+    silent: true
+
+  mig:down:
+    desc: Roll back database migrations
+    cmd: migrate -path "{{.MIGRATIONS_PATH}}" -database "{{.DATABASE_URL | default .DEFAULT_DATABASE_URL}}" down
+    silent: true
+
+  mig:new:
+    desc: Create a migration
+    cmd: migrate create -ext sql -dir {{.MIGRATIONS_PATH}} -seq {{.name}}
+    silent: true
+
+  compose:
+    desc: Start the local database
+    cmd: docker compose -f db/{{.APP}}/compose.yml up -d --wait
