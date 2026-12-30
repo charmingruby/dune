@@ -14,14 +14,15 @@
 
 ## Services
 
+[HTTP API calls](../api/) are grouped by service.
+
 - [Ticket](services/ticket.md)
 - [Billing](services/billing.md)
 - [Customer](services/customer.md)
 - [Notification](services/notification.md)
 - [Threat CLI](services/threat.md)
 
-## Internals
+## Operations
 
-- [Commands](internals/commands.md)
-- [Kubernetes](internals/kubernetes.md)
-- [Observability](internals/observability.md)
+- [Kubernetes](operations/kubernetes.md)
+- [Observability](operations/observability.md)

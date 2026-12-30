@@ -9,21 +9,21 @@ import (
 )
 
 const (
-	reserveCheckout = "reserve checkout"
-	findCheckout    = "find checkout"
-	payCheckout     = "pay checkout"
-	cancelCheckout  = "cancel checkout"
-	confirmCheckout = "confirm checkout"
+	reserveCheckoutQuery = "reserve checkout"
+	findCheckoutQuery    = "find checkout"
+	payCheckoutQuery     = "pay checkout"
+	cancelCheckoutQuery  = "cancel checkout"
+	confirmCheckoutQuery = "confirm checkout"
 )
 
 var checkoutQueries = map[string]string{
-	reserveCheckout: `INSERT INTO checkouts (id,event_id,lot_id,customer_id,status,price_cents,currency)
+	reserveCheckoutQuery: `INSERT INTO checkouts (id,event_id,lot_id,customer_id,status,price_cents,currency)
  SELECT $1,event_id,id,$4,'reserved',price_cents,currency FROM lots WHERE event_id=$2 AND id=$3 RETURNING *`,
-	findCheckout: `SELECT * FROM checkouts WHERE id=$1`,
-	payCheckout: `UPDATE checkouts SET status='paid',charge_id=$2,state_at_pay=$3,code=$4
+	findCheckoutQuery: `SELECT * FROM checkouts WHERE id=$1`,
+	payCheckoutQuery: `UPDATE checkouts SET status='paid',charge_id=$2,state_at_pay=$3,code=$4
  WHERE id=$1 AND status='reserved' RETURNING *`,
-	cancelCheckout:  `UPDATE checkouts SET status='cancelled' WHERE id=$1 AND status='reserved' RETURNING *`,
-	confirmCheckout: `UPDATE checkouts SET confirmation_status='registered' WHERE id=$1 AND status='paid'`,
+	cancelCheckoutQuery:  `UPDATE checkouts SET status='cancelled' WHERE id=$1 AND status='reserved' RETURNING *`,
+	confirmCheckoutQuery: `UPDATE checkouts SET confirmation_status='registered' WHERE id=$1 AND status='paid'`,
 }
 
 type CheckoutRepository struct{ stmts *postgrex.Statements }
@@ -41,21 +41,21 @@ func (r *CheckoutRepository) Reserve(
 	ctx context.Context,
 	eventID, lotID, customerID, id string,
 ) (*model.Checkout, error) {
-	return postgrex.One[model.Checkout](ctx, r.stmts, reserveCheckout, id, eventID, lotID, customerID)
+	return postgrex.One[model.Checkout](ctx, r.stmts, reserveCheckoutQuery, id, eventID, lotID, customerID)
 }
 
 func (r *CheckoutRepository) FindByID(ctx context.Context, id string) (*model.Checkout, error) {
-	return postgrex.One[model.Checkout](ctx, r.stmts, findCheckout, id)
+	return postgrex.One[model.Checkout](ctx, r.stmts, findCheckoutQuery, id)
 }
 
 func (r *CheckoutRepository) Pay(ctx context.Context, id, chargeID, state, code string) (*model.Checkout, error) {
-	return postgrex.One[model.Checkout](ctx, r.stmts, payCheckout, id, chargeID, state, code)
+	return postgrex.One[model.Checkout](ctx, r.stmts, payCheckoutQuery, id, chargeID, state, code)
 }
 
 func (r *CheckoutRepository) Cancel(ctx context.Context, id string) (*model.Checkout, error) {
-	return postgrex.One[model.Checkout](ctx, r.stmts, cancelCheckout, id)
+	return postgrex.One[model.Checkout](ctx, r.stmts, cancelCheckoutQuery, id)
 }
 
 func (r *CheckoutRepository) Confirm(ctx context.Context, id string) error {
-	return postgrex.Exec(ctx, r.stmts, confirmCheckout, id)
+	return postgrex.Exec(ctx, r.stmts, confirmCheckoutQuery, id)
 }

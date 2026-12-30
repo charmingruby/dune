@@ -1,10 +1,11 @@
 # Dune Customer
 
 Customer owns buyer name, email and document in its PostgreSQL database.
-`GET /v1/customers/{id}` returns those fields and the UUID as JSON. Missing path parameters return 400, missing customers return 404, and database
-failures return 500. Errors use Erebor's `{"message":"..."}` response. UUID parsing
-is left to PostgreSQL; malformed IDs follow the storage-error response. Authorization is owned by
-infrastructure. The experimental export endpoint is not implemented.
+`GET /v1/customers/{id}` returns those fields and the UUID as JSON. A missing
+path parameter returns 400, a missing customer returns 404, and database
+failures return 500. PostgreSQL parses the UUID, so malformed IDs also return
+500. See the [shared error format](../project/architecture.md#http-contracts).
+The experimental export endpoint is not implemented.
 
 ## Local development
 
@@ -25,15 +26,12 @@ For example, in a local development database:
 
 ```sql
 INSERT INTO customers (id, name, email, document)
-VALUES ('11111111-1111-4111-8111-111111111111', 'Example Buyer',
+VALUES ('33333333-3333-4333-8333-333333333333', 'Example Buyer',
         'buyer@example.com', 'example-document');
 ```
 
-```sh
-curl -i http://localhost:4002/v1/customers/11111111-1111-4111-8111-111111111111
-curl -i http://localhost:4002/v1/customers/22222222-2222-4222-8222-222222222222
-curl -i http://localhost:4002/v1/customers/invalid
-```
+Run [get-customer-v1.hurl](../../api/customer/get-customer-v1.hurl) with the
+customer UUID from your local database. See [all customer calls](../../api/customer/).
 
 Erebor also exposes `/livez` and `/readyz`.
 

@@ -27,22 +27,18 @@ Authorization belongs to infrastructure.
 
 Start Customer on `CUSTOMER_URL` and use an existing customer UUID.
 
-```sh
-curl --fail http://localhost:4003/readyz
-curl -i http://localhost:4003/v1/notifications
-curl -i -H 'Content-Type: application/json' http://localhost:4003/v1/notifications \
-  -d '{"ticket_id":"11111111-1111-4111-8111-111111111111","customer_id":"22222222-2222-4222-8222-222222222222","code":"ABC123","message":"Purchase confirmed"}'
-```
+The API listens on port `4003` by default. Check readiness with
+`curl --fail http://localhost:4003/readyz`. Run
+[create-notification-v1.hurl](../../api/notification/create-notification-v1.hurl)
+with the customer ID. Use [list-notifications-v1.hurl](../../api/notification/list-notifications-v1.hurl)
+to list snapshots.
 
 Repeat the POST with changed code/message and compare the complete response.
 Change the customer record and repeat again: name/email must remain unchanged.
-Unknown JSON fields are accepted and ignored. Invalid JSON and field validation
-failures (including malformed or missing UUIDs) return 400 with Erebor's
-validation body: `{"message":"..."}` or, when fields fail validation,
-`{"message":"...","fields":[{"field":"...","code":"...","message":"..."}]}`.
-Whitespace-only code/message (for example spaces) pass the length check and
-return the `{"message":"Bad Request"}` body; empty
-strings fail validation and use the validation body above. Missing customers
+Unknown JSON fields are ignored. Invalid JSON and field validation failures,
+including malformed or missing UUIDs and empty code or message, return 400.
+Whitespace-only code or message also returns 400, with `{"message":"Bad Request"}`.
+See the [shared error format](../project/architecture.md#http-contracts). Missing customers
 return 404; customer failures return 502 and timeouts return 504. Database
 failures return 500. Health probes are /livez and /readyz.
 
