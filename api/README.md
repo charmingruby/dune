@@ -11,12 +11,11 @@ replace sample IDs with IDs from your local data when needed.
 | Customer | `http://localhost:4002` | [Calls](customer/) · [setup and customer prerequisites](../docs/services/customer.md) |
 | Notification | `http://localhost:4003` | [Calls](notification/) · [setup and customer prerequisites](../docs/services/notification.md) |
 
-From the repository root, install Hurl and hurlfmt, start the required services
+From the repository root, install Hurl, start the required services
 as described in their guides, and run the call you want.
 
 ```sh
 hurl api/customer/get-customer-v1.hurl
-task api:check
 ```
 
 The calls use local service URLs. For Kubernetes deployments, follow the

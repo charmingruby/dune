@@ -4,7 +4,7 @@
 
 **Revision:** `43dd584a68fbb42bfc4edc0ef10aae7198be1e65`
 
-**Evidence:** [Logs, policies, inventories, telemetry, and rendered Hurl output](dune-policy-evidence.zip)
+**Evidence:** [Logs, policies, inventories, telemetry, and rendered Hurl output](evidences.zip)
 
 ## Observed results
 

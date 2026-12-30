@@ -58,9 +58,6 @@ tasks:
   test:
     desc: Run Go tests across the module
     cmd: go test -race ./...
-  api:check:
-    desc: Check the formatting and syntax of the HTTP API examples
-    cmd: hurlfmt --check api/*/*.hurl
   lint:
     desc: Lint application services
     cmds:

@@ -24,6 +24,5 @@
 
 ## Internals
 
-- [Commands](internals/commands.md)
 - [Kubernetes](internals/kubernetes.md)
 - [Observability](internals/observability.md)
