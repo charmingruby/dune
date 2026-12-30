@@ -8,9 +8,11 @@ import (
 	"github.com/charmingruby/dune/internal/customer/model"
 )
 
-const findCustomer = "find customer"
+const findCustomerQuery = "find customer"
 
-var customerQueries = map[string]string{findCustomer: `SELECT id, name, email, document FROM customers WHERE id=$1`}
+var customerQueries = map[string]string{
+	findCustomerQuery: `SELECT id, name, email, document FROM customers WHERE id=$1`,
+}
 
 type CustomerRepository struct{ stmts *postgrex.Statements }
 
@@ -23,5 +25,5 @@ func NewCustomerRepository(db postgrex.Querier) (*CustomerRepository, error) {
 }
 
 func (r *CustomerRepository) FindByID(ctx context.Context, id string) (*model.Customer, error) {
-	return postgrex.One[model.Customer](ctx, r.stmts, findCustomer, id)
+	return postgrex.One[model.Customer](ctx, r.stmts, findCustomerQuery, id)
 }

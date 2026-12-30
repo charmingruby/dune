@@ -25,15 +25,12 @@ For example, in a local development database:
 
 ```sql
 INSERT INTO customers (id, name, email, document)
-VALUES ('11111111-1111-4111-8111-111111111111', 'Example Buyer',
+VALUES ('33333333-3333-4333-8333-333333333333', 'Example Buyer',
         'buyer@example.com', 'example-document');
 ```
 
-```sh
-curl -i http://localhost:4002/v1/customers/11111111-1111-4111-8111-111111111111
-curl -i http://localhost:4002/v1/customers/22222222-2222-4222-8222-222222222222
-curl -i http://localhost:4002/v1/customers/invalid
-```
+Run [get-customer-v1.hurl](../../api/customer/get-customer-v1.hurl) with the
+customer UUID from your local database. See [all customer calls](../../api/customer/).
 
 Erebor also exposes `/livez` and `/readyz`.
 

@@ -41,14 +41,17 @@ INSERT INTO lots (id, event_id, price_cents, currency) VALUES (
 );
 ```
 
-```sh
-curl -X POST http://localhost:4000/v1/tickets \
-  -H 'Content-Type: application/json' \
-  -d '{"event_id":"11111111-1111-4111-8111-111111111111","lot_id":"22222222-2222-4222-8222-222222222222","customer_id":"33333333-3333-4333-8333-333333333333"}'
-curl -X POST http://localhost:4000/v1/tickets/TICKET_ID/pay
-curl http://localhost:4000/v1/tickets/TICKET_ID
-curl -X POST http://localhost:4000/v1/tickets/TICKET_ID/confirmation
-```
+The API listens on port `4000` by default. Use
+[reserve-checkout-v1.hurl](../../api/ticket/reserve-checkout-v1.hurl) with the
+provisioned lot, matching event, and a customer UUID. Use an existing checkout ID
+for [read](../../api/ticket/read-checkout-v1.hurl),
+[pay](../../api/ticket/pay-checkout-v1.hurl),
+[cancel](../../api/ticket/cancel-checkout-v1.hurl), or
+[confirmation](../../api/ticket/confirm-checkout-v1.hurl). Pay and cancel
+start from a reserved checkout. A paid checkout can replay payment. An explicit
+confirmation retry requires a paid checkout.
+Confirmation registration also requires a customer in the Customer service.
+See [all ticket calls](../../api/ticket/).
 
 Reservation copies price and currency atomically from the lot into `checkouts`.
 Later lot edits do not change the charge amount. Payment and cancellation each

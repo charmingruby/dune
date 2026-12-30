@@ -37,6 +37,7 @@ Run Go and service commands from the repository root.
 | `task build` | Build all six binaries |
 | `task <app>:build` | Build one binary |
 | `task lint` | Lint the four business services |
+| `task api:check` | Check syntax and formatting of the [HTTP API calls](../../api/README.md) |
 | `task test` | Run Go checks with the race detector across the module |
 | `task <app>:test` | Run Go checks for one binary and its domain |
 | `task <service>:compose` | Start the service's local PostgreSQL instance |

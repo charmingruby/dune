@@ -14,6 +14,8 @@
 
 ## Services
 
+[HTTP API calls](../api/README.md) contains one executable request per operation.
+
 - [Ticket](services/ticket.md)
 - [Billing](services/billing.md)
 - [Customer](services/customer.md)

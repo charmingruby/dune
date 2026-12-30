@@ -23,15 +23,12 @@ The API listens on port `4001` by default. Check readiness with
 
 ## Example requests
 
-Use the following request to create or replay a charge.
+Run [create-charge-v1.hurl](../../api/billing/create-charge-v1.hurl) to create
+or replay a charge. Use the same `ticket_id` for a replay. For a read or refund,
+fill in the `charge_id` from an existing charge. A refund requires a paid
+charge. See [all billing calls](../../api/billing/).
 
-```sh
-curl -i -X POST http://localhost:4001/v1/charges \
-  -H 'Content-Type: application/json' \
-  -d '{"ticket_id":"11111111-1111-4111-8111-111111111111","amount_cents":5000,"currency":"BRL"}'
-```
-
-Use the same `ticket_id` to replay safely. The service does not perform automated authorization; infrastructure owns that policy. Shared HTTP types live in `pkg/api/`.
+The service does not perform automated authorization; infrastructure owns that policy. Shared HTTP types live in `pkg/api/`.
 
 ## Code organization
 

@@ -5,6 +5,26 @@ PostgreSQL database and Kubernetes service account. The binaries share a Go
 module and are built and deployed through separate images. The commands in
 `cmd/` use domain packages in `internal/` and per-service settings in `config/`.
 
+## Repository layout
+
+Each business service has a composition root at `internal/<service>/<service>.go`.
+Its HTTP endpoints call usecases, which depend on concrete repositories and
+consumer-owned outbound ports when a dependency crosses a service boundary.
+Repositories prepare their named queries at startup using Erebor. Inter-service
+calls use HTTP so that the deployment can apply service identity and request
+authorization. The services share wire contracts in `pkg/api/`.
+
+| Path | Responsibility |
+| --- | --- |
+| `cmd/<app>/` | Executable entry points and local environment examples |
+| `config/` | Typed service configuration |
+| `internal/<service>/` | Service composition, domain behavior, and adapters |
+| `db/<service>/migration/` | Migrations owned by each service |
+| `db/seed/` | Scenario seed data |
+| [`api/`](../../api/README.md) | Individual HTTP requests grouped by service |
+| [`scenarios/`](../../scenarios/README.md) | Scenario orchestration and end-to-end requests |
+| `deploy/`, `k8s/` | Container images and Kubernetes configuration |
+
 ## Service dependencies
 
 ```mermaid
@@ -36,7 +56,6 @@ their waypoints.
 
 ## Contracts and telemetry
 
-The Go types in `pkg/api/` define shared HTTP request and response fields.
 The services use `pkg/o11y/` for telemetry. Kubernetes manifests in
 `k8s/` configure the workloads, policies and observability stack.
 
