@@ -1,12 +1,11 @@
 # Dune Ticket
 
-Ticket owns lot prices and the checkout lifecycle. Shared HTTP types live in
-`pkg/api/`. Routes are registered in [endpoint.go](../../internal/ticket/http/endpoint/endpoint.go).
+Ticket owns lot prices and the checkout lifecycle. See the
+[registered routes](../../internal/ticket/http/endpoint/endpoint.go).
 
-Unknown JSON properties on reservation requests are accepted and ignored.
-Invalid JSON and request-field validation failures return 400 with Erebor's
-`{"message":"..."}` or `{"message":"...","fields":[{"field":"...","code":"...","message":"..."}]}`
-body. Path and business errors use `{"message":"..."}`.
+Unknown JSON properties on reservation requests are ignored. Invalid JSON or
+invalid request fields return 400. See the
+[shared error format](../project/architecture.md#http-contracts).
 
 ## Local development
 

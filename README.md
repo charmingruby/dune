@@ -20,9 +20,9 @@ task customer:build
 task customer:run
 ```
 
-See [Customer setup and seed data](docs/services/customer.md) and
-[example API requests](api/README.md). For Kubernetes setup, follow the
-[scenario guides](scenarios/README.md).
+See [Customer setup and seed data](docs/services/customer.md), then run
+`hurl api/customer/get-customer-v1.hurl` with your customer ID in the file.
+See [all API requests](api/) and the [Kubernetes scenarios](scenarios/README.md).
 
 ## Skills
 

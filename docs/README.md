@@ -14,7 +14,7 @@
 
 ## Services
 
-[HTTP API calls](../api/README.md) contains one executable request per operation.
+[HTTP API calls](../api/) are grouped by service.
 
 - [Ticket](services/ticket.md)
 - [Billing](services/billing.md)
@@ -22,7 +22,7 @@
 - [Notification](services/notification.md)
 - [Threat CLI](services/threat.md)
 
-## Internals
+## Operations
 
-- [Kubernetes](internals/kubernetes.md)
-- [Observability](internals/observability.md)
+- [Kubernetes](operations/kubernetes.md)
+- [Observability](operations/observability.md)

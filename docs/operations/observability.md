@@ -14,20 +14,8 @@ scenario. Use `task up SCENARIO=c1` to provision everything, including the
 application environment variables. Change the scenario as needed and run only
 one cluster at a time when resources are constrained.
 
-To open the provisioned dashboards:
-
-```sh
-kubectl --context kind-dune-c1 -n observability port-forward svc/grafana 3000:3000
-```
-
-Open http://localhost:3000 and select the Dune dashboards. Grafana also has
-Prometheus, Loki and Jaeger data sources. To inspect traces directly:
-
-```sh
-kubectl --context kind-dune-c1 -n observability port-forward svc/tracing 16686:80
-```
-
-Open http://localhost:16686/jaeger. Application traces and request metrics
+Dune services use [`pkg/o11y/`](../../pkg/o11y/) for application telemetry.
+Application traces and request metrics
 appear after requests. Kubernetes metrics can show resource usage even when
 a request never reaches the application. HTTP 403 mesh metrics do not cover
 every L4 denial; inspect available dataplane logs as well. The security panels
@@ -49,7 +37,8 @@ task pf-loki
 ```
 
 Each command keeps its port forward open. C2 and C3 also provide
-`task pf-kiali`. Open Grafana at http://localhost:3000 and use Explore to
+`task pf-kiali`. Grafana is available at http://localhost:3000 and Jaeger at
+http://localhost:16686/jaeger. In Grafana, use Explore to
 query Loki, for example `{k8s_namespace_name="ticket"} | json`. Request logs
 include `trace_id` and `span_id` when a trace context is present. The TraceID
 link opens the corresponding trace in Jaeger when it has been retained.

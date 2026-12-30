@@ -35,13 +35,10 @@ to list snapshots.
 
 Repeat the POST with changed code/message and compare the complete response.
 Change the customer record and repeat again: name/email must remain unchanged.
-Unknown JSON fields are accepted and ignored. Invalid JSON and field validation
-failures (including malformed or missing UUIDs) return 400 with Erebor's
-validation body: `{"message":"..."}` or, when fields fail validation,
-`{"message":"...","fields":[{"field":"...","code":"...","message":"..."}]}`.
-Whitespace-only code/message (for example spaces) pass the length check and
-return the `{"message":"Bad Request"}` body; empty
-strings fail validation and use the validation body above. Missing customers
+Unknown JSON fields are ignored. Invalid JSON and field validation failures,
+including malformed or missing UUIDs and empty code or message, return 400.
+Whitespace-only code or message also returns 400, with `{"message":"Bad Request"}`.
+See the [shared error format](../project/architecture.md#http-contracts). Missing customers
 return 404; customer failures return 502 and timeouts return 504. Database
 failures return 500. Health probes are /livez and /readyz.
 

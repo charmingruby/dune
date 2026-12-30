@@ -7,13 +7,6 @@ module and are built and deployed through separate images. The commands in
 
 ## Repository layout
 
-Each business service has a composition root at `internal/<service>/<service>.go`.
-Its HTTP endpoints call usecases, which depend on concrete repositories and
-consumer-owned outbound ports when a dependency crosses a service boundary.
-Repositories prepare their named queries at startup using Erebor. Inter-service
-calls use HTTP so that the deployment can apply service identity and request
-authorization. The services share wire contracts in `pkg/api/`.
-
 | Path | Responsibility |
 | --- | --- |
 | `cmd/<app>/` | Executable entry points and local environment examples |
@@ -21,7 +14,7 @@ authorization. The services share wire contracts in `pkg/api/`.
 | `internal/<service>/` | Service composition, domain behavior, and adapters |
 | `db/<service>/migration/` | Migrations owned by each service |
 | `db/seed/` | Scenario seed data |
-| [`api/`](../../api/README.md) | Individual HTTP requests grouped by service |
+| [`api/`](../../api/) | Individual HTTP requests grouped by service |
 | [`scenarios/`](../../scenarios/README.md) | Scenario orchestration and end-to-end requests |
 | `deploy/`, `k8s/` | Container images and Kubernetes configuration |
 
@@ -54,11 +47,10 @@ workload identity at layer 4. C3 also checks HTTP requests at layer 7.
 Its policies require access to billing, notification and customer through
 their waypoints.
 
-## Contracts and telemetry
+## HTTP contracts
 
-The services use `pkg/o11y/` for telemetry. Kubernetes manifests in
-`k8s/` configure the workloads, policies and observability stack.
-
-See [Service criticality](services.md), [End to end flows](flows.md) and
-[Scenarios](../../scenarios/README.md) for the service roles and policy
-differences.
+Dune's services share wire types in [`pkg/api/`](../../pkg/api/).
+Error bodies contain a `message` string. Body validation may include a
+`fields` array with `field`, `code`, and `message` for each issue.
+See the [service guides](../README.md#services) for the status codes and
+conditions of each operation.
